@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Natural Wellness — Velvet Paws</title>
+  <!-- SEO & Open Graph -->
+  <meta name="description" content="Holistic dog wellness — probiotic drops, calming mist, skin serums & coat oils. 100% plant-based, vet-approved. Free shipping ₹999+." />
+  <meta name="keywords" content="dog shampoo india, premium dog grooming, velvet paws, dog care products, paw balm, dog wellness" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://velvetpaws.in/natural-wellness.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Natural Wellness — Velvet Paws" />
+  <meta property="og:description" content="Holistic dog wellness — probiotic drops, calming mist, skin serums & coat oils. 100% plant-based, vet-approved. Free shipping ₹999+." />
+  <meta property="og:url" content="https://velvetpaws.in/natural-wellness.html" />
+  <meta property="og:image" content="https://velvetpaws.in/og-wellness.jpg" />
+  <meta property="og:site_name" content="Velvet Paws" />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Natural Wellness — Velvet Paws" />
+  <meta name="twitter:description" content="Holistic dog wellness — probiotic drops, calming mist, skin serums & coat oils. 100% plant-based, vet-approved. Free shipping ₹999+." />
+  <meta name="twitter:image" content="https://velvetpaws.in/og-wellness.jpg" />
+  <meta name="twitter:site" content="@velvetpaws_in" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --cream:#fdf8f2; --soft:#f7f0e6; --card:#ffffff;
+      --bark:#1e1207; --bark-mid:#4a2e12; --bark-lt:#8a5c30;
+      --gold:#c9883a; --gold-lt:#e8c48a; --gold-pale:#fdf0d8; --gold-deep:#a06828;
+      --sage:#829c78; --sage-lt:#b8d4b0; --sage-pale:#eef5ec;
+      --muted:rgba(30,18,7,0.5); --border:rgba(30,18,7,0.08);
+      --serif:'Playfair Display',Georgia,serif; --sans:'DM Sans',sans-serif;
+      --radius-sm:12px; --radius-md:20px; --radius-lg:28px; --radius-pill:100px;
+      --shadow-sm:0 2px 12px rgba(30,18,7,0.06);
+      --shadow-md:0 8px 32px rgba(30,18,7,0.10);
+      --shadow-lg:0 16px 56px rgba(30,18,7,0.14);
+      --trans:0.28s cubic-bezier(0.4,0,0.2,1);
+    }
+    html { scroll-behavior:smooth; }
+    body { font-family:var(--sans); background:var(--cream); color:var(--bark); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+    a { text-decoration:none; color:inherit; }
+    button { cursor:pointer; font-family:var(--sans); border:none; outline:none; }
+    ul { list-style:none; }
+    ::-webkit-scrollbar { width:6px; }
+    ::-webkit-scrollbar-track { background:var(--soft); }
+    ::-webkit-scrollbar-thumb { background:var(--sage); border-radius:3px; }
+
+    /* ── ANNOUNCE ── */
+    .announce { background:var(--bark); padding:10px 0; overflow:hidden; }
+    .announce-track { display:flex; width:max-content; animation:marquee 32s linear infinite; }
+    .announce-item { display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:1.8px; text-transform:uppercase; color:var(--gold-lt); white-space:nowrap; padding:0 28px; }
+    .announce-sep { width:3px; height:3px; border-radius:50%; background:var(--gold); opacity:0.5; }
+    @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+    /* ── NAV ── */
+    .nav { position:sticky; top:0; z-index:200; background:rgba(253,248,242,0.94); backdrop-filter:blur(18px); border-bottom:1px solid var(--border); padding:0 48px; display:flex; align-items:center; justify-content:space-between; height:72px; transition:box-shadow var(--trans); }
+    .nav.scrolled { box-shadow:var(--shadow-md); }
+    .nav-logo { font-family:var(--serif); font-size:22px; font-weight:600; color:var(--bark); }
+    .nav-logo em { font-style:italic; color:var(--gold); }
+    .nav-links { display:flex; gap:32px; }
+    .nav-links a { font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:var(--bark); opacity:0.55; transition:opacity var(--trans); position:relative; }
+    .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:1.5px; background:var(--sage); transition:width var(--trans); }
+    .nav-links a:hover { opacity:1; }
+    .nav-links a:hover::after, .nav-links a.active::after { width:100%; }
+    .nav-links a.active { opacity:1; color:var(--sage); }
+    .nav-actions { display:flex; align-items:center; gap:10px; }
+    .nav-hamburger { display:none; flex-direction:column; gap:5px; background:transparent; padding:6px; border:none; cursor:pointer; }
+    .nav-hamburger span { width:22px; height:2px; background:var(--bark); border-radius:2px; transition:all var(--trans); display:block; }
+    .nav-hamburger.open span:nth-child(1) { transform:rotate(45deg) translate(5px,5px); }
+    .nav-hamburger.open span:nth-child(2) { opacity:0; }
+    .nav-hamburger.open span:nth-child(3) { transform:rotate(-45deg) translate(5px,-5px); }
+    .mobile-nav { position:fixed; inset:0; z-index:190; background:var(--cream); display:flex; flex-direction:column; padding:100px 32px 40px; transform:translateX(100%); transition:transform 0.38s cubic-bezier(0.4,0,0.2,1); }
+    .mobile-nav.open { transform:translateX(0); }
+    .mobile-nav a { font-family:var(--serif); font-size:28px; font-weight:600; color:var(--bark); padding:14px 0; border-bottom:1px solid var(--border); display:block; transition:color var(--trans); text-decoration:none; }
+    .mobile-nav a:hover { color:var(--gold); }
+    @media (max-width:900px) { .nav-links { display:none !important; } .nav-hamburger { display:flex !important; } .nav { padding:0 24px; } }
+    @media (max-width:600px) { .nav { padding:0 16px; height:64px; } }
+    .nav-icon { width:40px; height:40px; border-radius:50%; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:17px; color:var(--bark); transition:all var(--trans); background:transparent; }
+    .nav-icon:hover { border-color:var(--gold); color:var(--gold); background:var(--gold-pale); }
+    .nav-cart { background:var(--bark); color:var(--cream); padding:10px 24px; border-radius:var(--radius-pill); font-size:12px; letter-spacing:1px; text-transform:uppercase; font-weight:500; transition:all var(--trans); display:flex; align-items:center; gap:8px; }
+    .nav-cart:hover { background:var(--gold); }
+    .cart-count { background:var(--gold); color:white; width:18px; height:18px; border-radius:50%; font-size:10px; font-weight:600; display:flex; align-items:center; justify-content:center; }
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb { padding:18px 48px; display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted); }
+    .breadcrumb a { color:var(--muted); transition:color var(--trans); }
+    .breadcrumb a:hover { color:var(--sage); }
+    .breadcrumb-cur { color:var(--bark); font-weight:500; }
+
+    /* ── HERO ── */
+    .col-hero {
+      background:var(--sage-pale); padding:60px 48px 0;
+      display:grid; grid-template-columns:1fr auto;
+      align-items:flex-end; gap:40px; position:relative; overflow:hidden;
+    }
+    .col-hero::before {
+      content:''; position:absolute; right:0; top:0; bottom:0; width:40%;
+      background:linear-gradient(135deg, transparent 0%, rgba(130,156,120,0.12) 100%);
+      pointer-events:none;
+    }
+    .col-hero::after {
+      content:''; position:absolute; left:-60px; bottom:-60px;
+      width:260px; height:260px; border-radius:50%;
+      background:radial-gradient(circle, rgba(130,156,120,0.15) 0%, transparent 70%);
+      pointer-events:none;
+    }
+    .col-hero-left { padding-bottom:48px; position:relative; z-index:2; }
+    .col-hero-eyebrow { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+    .eyebrow-line { width:36px; height:1.5px; background:var(--sage); }
+    .eyebrow-text { font-size:11px; letter-spacing:2.5px; text-transform:uppercase; color:var(--sage); font-weight:500; }
+    .col-hero-title { font-family:var(--serif); font-size:58px; line-height:1.04; color:var(--bark); font-weight:600; margin-bottom:18px; }
+    .col-hero-title em { font-style:italic; color:var(--sage); }
+    .col-hero-sub { font-size:15px; color:var(--muted); line-height:1.85; max-width:500px; font-weight:300; margin-bottom:28px; }
+    .col-hero-stats { display:flex; align-items:center; gap:28px; flex-wrap:wrap; }
+    .hero-stat-pill { display:flex; align-items:center; gap:10px; background:rgba(255,255,255,0.7); backdrop-filter:blur(8px); border:1px solid rgba(130,156,120,0.2); border-radius:var(--radius-pill); padding:10px 18px; font-size:13px; color:var(--bark-mid); }
+    .hero-stat-pill strong { color:var(--bark); }
+    .hero-stat-pill span { font-size:16px; }
+    .col-hero-right { display:flex; flex-direction:column; align-items:flex-end; gap:14px; padding-bottom:0; position:relative; z-index:2; }
+    .hero-big-emoji { font-size:130px; animation:sway 6s ease-in-out infinite; filter:drop-shadow(0 16px 40px rgba(130,156,120,0.3)); line-height:1; }
+    @keyframes sway { 0%,100%{transform:rotate(-4deg) translateY(0)} 50%{transform:rotate(4deg) translateY(-14px)} }
+    .hero-cards-row { display:flex; gap:12px; }
+    .hero-mini-card { background:rgba(255,255,255,0.85); backdrop-filter:blur(10px); border:1px solid rgba(130,156,120,0.25); border-radius:var(--radius-md); padding:14px 18px; text-align:center; min-width:110px; transition:transform var(--trans); }
+    .hero-mini-card:hover { transform:translateY(-4px); }
+    .hmc-num { font-family:var(--serif); font-size:24px; color:var(--sage); font-weight:600; }
+    .hmc-lbl { font-size:11px; color:var(--muted); margin-top:2px; }
+
+    /* ── SUBCATS ── */
+    .subcats { padding:24px 48px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; border-bottom:1px solid var(--border); }
+    .subcat-pill { padding:9px 20px; border-radius:var(--radius-pill); font-size:12px; letter-spacing:0.5px; border:1.5px solid var(--border); background:var(--card); color:var(--bark); transition:all var(--trans); display:flex; align-items:center; gap:6px; white-space:nowrap; }
+    .subcat-pill:hover { border-color:var(--sage); color:var(--sage); }
+    .subcat-pill.active { background:var(--bark); color:var(--cream); border-color:var(--bark); }
+
+    /* ── TOOLBAR ── */
+    .toolbar { padding:18px 48px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); }
+    .toolbar-left { display:flex; align-items:center; gap:14px; }
+    .result-count { font-size:13px; color:var(--muted); }
+    .result-count strong { color:var(--bark); }
+    .filter-toggle { display:flex; align-items:center; gap:8px; padding:9px 18px; border-radius:var(--radius-pill); border:1.5px solid var(--border); background:var(--card); font-size:12px; color:var(--bark); transition:all var(--trans); }
+    .filter-toggle:hover { border-color:var(--sage); color:var(--sage); }
+    .filter-toggle.active { background:var(--bark); color:var(--cream); border-color:var(--bark); }
+    .toolbar-right { display:flex; align-items:center; gap:12px; }
+    .sort-label { font-size:12px; color:var(--muted); }
+    .sort-select { padding:9px 32px 9px 14px; border-radius:var(--radius-pill); border:1.5px solid var(--border); background:var(--card); font-family:var(--sans); font-size:12px; color:var(--bark); outline:none; cursor:pointer; appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231e1207' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; transition:border-color var(--trans); }
+    .sort-select:focus { border-color:var(--sage); }
+    .view-btns { display:flex; gap:4px; }
+    .view-btn { width:36px; height:36px; border-radius:var(--radius-sm); border:1.5px solid var(--border); background:var(--card); display:flex; align-items:center; justify-content:center; font-size:14px; color:var(--muted); transition:all var(--trans); }
+    .view-btn.active { background:var(--bark); color:var(--cream); border-color:var(--bark); }
+    .view-btn:hover:not(.active) { border-color:var(--sage); color:var(--sage); }
+
+    /* ── BODY ── */
+    .collection-body { display:grid; grid-template-columns:256px 1fr; }
+
+    /* ── SIDEBAR ── */
+    .sidebar { padding:28px 24px; border-right:1px solid var(--border); position:sticky; top:72px; height:calc(100vh - 72px); overflow-y:auto; }
+    .sidebar::-webkit-scrollbar { width:3px; }
+    .filter-section { margin-bottom:28px; }
+    .filter-title { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--bark); font-weight:500; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; }
+    .filter-arrow { font-size:11px; color:var(--muted); transition:transform var(--trans); }
+    .filter-arrow.open { transform:rotate(180deg); }
+    .filter-opts { display:flex; flex-direction:column; gap:10px; }
+    .filter-opt { display:flex; align-items:center; gap:10px; cursor:pointer; }
+    .f-check { width:18px; height:18px; border-radius:5px; border:1.5px solid var(--border); display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:all var(--trans); }
+    .filter-opt:hover .f-check { border-color:var(--sage); }
+    .filter-opt.checked .f-check { background:var(--bark); border-color:var(--bark); }
+    .filter-opt.checked .f-check::after { content:'✓'; font-size:11px; color:var(--cream); font-weight:600; }
+    .f-label { font-size:13px; color:var(--bark-mid); transition:color var(--trans); }
+    .filter-opt:hover .f-label, .filter-opt.checked .f-label { color:var(--bark); }
+    .f-count { font-size:11px; color:var(--muted); margin-left:auto; }
+    .price-range { padding:4px 0; }
+    .price-slider { width:100%; height:4px; border-radius:2px; background:var(--border); outline:none; cursor:pointer; -webkit-appearance:none; }
+    .price-slider::-webkit-slider-thumb { -webkit-appearance:none; width:18px; height:18px; border-radius:50%; background:var(--sage); border:2px solid var(--cream); box-shadow:var(--shadow-sm); cursor:pointer; }
+    .price-range-labels { display:flex; justify-content:space-between; margin-top:8px; font-size:12px; color:var(--muted); }
+    .price-val { font-size:13px; font-weight:500; color:var(--bark); margin-top:6px; }
+    .clear-btn { width:100%; padding:10px; border-radius:var(--radius-pill); border:1.5px solid var(--border); background:transparent; font-size:12px; color:var(--muted); transition:all var(--trans); margin-top:8px; }
+    .clear-btn:hover { border-color:var(--sage); color:var(--sage); }
+
+    /* ── PRODUCTS AREA ── */
+    .products-area { padding:28px 32px; }
+
+    /* Wellness promise banner */
+    .wellness-banner {
+      background:linear-gradient(135deg, var(--sage-pale) 0%, rgba(184,212,176,0.3) 100%);
+      border:1px solid rgba(130,156,120,0.25); border-radius:var(--radius-md);
+      padding:22px 28px; margin-bottom:28px;
+      display:flex; align-items:center; gap:20px;
+    }
+    .wb-icon { font-size:36px; flex-shrink:0; }
+    .wb-text strong { font-family:var(--serif); font-size:16px; color:var(--bark); display:block; margin-bottom:4px; }
+    .wb-text span { font-size:13px; color:var(--muted); line-height:1.6; }
+    .wb-badge { background:var(--sage); color:white; font-size:10px; letter-spacing:1.2px; text-transform:uppercase; padding:6px 14px; border-radius:var(--radius-pill); white-space:nowrap; margin-left:auto; font-weight:500; }
+
+    /* grid */
+    .prods-grid { display:grid; gap:20px; }
+    .prods-grid.grid-3 { grid-template-columns:repeat(3,1fr); }
+    .prods-grid.grid-2 { grid-template-columns:repeat(2,1fr); }
+    .prods-grid.grid-list { grid-template-columns:1fr; }
+
+    /* card */
+    .prod-card { background:var(--card); border-radius:var(--radius-md); border:1px solid var(--border); transition:all var(--trans); overflow:hidden; display:flex; flex-direction:column; position:relative; }
+    .prod-card:hover { border-color:rgba(130,156,120,0.4); transform:translateY(-6px); box-shadow:var(--shadow-lg); }
+    .prod-card-img { height:200px; display:flex; align-items:center; justify-content:center; font-size:68px; position:relative; overflow:hidden; }
+    .prod-card-emoji { transition:transform 0.4s ease; display:block; }
+    .prod-card:hover .prod-card-emoji { transform:translateY(-6px) scale(1.06); }
+    .prod-tag { position:absolute; top:14px; left:14px; font-size:10px; letter-spacing:1.2px; text-transform:uppercase; padding:5px 13px; border-radius:var(--radius-sm); font-weight:500; }
+    .tag-best { background:var(--bark); color:var(--gold-lt); }
+    .tag-new  { background:var(--gold); color:white; }
+    .tag-org  { background:var(--sage); color:white; }
+    .tag-sale { background:#e05050; color:white; }
+    .tag-vet  { background:rgba(130,156,120,0.85); color:white; }
+    .prod-wish-btn { position:absolute; top:14px; right:14px; width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,0.9); display:flex; align-items:center; justify-content:center; font-size:16px; color:var(--muted); transition:all var(--trans); opacity:0; }
+    .prod-card:hover .prod-wish-btn { opacity:1; }
+    .prod-wish-btn:hover { color:#e05050; background:white; }
+    .prod-quick { position:absolute; bottom:0; left:0; right:0; background:rgba(30,18,7,0.82); color:var(--cream); font-size:11px; letter-spacing:1.5px; text-transform:uppercase; padding:12px; text-align:center; transform:translateY(100%); transition:transform var(--trans); cursor:pointer; }
+    .prod-card:hover .prod-quick { transform:translateY(0); }
+    .prod-card-body { padding:18px 18px 20px; flex:1; display:flex; flex-direction:column; }
+    .prod-card-brand { font-size:10px; letter-spacing:1.8px; text-transform:uppercase; color:var(--sage); margin-bottom:4px; font-weight:500; }
+    .prod-card-name { font-family:var(--serif); font-size:18px; color:var(--bark); font-weight:600; margin-bottom:5px; line-height:1.3; }
+    .prod-card-stars { color:var(--gold); font-size:12px; letter-spacing:1.5px; margin-bottom:10px; }
+    .prod-card-stars span { font-size:11px; color:var(--muted); margin-left:4px; letter-spacing:0; }
+    .prod-card-desc { font-size:12px; color:var(--muted); line-height:1.7; margin-bottom:14px; font-weight:300; flex:1; }
+    .prod-card-footer { display:flex; align-items:center; justify-content:space-between; }
+    .prod-card-price { font-size:18px; font-weight:500; color:var(--bark); }
+    .prod-card-old { font-size:12px; text-decoration:line-through; color:rgba(30,18,7,0.3); margin-left:6px; }
+    .prod-add { background:var(--bark); color:var(--cream); padding:9px 18px; border-radius:var(--radius-pill); font-size:11px; letter-spacing:1px; text-transform:uppercase; font-weight:500; transition:all var(--trans); }
+    .prod-add:hover { background:var(--sage); transform:scale(1.04); }
+
+    /* list view */
+    .prods-grid.grid-list .prod-card { flex-direction:row; }
+    .prods-grid.grid-list .prod-card-img { width:200px; min-height:160px; height:auto; flex-shrink:0; border-radius:var(--radius-md) 0 0 var(--radius-md); }
+    .prods-grid.grid-list .prod-quick { top:0; bottom:auto; transform:translateY(-100%); }
+    .prods-grid.grid-list .prod-card:hover .prod-quick { transform:translateY(0); }
+    .prods-grid.grid-list .prod-card-body { padding:24px; justify-content:center; }
+
+    /* pagination */
+    .pagination { display:flex; align-items:center; justify-content:center; gap:8px; padding:44px 0 12px; }
+    .page-btn { width:40px; height:40px; border-radius:var(--radius-sm); border:1.5px solid var(--border); background:var(--card); font-size:13px; color:var(--bark); transition:all var(--trans); }
+    .page-btn:hover { border-color:var(--sage); color:var(--sage); }
+    .page-btn.active { background:var(--bark); color:var(--cream); border-color:var(--bark); }
+
+    /* ── BENEFITS ── */
+    .benefits { background:var(--bark); padding:44px 48px; display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+    .benefit { text-align:center; }
+    .benefit-icon { font-size:28px; margin-bottom:10px; display:block; }
+    .benefit-title { font-family:var(--serif); font-size:15px; color:var(--cream); font-weight:600; margin-bottom:4px; }
+    .benefit-sub { font-size:12px; color:rgba(253,248,242,0.45); line-height:1.6; font-weight:300; }
+
+    /* ── CART DRAWER ── */
+    .cart-overlay { position:fixed; inset:0; background:rgba(30,18,7,0.45); z-index:400; opacity:0; pointer-events:none; transition:opacity 0.35s ease; backdrop-filter:blur(4px); }
+    .cart-overlay.open { opacity:1; pointer-events:all; }
+    .cart-drawer { position:fixed; top:0; right:0; bottom:0; width:420px; background:var(--cream); z-index:500; transform:translateX(100%); transition:transform 0.4s cubic-bezier(0.4,0,0.2,1); display:flex; flex-direction:column; box-shadow:-8px 0 48px rgba(30,18,7,0.15); }
+    .cart-drawer.open { transform:translateX(0); }
+    .cart-head { padding:24px 28px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
+    .cart-title { font-family:var(--serif); font-size:22px; font-weight:600; }
+    .cart-close { width:38px; height:38px; border-radius:50%; border:1px solid var(--border); background:transparent; display:flex; align-items:center; justify-content:center; font-size:18px; color:var(--muted); transition:all var(--trans); }
+    .cart-close:hover { border-color:var(--gold); color:var(--gold); background:var(--gold-pale); }
+    .cart-body { flex:1; overflow-y:auto; padding:18px 24px; display:flex; flex-direction:column; gap:12px; }
+    .cart-empty { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; gap:14px; color:var(--muted); text-align:center; }
+    .cart-empty-icon { font-size:52px; opacity:0.35; }
+    .cart-empty-btn { background:var(--bark); color:var(--cream); padding:12px 28px; border-radius:var(--radius-pill); font-size:12px; letter-spacing:1px; text-transform:uppercase; transition:all var(--trans); }
+    .cart-empty-btn:hover { background:var(--gold); }
+    .cart-item { display:flex; gap:12px; padding:14px; background:var(--card); border-radius:var(--radius-md); border:1px solid var(--border); }
+    .ci-img { width:64px; height:64px; border-radius:var(--radius-sm); background:var(--sage-pale); display:flex; align-items:center; justify-content:center; font-size:28px; flex-shrink:0; }
+    .ci-info { flex:1; min-width:0; }
+    .ci-brand { font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--sage); margin-bottom:2px; }
+    .ci-name { font-family:var(--serif); font-size:14px; color:var(--bark); font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .ci-variant { font-size:11px; color:var(--muted); margin-bottom:8px; }
+    .ci-row { display:flex; align-items:center; justify-content:space-between; }
+    .ci-qty { display:flex; align-items:center; gap:8px; border:1px solid var(--border); border-radius:var(--radius-pill); padding:3px 10px; }
+    .ci-q-btn { background:transparent; font-size:16px; color:var(--muted); transition:color var(--trans); }
+    .ci-q-btn:hover { color:var(--sage); }
+    .ci-q-num { font-size:13px; font-weight:500; min-width:18px; text-align:center; }
+    .ci-price { font-size:15px; font-weight:500; }
+    .ci-remove { font-size:13px; color:var(--muted); background:transparent; transition:color var(--trans); margin-left:6px; }
+    .ci-remove:hover { color:#e05050; }
+    .cart-foot { padding:18px 24px; border-top:1px solid var(--border); flex-shrink:0; }
+    .cart-subtotal { display:flex; justify-content:space-between; margin-bottom:6px; }
+    .cs-lbl { font-size:13px; color:var(--muted); }
+    .cs-val { font-family:var(--serif); font-size:20px; font-weight:600; }
+    .cart-ship-msg { font-size:12px; color:var(--sage); margin-bottom:6px; }
+    .cart-ship-bar { height:4px; background:var(--border); border-radius:2px; margin-bottom:16px; overflow:hidden; }
+    .cart-ship-fill { height:100%; background:var(--sage); border-radius:2px; transition:width 0.5s ease; }
+    .cart-cta { width:100%; background:var(--bark); color:var(--cream); padding:15px; border-radius:var(--radius-pill); font-size:13px; letter-spacing:1.5px; text-transform:uppercase; font-weight:500; transition:all var(--trans); margin-bottom:10px; }
+    .cart-cta:hover { background:var(--gold); }
+    .cart-cta2 { width:100%; background:transparent; color:var(--bark); padding:12px; border-radius:var(--radius-pill); font-size:12px; border:1.5px solid var(--border); transition:all var(--trans); }
+    .cart-cta2:hover { border-color:var(--sage); color:var(--sage); }
+    .cart-note { font-size:11px; color:var(--muted); text-align:center; margin-top:10px; }
+
+    /* ── FOOTER ── */
+    .footer { background:var(--bark); color:var(--cream); padding:56px 48px 28px; }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:44px; margin-bottom:44px; }
+    .footer-logo { font-family:var(--serif); font-size:20px; font-weight:600; margin-bottom:12px; }
+    .footer-logo em { font-style:italic; color:var(--gold); }
+    .footer-tagline { font-size:13px; opacity:0.4; line-height:1.85; font-weight:300; max-width:210px; margin-bottom:22px; }
+    .footer-socials { display:flex; gap:10px; }
+    .social-btn { width:36px; height:36px; border-radius:50%; border:1px solid rgba(253,248,242,0.15); display:flex; align-items:center; justify-content:center; font-size:14px; color:var(--cream); opacity:0.5; transition:all var(--trans); }
+    .social-btn:hover { border-color:var(--gold); opacity:1; }
+    .footer-head { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:16px; opacity:0.8; }
+    .footer-links { display:flex; flex-direction:column; gap:10px; }
+    .footer-links a { font-size:13px; opacity:0.45; color:var(--cream); font-weight:300; transition:opacity var(--trans); }
+    .footer-links a:hover { opacity:1; }
+    .footer-bottom { border-top:1px solid rgba(253,248,242,0.08); padding-top:20px; display:flex; justify-content:space-between; }
+    .footer-copy { font-size:11px; opacity:0.3; }
+
+    /* ── TOAST / BTT ── */
+    .toast { position:fixed; bottom:32px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--bark); color:var(--cream); padding:14px 28px; border-radius:var(--radius-pill); font-size:13px; font-weight:500; display:flex; align-items:center; gap:10px; box-shadow:var(--shadow-lg); z-index:600; opacity:0; pointer-events:none; transition:all 0.3s ease; white-space:nowrap; }
+    .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+    .btt { position:fixed; bottom:32px; right:32px; width:48px; height:48px; border-radius:50%; background:var(--bark); color:var(--cream); display:flex; align-items:center; justify-content:center; font-size:18px; box-shadow:var(--shadow-md); opacity:0; pointer-events:none; transition:all var(--trans); z-index:100; }
+    .btt.visible { opacity:1; pointer-events:all; cursor:pointer; }
+    .btt:hover { background:var(--sage); transform:translateY(-3px); }
+
+    /* ── REVEAL ── */
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .reveal-delay-1 { transition-delay:0.08s; } .reveal-delay-2 { transition-delay:0.16s; }
+    .reveal-delay-3 { transition-delay:0.24s; } .reveal-delay-4 { transition-delay:0.32s; }
+    .reveal-delay-5 { transition-delay:0.40s; } .reveal-delay-6 { transition-delay:0.48s; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1100px) { .collection-body { grid-template-columns:1fr; } .sidebar { display:none; position:relative; top:0; height:auto; border-right:none; border-bottom:1px solid var(--border); } .sidebar.open { display:block; } .prods-grid.grid-3 { grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:768px) { .nav { padding:0 20px; } .nav-links { display:none; } .col-hero { grid-template-columns:1fr; padding:36px 20px 0; } .col-hero-right { display:none; } .col-hero-title { font-size:38px; } .breadcrumb,.subcats,.toolbar { padding-left:20px; padding-right:20px; } .products-area { padding:20px; } .benefits { grid-template-columns:repeat(2,1fr); padding:32px 20px; } .footer { padding:40px 20px 24px; } .footer-grid { grid-template-columns:1fr 1fr; gap:28px; } .cart-drawer { width:100%; } }
+    @media(max-width:480px) { .prods-grid.grid-3,.prods-grid.grid-2 { grid-template-columns:1fr; } }
+  
+    /* ── SEARCH MODAL ──────────────────────────────────────────────── */
+    .search-overlay { position:fixed; inset:0; background:rgba(30,18,7,0.55); z-index:500; opacity:0; pointer-events:none; transition:opacity 0.3s ease; backdrop-filter:blur(6px); }
+    .search-overlay.open { opacity:1; pointer-events:all; }
+    .search-modal { position:fixed; top:0; left:0; right:0; z-index:501; background:var(--cream); padding:0; transform:translateY(-100%); transition:transform 0.4s cubic-bezier(0.4,0,0.2,1); box-shadow:0 8px 48px rgba(30,18,7,0.18); }
+    .search-modal.open { transform:translateY(0); }
+    .search-modal-inner { max-width:760px; margin:0 auto; padding:28px 24px 20px; }
+    .search-bar { display:flex; align-items:center; gap:16px; border-bottom:2px solid var(--bark); padding-bottom:16px; margin-bottom:20px; }
+    .search-bar-icon { font-size:20px; color:var(--bark); flex-shrink:0; }
+    .search-input { flex:1; font-family:var(--serif); font-size:26px; border:none; outline:none; background:transparent; color:var(--bark); }
+    .search-input::placeholder { color:rgba(30,18,7,0.25); }
+    .search-close { width:40px; height:40px; border-radius:50%; border:1.5px solid var(--border); background:transparent; font-size:18px; color:var(--muted); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all var(--trans); flex-shrink:0; }
+    .search-close:hover { border-color:var(--bark); color:var(--bark); }
+    .search-trending { margin-bottom:16px; }
+    .search-trending-label { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
+    .search-pills { display:flex; gap:8px; flex-wrap:wrap; }
+    .search-pill { padding:7px 16px; border-radius:var(--radius-pill); border:1.5px solid var(--border); font-size:12px; color:var(--bark); background:var(--soft); cursor:pointer; transition:all var(--trans); }
+    .search-pill:hover { border-color:var(--gold); color:var(--gold); background:var(--gold-pale); }
+    .search-results { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; max-height:280px; overflow-y:auto; }
+    .search-result-card { background:var(--soft); border-radius:var(--radius-md); overflow:hidden; cursor:pointer; transition:all var(--trans); border:1px solid var(--border); }
+    .search-result-card:hover { border-color:var(--gold); transform:translateY(-2px); }
+    .search-result-img { height:80px; display:flex; align-items:center; justify-content:center; font-size:36px; background:var(--gold-pale); }
+    .search-result-body { padding:10px 12px; }
+    .search-result-name { font-size:12px; font-weight:600; color:var(--bark); margin-bottom:2px; }
+    .search-result-price { font-size:11px; color:var(--gold); font-weight:500; }
+    .search-empty { text-align:center; padding:32px; color:var(--muted); font-size:14px; grid-column:1/-1; }
+    /* ── WHATSAPP FLOAT ─────────────────────────────────────────── */
+    .wa-float { position:fixed; bottom:96px; right:32px; z-index:400; display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+    .wa-bubble { background:white; border-radius:var(--radius-md); padding:14px 18px; font-size:13px; color:var(--bark); box-shadow:0 4px 24px rgba(30,18,7,0.15); max-width:240px; line-height:1.6; border:1px solid var(--border); animation:waBubble 0.4s 2s both; opacity:0; }
+    .wa-bubble strong { display:block; font-weight:600; margin-bottom:2px; }
+    .wa-bubble-close { position:absolute; top:8px; right:10px; font-size:14px; color:var(--muted); cursor:pointer; background:none; border:none; padding:0; }
+    .wa-btn { width:56px; height:56px; border-radius:50%; background:#25D366; display:flex; align-items:center; justify-content:center; font-size:28px; box-shadow:0 4px 20px rgba(37,211,102,0.45); cursor:pointer; border:none; transition:all var(--trans); animation:waBounce 3s 3s ease-in-out infinite; }
+    .wa-btn:hover { transform:scale(1.1); box-shadow:0 6px 28px rgba(37,211,102,0.55); }
+    @keyframes waBubble { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes waBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+    @media(max-width:600px){ .wa-float{bottom:80px;right:16px;} .wa-bubble{display:none;} }
+    /* ── COOKIE BANNER ──────────────────────────────────────────── */
+    .cookie-banner { position:fixed; bottom:0; left:0; right:0; z-index:450; background:var(--bark); padding:20px 48px; display:flex; align-items:center; justify-content:space-between; gap:24px; transform:translateY(100%); transition:transform 0.5s cubic-bezier(0.4,0,0.2,1); box-shadow:0 -4px 32px rgba(30,18,7,0.2); flex-wrap:wrap; }
+    .cookie-banner.show { transform:translateY(0); }
+    .cookie-text { font-size:13px; color:rgba(253,248,242,0.75); line-height:1.7; max-width:600px; font-weight:300; }
+    .cookie-text a { color:var(--gold-lt); text-decoration:underline; }
+    .cookie-actions { display:flex; gap:10px; flex-shrink:0; flex-wrap:wrap; }
+    .cookie-btn { padding:10px 22px; border-radius:var(--radius-pill); font-size:12px; letter-spacing:1px; text-transform:uppercase; font-weight:500; cursor:pointer; transition:all var(--trans); white-space:nowrap; }
+    .cookie-accept { background:var(--gold); color:white; border:none; }
+    .cookie-accept:hover { background:var(--gold-deep); }
+    .cookie-decline { background:transparent; color:rgba(253,248,242,0.6); border:1.5px solid rgba(253,248,242,0.2); }
+    .cookie-decline:hover { border-color:rgba(253,248,242,0.5); color:var(--cream); }
+    @media(max-width:600px){ .cookie-banner{padding:16px;} .cookie-actions{width:100%;} .cookie-btn{flex:1;text-align:center;} }
+    /* ── PAGE LOADER ────────────────────────────────────────────── */
+    .page-loader { position:fixed; inset:0; z-index:9999; background:var(--cream); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; transition:opacity 0.5s ease, visibility 0.5s ease; }
+    .page-loader.hidden { opacity:0; visibility:hidden; }
+    .loader-logo { font-family:var(--serif); font-size:28px; font-weight:600; color:var(--bark); }
+    .loader-logo em { font-style:italic; color:var(--gold); }
+    .loader-paw { font-size:40px; animation:loaderPaw 1s ease-in-out infinite; }
+    .loader-bar { width:120px; height:2px; background:var(--border); border-radius:1px; overflow:hidden; }
+    .loader-fill { height:100%; background:linear-gradient(90deg,var(--gold),var(--gold-lt)); border-radius:1px; animation:loaderFill 1.2s ease-in-out forwards; }
+    @keyframes loaderPaw { 0%,100%{transform:scale(1) rotate(-5deg)} 50%{transform:scale(1.15) rotate(5deg)} }
+    @keyframes loaderFill { from{width:0} to{width:100%} }
+  </style>
+</head>
+<body>
+
+<!-- ANNOUNCE -->
+<div class="announce">
+  <div class="announce-track">
+    <div class="announce-item"><span>🌿</span> 100% natural ingredients</div><div class="announce-sep"></div>
+    <div class="announce-item"><span>✦</span> Free shipping above ₹999</div><div class="announce-sep"></div>
+    <div class="announce-item"><span>🧪</span> Vet formulated & approved</div><div class="announce-sep"></div>
+    <div class="announce-item"><span>🐰</span> Cruelty free always</div><div class="announce-sep"></div>
+    <div class="announce-item"><span>✦</span> Use VELVETNEW for 20% off</div><div class="announce-sep"></div>
+    <div class="announce-item"><span>🌿</span> 100% natural ingredients</div><div class="announce-sep"></div>
+    <div class="announce-item"><span>✦</span> Free shipping above ₹999</div><div class="announce-sep"></div>
+    <div class="announce-item"><span>🧪</span> Vet formulated & approved</div><div class="announce-sep"></div>
+    <div class="announce-item"><span>🐰</span> Cruelty free always</div><div class="announce-sep"></div>
+    <div class="announce-item"><span>✦</span> Use VELVETNEW for 20% off</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="navbar">
+  <a href="index.html" class="nav-logo">Velvet <em>Paws</em> 🐾</a>
+  <ul class="nav-links">
+    <li><a href="bath-grooming.html">Bath &amp; Grooming</a></li>
+    <li><a href="natural-wellness.html" class="active">Wellness</a></li>
+    <li><a href="pawcare.html">Paw Care</a></li>
+    <li><a href="giftsets.html">Gift Sets</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="journal.html">Journal</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-icon">🔍</button>
+    <button class="nav-icon">♡</button>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+    <button class="nav-cart" onclick="openCart()">Cart <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</nav>
+
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" id="mobileNav">
+  <a href="index.html" onclick="closeMobileNav()">Home</a>
+  <a href="bath-grooming.html" onclick="closeMobileNav()">Bath & Grooming</a>
+  <a href="natural-wellness.html" onclick="closeMobileNav()">Natural Wellness</a>
+  <a href="pawcare.html" onclick="closeMobileNav()">Paw Care</a>
+  <a href="giftsets.html" onclick="closeMobileNav()">Gift Sets</a>
+  <a href="about.html" onclick="closeMobileNav()">About Us</a>
+  <a href="journal.html" onclick="closeMobileNav()">Journal</a>
+  <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+</nav>
+<!-- BREADCRUMB -->
+<nav class="breadcrumb">
+  <a href="index.html">Home</a><span style="opacity:.4;margin:0 4px">›</span>
+  <a href="#">Shop</a><span style="opacity:.4;margin:0 4px">›</span>
+  <span class="breadcrumb-cur">Natural Wellness</span>
+</nav>
+
+<!-- HERO -->
+<div class="col-hero">
+  <div class="col-hero-left">
+    <div class="col-hero-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">29 Wellness Products</span></div>
+    <h1 class="col-hero-title">Natural <em>Wellness</em></h1>
+    <p class="col-hero-sub">Holistic care rooted in nature. Calming blends, immunity boosters, and soothing remedies crafted to keep your pup thriving — inside and out.</p>
+    <div class="col-hero-stats">
+      <div class="hero-stat-pill"><span>🌿</span><span>Plant-based only</span></div>
+      <div class="hero-stat-pill"><span>🧪</span><span><strong>Vet</strong> formulated</span></div>
+      <div class="hero-stat-pill"><span>⭐</span><span><strong>4.8</strong> avg rating</span></div>
+    </div>
+  </div>
+  <div class="col-hero-right">
+    <div class="hero-big-emoji">🌿</div>
+    <div class="hero-cards-row">
+      <div class="hero-mini-card"><div class="hmc-num">29</div><div class="hmc-lbl">Products</div></div>
+      <div class="hero-mini-card"><div class="hmc-num">100%</div><div class="hmc-lbl">Natural</div></div>
+      <div class="hero-mini-card"><div class="hmc-num">4.8★</div><div class="hmc-lbl">Rated</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SUBCATS -->
+<div class="subcats">
+  <button class="subcat-pill active" onclick="filterSub(this,'all')"><span>✦</span> All</button>
+  <button class="subcat-pill" onclick="filterSub(this,'calming')"><span>😌</span> Calming & Anxiety</button>
+  <button class="subcat-pill" onclick="filterSub(this,'immunity')"><span>🛡️</span> Immunity</button>
+  <button class="subcat-pill" onclick="filterSub(this,'skin')"><span>🌸</span> Skin & Coat Health</button>
+  <button class="subcat-pill" onclick="filterSub(this,'digestion')"><span>🫙</span> Digestion</button>
+  <button class="subcat-pill" onclick="filterSub(this,'aromatherapy')"><span>🕯️</span> Aromatherapy</button>
+</div>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="toolbar-left">
+    <span class="result-count">Showing <strong id="resultCount">29</strong> products</span>
+    <button class="filter-toggle" id="filterBtn" onclick="toggleSidebar()">⚙ Filters</button>
+  </div>
+  <div class="toolbar-right">
+    <span class="sort-label">Sort</span>
+    <select class="sort-select" id="sortSelect" onchange="showToast('Sorted by: '+this.options[this.selectedIndex].text)">
+      <option>Featured</option><option>Newest</option>
+      <option>Price: Low to High</option><option>Price: High to Low</option>
+      <option>Highest Rated</option>
+    </select>
+    <div class="view-btns">
+      <button class="view-btn active" onclick="setView('grid-3',this)">⊞</button>
+      <button class="view-btn" onclick="setView('grid-2',this)">▤</button>
+      <button class="view-btn" onclick="setView('grid-list',this)">☰</button>
+    </div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="collection-body">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="filter-section">
+      <div class="filter-title" onclick="toggleFilter(this)">Wellness Category <span class="filter-arrow open">▾</span></div>
+      <div class="filter-opts">
+        <label class="filter-opt" onclick="this.classList.toggle('checked')"><div class="f-check"></div><span class="f-label">Calming & Anxiety</span><span class="f-count">8</span></label>
+        <label class="filter-opt" onclick="this.classList.toggle('checked')"><div class="f-check"></div><span class="f-label">Immunity Support</span><span class="f-count">6</span></label>
+        <label class="filter-opt" onclick="this.classList.toggle('checked')"><div class="f-check"></div><span class="f-label">Skin & Coat Health</span><span class="f-count">7</span></label>
+        <label class="filter-opt" onclick="this.classList.toggle('checked')"><div class="f-check"></div><span class="f-label">Digestive Health</span><span class="f-count">5</span></label>
+        <label class="filter-opt" onclick="this.classList.toggle('checked')"><div class="f-check"></div><span class="f-label">Aromatherapy</span><span class="f-count">3</span></label>
+      </div>
+    </div>
+    <div class="filter-section">
+      <div class="filter-title" onclick="toggleFilter(this)">Key Ingredient <span class="filter-arrow open">▾</span></div>
+      <div class="filter-opts">
+        <label class="filter-opt" onclick="this.classList.toggle('checked')"><div class="f-check"></div><span class="f-label">Lavender</span></label>
+        <label class="filter-opt" onclick="this.classList.toggle('checked')"><div class="f-check"></div><span class="f-label">Chamomile</span></label>
+        <label class="filter-opt" onclick="this.classList.toggle('checked')"><div class="f-check"></div><span class="f-label">Ashwagandha</span></label>
+        <label class="filter-opt" onclick="this.classList.toggle('checked')"><div class="f-check"></div><span class="f-label">Aloe Vera</span></label>
+        <label class="filter-opt" onclick="this.classList.toggle('checked')"><div class="f-check"></div><span class="f-label">Turmeric</span></label>
+        <label class="filter-opt" onclick="this.classList.toggle('checked')"><div class="f-check"></div><span class="f-label">Neem</span></label>
+      </div>
+    </div>
+    <div class="filter-section">
+      <div class="filter-title" onclick="toggleFilter(this)">Price Range <span class="filter-arrow open">▾</span></div>
+      <div class="price-range">
+        <input type="range" class="price-slider" min="0" max="3000" value="2000" oninput="document.getElementById('priceVal').textContent='Up to ₹'+parseInt(this.value).toLocaleString('en-IN')">
+        <div class="price-range-labels"><span>₹0</span><span>₹3,000</span></div>
+        <div class="price-val" id="priceVal">Up to ₹2,000</div>
+      </div>
+    </div>
+    <div class="filter-section">
+      <div class="filter-title" onclick="toggleFilter(this)">Form <span class="filter-arrow open">▾</span></div>
+      <div class="filter-opts">
+        <label class="filter-opt" onclick="this.classList.toggle('checked')"><div class="f-check"></div><span class="f-label">Spray / Mist</span><span class="f-count">9</span></label>
+        <label class="filter-opt" onclick="this.classList.toggle('checked')"><div class="f-check"></div><span class="f-label">Oil / Serum</span><span class="f-count">7</span></label>
+        <label class="filter-opt" onclick="this.classList.toggle('checked')"><div class="f-check"></div><span class="f-label">Balm / Cream</span><span class="f-count">8</span></label>
+        <label class="filter-opt" onclick="this.classList.toggle('checked')"><div class="f-check"></div><span class="f-label">Supplement</span><span class="f-count">5</span></label>
+      </div>
+    </div>
+    <button class="clear-btn" onclick="clearFilters()">✕ Clear All Filters</button>
+  </aside>
+
+  <!-- PRODUCTS -->
+  <div class="products-area">
+    <!-- Wellness banner -->
+    <div class="wellness-banner reveal">
+      <span class="wb-icon">🌱</span>
+      <div class="wb-text">
+        <strong>Every product is plant-based, vet-formulated, and cruelty free</strong>
+        <span>No synthetic fragrances, no harsh chemicals. Just pure nature — for a happier, healthier pup.</span>
+      </div>
+      <span class="wb-badge">Certified Natural</span>
+    </div>
+
+    <div class="prods-grid grid-3" id="productsGrid" data-category="natural-wellness">
+
+      <article class="prod-card reveal reveal-delay-1" data-sub="calming">
+        <div class="prod-card-img" style="background:#f0eefd;"><span class="prod-card-emoji">🌸</span><span class="prod-tag tag-best">Bestseller</span><button class="prod-wish-btn" onclick="toggleWish(event,this)">♡</button><div class="prod-quick" onclick="showToast('Quick view coming soon!')">Quick View →</div></div>
+        <div class="prod-card-body"><p class="prod-card-brand">Velvet Paws</p><h2 class="prod-card-name">Lavender Calm Mist</h2><div class="prod-card-stars">★★★★★ <span>(158)</span></div><p class="prod-card-desc">Aromatherapy spritz with pure lavender and chamomile to ease anxiety and calm nervous pups.</p><div class="prod-card-footer"><div><span class="prod-card-price">₹649</span></div><button class="prod-add" onclick="addToCart({name:'Lavender Calm Mist',price:649,emoji:'🌸',variant:'200ml'})">+ Add</button></div></div>
+      </article>
+
+      <article class="prod-card reveal reveal-delay-2" data-sub="skin">
+        <div class="prod-card-img" style="background:#eef5ec;"><span class="prod-card-emoji">🌿</span><span class="prod-tag tag-org">Organic</span><button class="prod-wish-btn" onclick="toggleWish(event,this)">♡</button><div class="prod-quick" onclick="showToast('Quick view coming soon!')">Quick View →</div></div>
+        <div class="prod-card-body"><p class="prod-card-brand">Velvet Paws</p><h2 class="prod-card-name">Neem Skin Serum</h2><div class="prod-card-stars">★★★★★ <span>(112)</span></div><p class="prod-card-desc">Cold-pressed neem and tulsi serum that soothes hot spots, rashes, and irritated skin naturally.</p><div class="prod-card-footer"><div><span class="prod-card-price">₹749</span></div><button class="prod-add" onclick="addToCart({name:'Neem Skin Serum',price:749,emoji:'🌿',variant:'30ml'})">+ Add</button></div></div>
+      </article>
+
+      <article class="prod-card reveal reveal-delay-3" data-sub="immunity">
+        <div class="prod-card-img" style="background:#fff8e8;"><span class="prod-card-emoji">🛡️</span><span class="prod-tag tag-new">New</span><button class="prod-wish-btn" onclick="toggleWish(event,this)">♡</button><div class="prod-quick" onclick="showToast('Quick view coming soon!')">Quick View →</div></div>
+        <div class="prod-card-body"><p class="prod-card-brand">Velvet Paws</p><h2 class="prod-card-name">Immunity Booster Oil</h2><div class="prod-card-stars">★★★★☆ <span>(63)</span></div><p class="prod-card-desc">Ashwagandha, turmeric & moringa blend to strengthen immunity and vitality from within.</p><div class="prod-card-footer"><div><span class="prod-card-price">₹899</span></div><button class="prod-add" onclick="addToCart({name:'Immunity Booster Oil',price:899,emoji:'🛡️',variant:'50ml'})">+ Add</button></div></div>
+      </article>
+
+      <article class="prod-card reveal reveal-delay-1" data-sub="aromatherapy">
+        <div class="prod-card-img" style="background:#fdf4e4;"><span class="prod-card-emoji">🕯️</span><button class="prod-wish-btn" onclick="toggleWish(event,this)">♡</button><div class="prod-quick" onclick="showToast('Quick view coming soon!')">Quick View →</div></div>
+        <div class="prod-card-body"><p class="prod-card-brand">Velvet Paws</p><h2 class="prod-card-name">Calming Room Diffuser</h2><div class="prod-card-stars">★★★★★ <span>(88)</span></div><p class="prod-card-desc">Pet-safe essential oil blend diffuser for a tranquil home environment — great for anxious dogs.</p><div class="prod-card-footer"><div><span class="prod-card-price">₹1,099</span><span class="prod-card-old">₹1,399</span></div><button class="prod-add" onclick="addToCart({name:'Calming Room Diffuser',price:1099,emoji:'🕯️',variant:'Standard'})">+ Add</button></div></div>
+      </article>
+
+      <article class="prod-card reveal reveal-delay-2" data-sub="digestion">
+        <div class="prod-card-img" style="background:#eef5ec;"><span class="prod-card-emoji">🫙</span><span class="prod-tag tag-vet">Vet Pick</span><button class="prod-wish-btn" onclick="toggleWish(event,this)">♡</button><div class="prod-quick" onclick="showToast('Quick view coming soon!')">Quick View →</div></div>
+        <div class="prod-card-body"><p class="prod-card-brand">Velvet Paws</p><h2 class="prod-card-name">Probiotic Gut Blend</h2><div class="prod-card-stars">★★★★★ <span>(201)</span></div><p class="prod-card-desc">Live probiotic cultures with prebiotic fibre to support a healthy gut and improve digestion.</p><div class="prod-card-footer"><div><span class="prod-card-price">₹799</span></div><button class="prod-add" onclick="addToCart({name:'Probiotic Gut Blend',price:799,emoji:'🫙',variant:'60 caps'})">+ Add</button></div></div>
+      </article>
+
+      <article class="prod-card reveal reveal-delay-3" data-sub="calming">
+        <div class="prod-card-img" style="background:#f5f0fb;"><span class="prod-card-emoji">💜</span><button class="prod-wish-btn" onclick="toggleWish(event,this)">♡</button><div class="prod-quick" onclick="showToast('Quick view coming soon!')">Quick View →</div></div>
+        <div class="prod-card-body"><p class="prod-card-brand">Velvet Paws</p><h2 class="prod-card-name">Thunderstorm Relief Spray</h2><div class="prod-card-stars">★★★★★ <span>(174)</span></div><p class="prod-card-desc">Fast-acting calming spray with valerian root and CBD-free botanical extracts. Works in minutes.</p><div class="prod-card-footer"><div><span class="prod-card-price">₹849</span></div><button class="prod-add" onclick="addToCart({name:'Thunderstorm Relief Spray',price:849,emoji:'💜',variant:'100ml'})">+ Add</button></div></div>
+      </article>
+
+      <article class="prod-card reveal reveal-delay-1" data-sub="skin">
+        <div class="prod-card-img" style="background:#faecd8;"><span class="prod-card-emoji">🌻</span><span class="prod-tag tag-org">Organic</span><button class="prod-wish-btn" onclick="toggleWish(event,this)">♡</button><div class="prod-quick" onclick="showToast('Quick view coming soon!')">Quick View →</div></div>
+        <div class="prod-card-body"><p class="prod-card-brand">Velvet Paws</p><h2 class="prod-card-name">Sunflower Coat Oil</h2><div class="prod-card-stars">★★★★☆ <span>(79)</span></div><p class="prod-card-desc">Cold-pressed sunflower and rosehip oil blend to add lustrous shine and deep moisture to fur.</p><div class="prod-card-footer"><div><span class="prod-card-price">₹699</span></div><button class="prod-add" onclick="addToCart({name:'Sunflower Coat Oil',price:699,emoji:'🌻',variant:'60ml'})">+ Add</button></div></div>
+      </article>
+
+      <article class="prod-card reveal reveal-delay-2" data-sub="immunity">
+        <div class="prod-card-img" style="background:#fff3e8;"><span class="prod-card-emoji">🍯</span><span class="prod-tag tag-new">New</span><button class="prod-wish-btn" onclick="toggleWish(event,this)">♡</button><div class="prod-quick" onclick="showToast('Quick view coming soon!')">Quick View →</div></div>
+        <div class="prod-card-body"><p class="prod-card-brand">Velvet Paws</p><h2 class="prod-card-name">Manuka Honey Supplement</h2><div class="prod-card-stars">★★★★★ <span>(52)</span></div><p class="prod-card-desc">Raw manuka honey with antioxidant-rich botanicals for seasonal immunity and energy.</p><div class="prod-card-footer"><div><span class="prod-card-price">₹1,199</span></div><button class="prod-add" onclick="addToCart({name:'Manuka Honey Supplement',price:1199,emoji:'🍯',variant:'250g'})">+ Add</button></div></div>
+      </article>
+
+      <article class="prod-card reveal reveal-delay-3" data-sub="calming">
+        <div class="prod-card-img" style="background:#eef5ec;"><span class="prod-card-emoji">🧘</span><span class="prod-tag tag-best">Top Rated</span><button class="prod-wish-btn" onclick="toggleWish(event,this)">♡</button><div class="prod-quick" onclick="showToast('Quick view coming soon!')">Quick View →</div></div>
+        <div class="prod-card-body"><p class="prod-card-brand">Velvet Paws</p><h2 class="prod-card-name">Wellness Bundle</h2><div class="prod-card-stars">★★★★★ <span>(308)</span></div><p class="prod-card-desc">Our complete natural wellness kit — calming mist, probiotic blend, skin serum & coat oil in one box.</p><div class="prod-card-footer"><div><span class="prod-card-price">₹2,799</span><span class="prod-card-old">₹3,600</span></div><button class="prod-add" onclick="addToCart({name:'Wellness Bundle',price:2799,emoji:'🧘',variant:'Full Set'})">+ Add</button></div></div>
+      </article>
+
+    </div>
+
+    <div class="pagination reveal">
+      <button class="page-btn active">1</button>
+      <button class="page-btn" onclick="showToast('Loading page 2...')">2</button>
+      <button class="page-btn" onclick="showToast('Loading page 3...')">3</button>
+      <button class="page-btn" style="border:none;background:transparent;color:var(--muted)">…</button>
+      <button class="page-btn" onclick="showToast('Loading page 4...')">4</button>
+    </div>
+  </div>
+</div>
+
+<!-- BENEFITS -->
+<div class="benefits">
+  <div class="benefit reveal"><span class="benefit-icon">🌱</span><div class="benefit-title">100% Plant-Based</div><div class="benefit-sub">No synthetic chemicals, dyes, or artificial preservatives</div></div>
+  <div class="benefit reveal reveal-delay-1"><span class="benefit-icon">🧪</span><div class="benefit-title">Vet Formulated</div><div class="benefit-sub">Developed with veterinary and naturopathic experts</div></div>
+  <div class="benefit reveal reveal-delay-2"><span class="benefit-icon">🚚</span><div class="benefit-title">Free Shipping</div><div class="benefit-sub">On all orders above ₹999 across India</div></div>
+  <div class="benefit reveal reveal-delay-3"><span class="benefit-icon">↩️</span><div class="benefit-title">30-Day Returns</div><div class="benefit-sub">Hassle-free returns if you're not 100% happy</div></div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Velvet <em>Paws</em> 🐾</div>
+      <p class="footer-tagline">Premium beauty and care for dogs who are purely loved.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">📷</a><a href="#" class="social-btn">📘</a>
+        <a href="#" class="social-btn">🐦</a><a href="#" class="social-btn">▶️</a>
+      </div>
+    </div>
+    <div><p class="footer-head">Shop</p><ul class="footer-links"><li><a href="bath-grooming.html">Bath & Grooming</a></li><li><a href="natural-wellness.html">Natural Wellness</a></li><li><a href="pawcare.html">Coat & Fur Care</a></li><li><a href="pawcare.html">Paw Essentials</a></li></ul></div>
+    <div><p class="footer-head">Company</p><ul class="footer-links"><li><a href="about.html">About Us</a></li><li><a href="journal.html">Journal</a></li><li><a href="careers.html">Careers</a></li><li><a href="#">Press</a></li></ul></div>
+    <div><p class="footer-head">Support</p><ul class="footer-links"><li><a href="contact.html#faq">FAQ</a></li><li><a href="shipping.html">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Velvet Paws. All rights reserved.</p>
+    <p class="footer-copy">🔒 Secure Checkout &nbsp;✦&nbsp; Made in India</p>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true">
+  <div class="cart-head"><h2 class="cart-title">Your Cart 🐾</h2><button class="cart-close" onclick="closeCart()">✕</button></div>
+  <div class="cart-body" id="cartBody"><div class="cart-empty" id="cartEmpty"><span class="cart-empty-icon">🛒</span><p style="font-size:14px;line-height:1.7">Your cart is empty.<br>Explore our wellness range!</p><button class="cart-empty-btn" onclick="closeCart()">Start Shopping</button></div></div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="cart-subtotal"><span class="cs-lbl">Subtotal</span><span class="cs-val" id="cartTotal">₹0</span></div>
+    <div class="cart-ship-msg" id="shipMsg">🚚 Add ₹999 more for free shipping!</div>
+    <div class="cart-ship-bar"><div class="cart-ship-fill" id="shipFill" style="width:0%"></div></div>
+    <button class="cart-cta">Proceed to Checkout →</button>
+    <button class="cart-cta2" onclick="closeCart()">Continue Shopping</button>
+    <p class="cart-note">🔒 Secure checkout · Free 30-day returns</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast"><span>🌿</span><span id="toastMsg">Done!</span></div>
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  let cartData=[];
+  function addToCart(item){const ex=cartData.find(i=>i.name===item.name&&i.variant===item.variant);if(ex){ex.qty++;ex.price+=item.price;}else{cartData.push({...item,qty:1,id:Date.now()+Math.random()});}renderCart();showToast(item.name+' added! 🌿');setTimeout(openCart,350);}
+  function removeFromCart(id){cartData=cartData.filter(i=>i.id!==id);renderCart();}
+  function changeQty(id,d){const item=cartData.find(i=>i.id===id);if(!item)return;const u=item.price/item.qty;item.qty=Math.max(1,item.qty+d);item.price=item.qty*u;renderCart();}
+  function renderCart(){const body=document.getElementById('cartBody'),foot=document.getElementById('cartFoot'),empty=document.getElementById('cartEmpty');document.getElementById('cartCount').textContent=cartData.reduce((s,i)=>s+i.qty,0);if(!cartData.length){empty.style.display='flex';foot.style.display='none';body.innerHTML='';body.appendChild(empty);return;}empty.style.display='none';foot.style.display='block';body.innerHTML=cartData.map(item=>`<div class="cart-item"><div class="ci-img">${item.emoji||'🌿'}</div><div class="ci-info"><div class="ci-brand">Velvet Paws</div><div class="ci-name">${item.name}</div><div class="ci-variant">${item.variant||''}</div><div class="ci-row"><div class="ci-qty"><button class="ci-q-btn" onclick="changeQty(${item.id},-1)">−</button><span class="ci-q-num">${item.qty}</span><button class="ci-q-btn" onclick="changeQty(${item.id},1)">+</button></div><div style="display:flex;align-items:center;gap:6px"><span class="ci-price">₹${item.price.toLocaleString('en-IN')}</span><button class="ci-remove" onclick="removeFromCart(${item.id})">✕</button></div></div></div></div>`).join('');const total=cartData.reduce((s,i)=>s+i.price,0);document.getElementById('cartTotal').textContent='₹'+total.toLocaleString('en-IN');const rem=Math.max(0,999-total),pct=Math.min(100,(total/999)*100);document.getElementById('shipFill').style.width=pct+'%';const msg=document.getElementById('shipMsg');if(!rem){msg.textContent='🎉 Free shipping unlocked!';msg.style.color='var(--sage)';}else{msg.innerHTML=`🚚 Add ₹${rem} more for free shipping!`;msg.style.color='';}}
+  function openCart(){document.getElementById('cartDrawer').classList.add('open');document.getElementById('cartOverlay').classList.add('open');document.body.style.overflow='hidden';}
+  function closeCart(){document.getElementById('cartDrawer').classList.remove('open');document.getElementById('cartOverlay').classList.remove('open');document.body.style.overflow='';}
+  function toggleWish(e,btn){e.stopPropagation();const on=btn.textContent.trim()==='♥';btn.textContent=on?'♡':'♥';btn.style.color=on?'':'#e05050';showToast(on?'Removed from wishlist':'Added to wishlist! ♥');}
+  let toastTimer;
+  function showToast(msg){clearTimeout(toastTimer);const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=msg;t.classList.add('show');toastTimer=setTimeout(()=>t.classList.remove('show'),3000);}
+  function toggleSidebar(){const sb=document.getElementById('sidebar'),btn=document.getElementById('filterBtn');sb.classList.toggle('open');btn.classList.toggle('active');}
+  function toggleFilter(el){const arrow=el.querySelector('.filter-arrow'),opts=el.nextElementSibling,open=arrow.classList.contains('open');arrow.classList.toggle('open',!open);opts.style.display=open?'none':'flex';}
+  function clearFilters(){document.querySelectorAll('.filter-opt.checked').forEach(el=>el.classList.remove('checked'));showToast('Filters cleared');}
+  function filterSub(btn,sub){document.querySelectorAll('.subcat-pill').forEach(p=>p.classList.remove('active'));btn.classList.add('active');const cards=document.querySelectorAll('.prod-card');let count=0;cards.forEach(card=>{const show=sub==='all'||card.dataset.sub===sub;card.style.display=show?'':'none';if(show)count++;});document.getElementById('resultCount').textContent=count;showToast('Showing '+count+' products');}
+  function setView(cls,btn){document.querySelectorAll('.view-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('prodsGrid').className='prods-grid '+cls;}
+  window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>40);document.getElementById('btt').classList.toggle('visible',window.scrollY>300);},{passive:true});
+  const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  function toggleMobileNav(){document.getElementById('mobileNav').classList.toggle('open');document.getElementById('hamburger').classList.toggle('open');document.body.style.overflow=document.getElementById('mobileNav').classList.contains('open')?'hidden':'';}
+  function closeMobileNav(){document.getElementById('mobileNav').classList.remove('open');document.getElementById('hamburger').classList.remove('open');document.body.style.overflow='';}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart();});
+
+  // ── SEARCH MODAL ────────────────────────────────────────────────
+  const searchProducts = [
+    {name:'Silk Coat Shampoo',price:'₹799',emoji:'🧴',url:'product.html'},
+    {name:'Golden Paw Balm',price:'₹649',emoji:'🐾',url:'pawcare.html'},
+    {name:'Lavender Calm Mist',price:'₹649',emoji:'🌸',url:'natural-wellness.html'},
+    {name:'Deep Nourish Coat Oil',price:'₹799',emoji:'💆',url:'pawcare.html'},
+    {name:'Bamboo Detangle Brush',price:'₹549',emoji:'🪮',url:'pawcare.html'},
+    {name:'Paw Foam Cleanser',price:'₹399',emoji:'🫧',url:'pawcare.html'},
+    {name:'Silk Coat Serum',price:'₹899',emoji:'✨',url:'pawcare.html'},
+    {name:'Royal Pamper Kit',price:'₹2,999',emoji:'🎁',url:'giftsets.html'},
+    {name:'Natural Wellness Bundle',price:'₹2,399',emoji:'🌿',url:'giftsets.html'},
+    {name:'Probiotic Gut Drops',price:'₹849',emoji:'🔬',url:'natural-wellness.html'},
+    {name:'Calming Night Mist',price:'₹749',emoji:'🌙',url:'natural-wellness.html'},
+    {name:'Birthday Bark Box',price:'₹1,799',emoji:'🎂',url:'giftsets.html'},
+  ];
+  function openSearch() {
+    document.getElementById('searchModal').classList.add('open');
+    document.getElementById('searchOverlay').classList.add('open');
+    document.body.style.overflow='hidden';
+    setTimeout(()=>document.getElementById('searchInput').focus(),100);
+  }
+  function closeSearch() {
+    document.getElementById('searchModal').classList.remove('open');
+    document.getElementById('searchOverlay').classList.remove('open');
+    document.body.style.overflow='';
+    document.getElementById('searchInput').value='';
+    document.getElementById('searchResults').innerHTML='';
+    document.getElementById('searchTrending').style.display='';
+  }
+  function doSearch(q) {
+    document.getElementById('searchInput').value=q;
+    handleSearch(q);
+  }
+  function handleSearch(q) {
+    const res = document.getElementById('searchResults');
+    const trending = document.getElementById('searchTrending');
+    if (!q.trim()) { res.innerHTML=''; trending.style.display=''; return; }
+    trending.style.display='none';
+    const matches = searchProducts.filter(p=>p.name.toLowerCase().includes(q.toLowerCase()));
+    if (!matches.length) { res.innerHTML='<div class=\"search-empty\">No products found for &ldquo;'+q+'&rdquo;<br><small>Try: shampoo, balm, brush</small></div>'; return; }
+    res.innerHTML = matches.map(p=>`<div class="search-result-card" onclick="window.location.href='${p.url}'"><div class="search-result-img">${p.emoji}</div><div class="search-result-body"><div class="search-result-name">${p.name}</div><div class="search-result-price">${p.price}</div></div></div>`).join('');
+  }
+  document.addEventListener('keydown',e=>{ if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();openSearch();} if(e.key==='Escape'){closeSearch();} });
+
+  // ── COOKIE BANNER ───────────────────────────────────────────────
+  (function(){
+    if (!localStorage.getItem('vp_cookie_consent')) {
+      setTimeout(()=>document.getElementById('cookieBanner').classList.add('show'), 1800);
+    }
+  })();
+  function closeCookie(accept) {
+    localStorage.setItem('vp_cookie_consent', accept ? 'accepted' : 'declined');
+    const b = document.getElementById('cookieBanner');
+    b.style.transform='translateY(100%)';
+    setTimeout(()=>b.remove(), 500);
+  }
+
+  // ── PAGE LOADER ──────────────────────────────────────────────────
+  function hideLoader() {
+    const loader = document.getElementById('pageLoader');
+    if (loader && !loader.classList.contains('hidden')) loader.classList.add('hidden');
+  }
+  window.addEventListener('load', function(){ setTimeout(hideLoader, 900); });
+  setTimeout(hideLoader, 1500); // fallback: never stay stuck past 1.5s
+</script>
+
+<!-- SEARCH MODAL -->
+<div class="search-overlay" id="searchOverlay" onclick="closeSearch()"></div>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-modal-inner">
+    <div class="search-bar">
+      <span class="search-bar-icon">🔍</span>
+      <input class="search-input" id="searchInput" type="text" placeholder="Search products, ingredients…" oninput="handleSearch(this.value)" autocomplete="off" />
+      <button class="search-close" onclick="closeSearch()" aria-label="Close search">✕</button>
+    </div>
+    <div class="search-trending" id="searchTrending">
+      <div class="search-trending-label">Trending searches</div>
+      <div class="search-pills">
+        <span class="search-pill" onclick="doSearch('Silk Coat Shampoo')">Silk Coat Shampoo</span>
+        <span class="search-pill" onclick="doSearch('Paw Balm')">Paw Balm</span>
+        <span class="search-pill" onclick="doSearch('Calming Mist')">Calming Mist</span>
+        <span class="search-pill" onclick="doSearch('Gift Set')">Gift Set</span>
+        <span class="search-pill" onclick="doSearch('Puppy')">Puppy</span>
+        <span class="search-pill" onclick="doSearch('Coat Oil')">Coat Oil</span>
+      </div>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-float" id="waFloat">
+  <div class="wa-bubble" id="waBubble" style="position:relative">
+    <button class="wa-bubble-close" onclick="document.getElementById('waBubble').style.display='none'" aria-label="Close">✕</button>
+    <strong>Hi there! 🐾</strong>
+    Need help choosing the right product for your dog? Chat with us!
+  </div>
+  <button class="wa-btn" onclick="window.open('https://wa.me/918045678900?text=Hi%20Velvet%20Paws!%20I%20need%20help%20with%20my%20dog%20care%20products.','_blank')" aria-label="Chat on WhatsApp">💬</button>
+</div>
+
+<!-- COOKIE BANNER -->
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+  <div class="cookie-text">
+    🍪 We use cookies to improve your experience, personalise content and analyse our traffic. By clicking "Accept", you consent to our use of cookies. <a href="privacy.html">Privacy Policy</a>
+  </div>
+  <div class="cookie-actions">
+    <button class="cookie-btn cookie-decline" onclick="closeCookie(false)">Decline</button>
+    <button class="cookie-btn cookie-accept" onclick="closeCookie(true)">Accept All</button>
+  </div>
+</div>
+
+<!-- PAGE LOADER -->
+<div class="page-loader" id="pageLoader">
+  <div class="loader-logo">Velvet <em>Paws</em></div>
+  <div class="loader-paw">🐾</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+<script src="api.js"></script>
+</body>
+</html>

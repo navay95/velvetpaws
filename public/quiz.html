@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Your Dog's Perfect Routine — Velvet Paws</title>
+  <meta name="description" content="Answer 5 quick questions and get a personalised dog grooming & wellness routine. Free, instant, vet-approved." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://velvetpaws.in/quiz.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Find Your Dog's Perfect Routine — Velvet Paws" />
+  <meta property="og:description" content="Answer 5 quick questions and get a personalised dog grooming & wellness routine. Free, instant, vet-approved." />
+  <meta property="og:url" content="https://velvetpaws.in/quiz.html" />
+  <meta property="og:image" content="https://velvetpaws.in/og-default.jpg" />
+  <meta property="og:site_name" content="Velvet Paws" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Find Your Dog's Perfect Routine — Velvet Paws" />
+  <meta name="twitter:description" content="Answer 5 quick questions and get a personalised dog grooming & wellness routine. Free, instant, vet-approved." />
+  <meta name="description" content="Answer 5 quick questions to discover the perfect Velvet Paws grooming and wellness routine for your dog's breed, coat and lifestyle." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .quiz-wrap { max-width: 740px; margin: 0 auto; padding: 56px 24px 80px; }
+    .quiz-hero { text-align: center; margin-bottom: 48px; }
+    .quiz-eyebrow { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .eyebrow-line { width: 36px; height: 1.5px; background: var(--gold); }
+    .eyebrow-text { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+    .quiz-title { font-family: var(--serif); font-size: 46px; font-weight: 600; line-height: 1.1; margin-bottom: 14px; }
+    .quiz-title em { font-style: italic; color: var(--gold); }
+    .quiz-sub { font-size: 15px; color: var(--muted); line-height: 1.85; font-weight: 300; max-width: 480px; margin: 0 auto 24px; }
+    .quiz-progress-wrap { margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
+    .quiz-progress-label { font-size: 12px; color: var(--muted); }
+    .quiz-progress-bar { width: 100%; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; margin-bottom: 40px; }
+    .quiz-progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-lt)); border-radius: 2px; transition: width 0.5s ease; }
+    .quiz-step { display: none; animation: fadeUp 0.4s ease; }
+    .quiz-step.active { display: block; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+    .quiz-q { font-family: var(--serif); font-size: 28px; font-weight: 600; margin-bottom: 8px; line-height: 1.25; }
+    .quiz-q-sub { font-size: 13px; color: var(--muted); margin-bottom: 28px; font-weight: 300; }
+    .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 32px; }
+    .quiz-option { background: var(--card); border: 2px solid var(--border); border-radius: var(--radius-md); padding: 20px 18px; cursor: pointer; transition: all var(--trans); display: flex; align-items: center; gap: 14px; text-align: left; }
+    .quiz-option:hover { border-color: var(--gold-lt); background: var(--gold-pale); }
+    .quiz-option.selected { border-color: var(--gold); background: var(--gold-pale); }
+    .quiz-option-icon { font-size: 32px; flex-shrink: 0; }
+    .quiz-option-label { font-size: 14px; font-weight: 600; color: var(--bark); margin-bottom: 2px; }
+    .quiz-option-sub { font-size: 12px; color: var(--muted); font-weight: 300; }
+    .quiz-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .quiz-back { background: transparent; color: var(--bark); padding: 13px 24px; border-radius: var(--radius-pill); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; border: 1.5px solid var(--border); cursor: pointer; transition: all var(--trans); }
+    .quiz-back:hover { border-color: var(--gold); color: var(--gold); }
+    .quiz-next { background: var(--bark); color: var(--cream); padding: 14px 36px; border-radius: var(--radius-pill); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500; cursor: pointer; border: none; transition: all var(--trans); }
+    .quiz-next:hover { background: var(--gold); }
+    .quiz-next:disabled { opacity: 0.4; cursor: not-allowed; }
+    /* RESULTS */
+    .quiz-result { display: none; animation: fadeUp 0.5s ease; }
+    .quiz-result.show { display: block; }
+    .result-hero { background: var(--bark); border-radius: var(--radius-lg); padding: 44px 40px; text-align: center; margin-bottom: 32px; position: relative; overflow: hidden; }
+    .result-hero::before { content: ''; position: absolute; top: -60px; left: 50%; transform: translateX(-50%); width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(201,136,58,0.12) 0%, transparent 70%); pointer-events: none; }
+    .result-icon { font-size: 72px; margin-bottom: 16px; }
+    .result-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .result-name { font-family: var(--serif); font-size: 34px; font-weight: 600; color: var(--cream); margin-bottom: 12px; }
+    .result-name em { font-style: italic; color: var(--gold-lt); }
+    .result-desc { font-size: 14px; color: rgba(253,248,242,0.6); line-height: 1.85; max-width: 480px; margin: 0 auto; font-weight: 300; }
+    .result-products-title { font-family: var(--serif); font-size: 26px; font-weight: 600; margin-bottom: 20px; }
+    .result-products-title em { font-style: italic; color: var(--gold); }
+    .result-products { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-bottom: 28px; }
+    .result-prod { background: var(--card); border-radius: var(--radius-md); border: 1px solid var(--border); overflow: hidden; cursor: pointer; transition: all var(--trans); }
+    .result-prod:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--gold); }
+    .result-prod-img { height: 100px; display: flex; align-items: center; justify-content: center; font-size: 48px; }
+    .result-prod-body { padding: 14px; }
+    .result-prod-name { font-size: 13px; font-weight: 600; color: var(--bark); margin-bottom: 4px; }
+    .result-prod-price { font-size: 12px; color: var(--gold); margin-bottom: 10px; }
+    .result-prod-add { width: 100%; background: var(--bark); color: var(--cream); padding: 9px; border-radius: var(--radius-pill); font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer; border: none; transition: all var(--trans); font-weight: 500; }
+    .result-prod-add:hover { background: var(--gold); }
+    .result-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+    @media(max-width:600px){ .quiz-title{font-size:30px;} .quiz-options{grid-template-columns:1fr;} .result-products{grid-template-columns:1fr 1fr;} .result-hero{padding:32px 24px;} .quiz-wrap{padding:40px 16px 56px;} }
+  
+    /* ── PAGE LOADER ─── */
+    .page-loader{position:fixed;inset:0;z-index:9999;background:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity 0.5s ease,visibility 0.5s ease;}
+    .page-loader.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+    .loader-logo{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--bark);}
+    .loader-logo em{font-style:italic;color:var(--gold);}
+    .loader-paw{font-size:40px;animation:loaderPaw 1s ease-in-out infinite;}
+    .loader-bar{width:120px;height:2px;background:var(--border);border-radius:1px;overflow:hidden;}
+    .loader-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-lt));animation:loaderFill 1.2s ease-in-out forwards;}
+    @keyframes loaderPaw{0%,100%{transform:scale(1) rotate(-5deg)}50%{transform:scale(1.15) rotate(5deg)}}
+    @keyframes loaderFill{from{width:0}to{width:100%}}
+    /* ── SEARCH ─── */
+    .search-overlay{position:fixed;inset:0;background:rgba(30,18,7,0.55);z-index:500;opacity:0;pointer-events:none;transition:opacity .3s ease;backdrop-filter:blur(6px)}.search-overlay.open{opacity:1;pointer-events:all}.search-modal{position:fixed;top:0;left:0;right:0;z-index:501;background:var(--cream);transform:translateY(-100%);transition:transform .4s cubic-bezier(.4,0,.2,1);box-shadow:0 8px 48px rgba(30,18,7,.18)}.search-modal.open{transform:translateY(0)}.search-modal-inner{max-width:760px;margin:0 auto;padding:28px 24px 20px}.search-bar{display:flex;align-items:center;gap:16px;border-bottom:2px solid var(--bark);padding-bottom:16px;margin-bottom:20px}.search-bar-icon{font-size:20px;color:var(--bark)}.search-input{flex:1;font-family:var(--serif);font-size:26px;border:none;outline:none;background:transparent;color:var(--bark)}.search-input::placeholder{color:rgba(30,18,7,.25)}.search-close{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--border);background:transparent;font-size:18px;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center}.search-trending-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}.search-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.search-pill{padding:7px 16px;border-radius:var(--radius-pill);border:1.5px solid var(--border);font-size:12px;color:var(--bark);background:var(--soft);cursor:pointer}.search-pill:hover{border-color:var(--gold);color:var(--gold)}.search-results{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-height:280px;overflow-y:auto}.search-result-card{background:var(--soft);border-radius:var(--radius-md);overflow:hidden;cursor:pointer;border:1px solid var(--border)}.search-result-card:hover{border-color:var(--gold)}.search-result-img{height:80px;display:flex;align-items:center;justify-content:center;font-size:36px;background:var(--gold-pale)}.search-result-body{padding:10px 12px}.search-result-name{font-size:12px;font-weight:600;color:var(--bark)}.search-result-price{font-size:11px;color:var(--gold)}
+    /* ── WHATSAPP ─── */
+    .wa-float{position:fixed;bottom:96px;right:32px;z-index:400;display:flex;flex-direction:column;align-items:flex-end;gap:10px}.wa-bubble{background:white;border-radius:var(--radius-md);padding:14px 18px;font-size:13px;color:var(--bark);box-shadow:0 4px 24px rgba(30,18,7,.15);max-width:240px;line-height:1.6;border:1px solid var(--border)}.wa-bubble strong{display:block;font-weight:600;margin-bottom:2px}.wa-btn{width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 20px rgba(37,211,102,.45);cursor:pointer;border:none;transition:all var(--trans)}.wa-btn:hover{transform:scale(1.1)}
+    /* ── COOKIE ─── */
+    .cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:450;background:var(--bark);padding:20px 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;transform:translateY(100%);transition:transform .5s ease;flex-wrap:wrap;box-shadow:0 -4px 32px rgba(30,18,7,.2)}.cookie-banner.show{transform:translateY(0)}.cookie-text{font-size:13px;color:rgba(253,248,242,.75);line-height:1.7;max-width:600px;font-weight:300}.cookie-text a{color:var(--gold-lt);text-decoration:underline}.cookie-actions{display:flex;gap:10px;flex-shrink:0}.cookie-btn{padding:10px 22px;border-radius:var(--radius-pill);font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:500;cursor:pointer}.cookie-accept{background:var(--gold);color:white;border:none}.cookie-decline{background:transparent;color:rgba(253,248,242,.6);border:1.5px solid rgba(253,248,242,.2)}
+    /* ── CART ─── */
+    .cart-overlay{position:fixed;inset:0;background:rgba(30,18,7,0.45);z-index:300;opacity:0;pointer-events:none;transition:opacity var(--trans);backdrop-filter:blur(4px)}.cart-overlay.open{opacity:1;pointer-events:all}.cart-drawer{position:fixed;top:0;right:0;height:100vh;width:420px;max-width:95vw;background:var(--cream);z-index:301;transform:translateX(100%);transition:transform 0.4s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:var(--shadow-lg)}.cart-drawer.open{transform:translateX(0)}.cart-head{padding:24px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}.cart-title{font-family:var(--serif);font-size:22px;font-weight:600}.cart-close{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:transparent;font-size:16px;color:var(--muted);cursor:pointer;transition:all var(--trans);display:flex;align-items:center;justify-content:center}.cart-close:hover{border-color:var(--bark);color:var(--bark)}.cart-body{flex:1;overflow-y:auto;padding:20px 28px}.cart-empty{display:flex;flex-direction:column;align-items:center;gap:16px;padding:48px 0;text-align:center}.cart-empty-icon{font-size:56px;opacity:.4}.cart-empty-btn{background:var(--bark);color:var(--cream);padding:12px 28px;border-radius:var(--radius-pill);font-size:12px;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;border:none;transition:all var(--trans)}.cart-empty-btn:hover{background:var(--gold)}.cart-foot{padding:20px 28px 28px;border-top:1px solid var(--border);flex-shrink:0}.cart-subtotal{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.cs-lbl{font-size:13px;color:var(--muted)}.cs-val{font-family:var(--serif);font-size:22px;font-weight:600}.cart-ship-bar{height:4px;background:var(--soft);border-radius:2px;margin-bottom:20px;overflow:hidden}.cart-ship-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--sage));border-radius:2px;transition:width .5s ease}.cart-ship-msg{font-size:12px;color:var(--muted);margin-bottom:8px}.cart-cta{width:100%;background:var(--bark);color:var(--cream);padding:16px;border-radius:var(--radius-pill);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;cursor:pointer;border:none;transition:all var(--trans);margin-bottom:10px}.cart-cta:hover{background:var(--gold)}.cart-cta2{width:100%;background:transparent;color:var(--bark);padding:12px;border-radius:var(--radius-pill);font-size:12px;letter-spacing:1px;text-transform:uppercase;border:1.5px solid var(--border);cursor:pointer;transition:all var(--trans);margin-bottom:14px}.cart-cta2:hover{border-color:var(--gold);color:var(--gold)}.cart-note{font-size:11px;color:var(--muted);text-align:center}
+    /* ── SCROLL REVEAL ─── */
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:translateY(0)}.reveal-delay-1{transition-delay:.12s}.reveal-delay-2{transition-delay:.24s}.reveal-delay-3{transition-delay:.36s}
+  </style>
+</head>
+<body>
+<div class="announce" aria-hidden="true"><div class="announce-track"><div class="announce-item">🐾 Personalised dog care in 5 questions<span class="announce-sep"></span></div><div class="announce-item">✦ Vet-approved routines<span class="announce-sep"></span></div><div class="announce-item">🌿 100% Plant-Based Products<span class="announce-sep"></span></div><div class="announce-item">⭐ 10,000+ Happy Paws<span class="announce-sep"></span></div><div class="announce-item">🐾 Personalised dog care in 5 questions<span class="announce-sep"></span></div><div class="announce-item">✦ Vet-approved routines<span class="announce-sep"></span></div><div class="announce-item">🌿 100% Plant-Based Products<span class="announce-sep"></span></div><div class="announce-item">⭐ 10,000+ Happy Paws<span class="announce-sep"></span></div></div></div>
+<nav class="nav" id="navbar"><a href="index.html" class="nav-logo">Velvet <em>Paws</em> 🐾</a><ul class="nav-links"><li><a href="bath-grooming.html">Bath & Grooming</a></li><li><a href="natural-wellness.html">Wellness</a></li><li><a href="pawcare.html">Paw Care</a></li><li><a href="giftsets.html">Gift Sets</a></li><li><a href="about.html">About</a></li><li><a href="journal.html">Journal</a></li></ul><div class="nav-actions"><button class="nav-icon" aria-label="Search" onclick="openSearch()">🔍</button><button class="nav-icon" onclick="window.location.href='wishlist.html'" aria-label="Wishlist">♡</button><button class="nav-cart" onclick="showToast('Cart opens after Shopify integration!')">🛍 Cart</button><button class="nav-hamburger" id="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button></div></nav>
+<nav class="mobile-nav" id="mobileNav"><a href="index.html" onclick="closeMobileNav()">Home</a><a href="bath-grooming.html" onclick="closeMobileNav()">Bath & Grooming</a><a href="natural-wellness.html" onclick="closeMobileNav()">Natural Wellness</a><a href="pawcare.html" onclick="closeMobileNav()">Paw Care</a><a href="giftsets.html" onclick="closeMobileNav()">Gift Sets</a><a href="about.html" onclick="closeMobileNav()">About Us</a><a href="journal.html" onclick="closeMobileNav()">Journal</a><a href="contact.html" onclick="closeMobileNav()">Contact</a></nav>
+<nav class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">›</span><span class="breadcrumb-cur">Find Your Routine</span></nav>
+
+<main class="quiz-wrap">
+  <div class="quiz-hero" id="quizHero">
+    <div class="quiz-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Personalised Quiz</span><div class="eyebrow-line"></div></div>
+    <h1 class="quiz-title">Find your dog's<br><em>perfect routine</em></h1>
+    <p class="quiz-sub">Answer 5 quick questions and we'll build a personalised grooming & wellness routine — tailored to your dog's breed, coat and lifestyle.</p>
+    <button class="btn-primary" onclick="startQuiz()">Start Quiz →</button>
+    <p style="font-size:12px;color:var(--muted);margin-top:12px;">Takes about 2 minutes · Free · No sign-up needed</p>
+  </div>
+
+  <div id="quizBody" style="display:none">
+    <div class="quiz-progress-wrap"><span class="quiz-progress-label" id="progressLabel">Question 1 of 5</span><span style="font-size:12px;color:var(--muted)" id="progressPct">20%</span></div>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progressFill" style="width:20%"></div></div>
+
+    <!-- Q1 -->
+    <div class="quiz-step active" id="step1">
+      <div class="quiz-q">What type of coat does your dog have?</div>
+      <div class="quiz-q-sub">This helps us choose the right shampoo and conditioning treatment</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'short')"><span class="quiz-option-icon">🦮</span><div><div class="quiz-option-label">Short & Smooth</div><div class="quiz-option-sub">Labrador, Beagle, Boxer type</div></div></div>
+        <div class="quiz-option" onclick="selectOption(this,'long')"><span class="quiz-option-icon">🐕</span><div><div class="quiz-option-label">Long & Flowing</div><div class="quiz-option-sub">Golden Retriever, Cocker Spaniel type</div></div></div>
+        <div class="quiz-option" onclick="selectOption(this,'curly')"><span class="quiz-option-icon">🐩</span><div><div class="quiz-option-label">Curly & Fluffy</div><div class="quiz-option-sub">Poodle, Bichon Frise type</div></div></div>
+        <div class="quiz-option" onclick="selectOption(this,'double')"><span class="quiz-option-icon">🐺</span><div><div class="quiz-option-label">Double Coat</div><div class="quiz-option-sub">Husky, Spitz, German Shepherd type</div></div></div>
+      </div>
+      <div class="quiz-nav"><div></div><button class="quiz-next" id="next1" disabled onclick="goNext(1)">Next →</button></div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="quiz-step" id="step2">
+      <div class="quiz-q">How often do you bathe your dog?</div>
+      <div class="quiz-q-sub">We'll recommend the right frequency and products accordingly</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'weekly')"><span class="quiz-option-icon">🛁</span><div><div class="quiz-option-label">Weekly</div><div class="quiz-option-sub">Frequent bather, active dog</div></div></div>
+        <div class="quiz-option" onclick="selectOption(this,'biweekly')"><span class="quiz-option-icon">📅</span><div><div class="quiz-option-label">Every 2 Weeks</div><div class="quiz-option-sub">Regular maintenance routine</div></div></div>
+        <div class="quiz-option" onclick="selectOption(this,'monthly')"><span class="quiz-option-icon">🗓</span><div><div class="quiz-option-label">Monthly</div><div class="quiz-option-sub">Low-maintenance routine</div></div></div>
+        <div class="quiz-option" onclick="selectOption(this,'rarely')"><span class="quiz-option-icon">😅</span><div><div class="quiz-option-label">Rarely / As needed</div><div class="quiz-option-sub">Need help building a routine</div></div></div>
+      </div>
+      <div class="quiz-nav"><button class="quiz-back" onclick="goBack(2)">← Back</button><button class="quiz-next" id="next2" disabled onclick="goNext(2)">Next →</button></div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="quiz-step" id="step3">
+      <div class="quiz-q">Does your dog have any skin concerns?</div>
+      <div class="quiz-q-sub">This helps us recommend targeted treatment products</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'none')"><span class="quiz-option-icon">✅</span><div><div class="quiz-option-label">No concerns</div><div class="quiz-option-sub">Healthy skin, general maintenance</div></div></div>
+        <div class="quiz-option" onclick="selectOption(this,'sensitive')"><span class="quiz-option-icon">🌸</span><div><div class="quiz-option-label">Sensitive / Itchy</div><div class="quiz-option-sub">Reacts to products or environment</div></div></div>
+        <div class="quiz-option" onclick="selectOption(this,'dry')"><span class="quiz-option-icon">🌵</span><div><div class="quiz-option-label">Dry & Flaky</div><div class="quiz-option-sub">Dandruff, dull coat, cracked paws</div></div></div>
+        <div class="quiz-option" onclick="selectOption(this,'shedding')"><span class="quiz-option-icon">🌊</span><div><div class="quiz-option-label">Excessive Shedding</div><div class="quiz-option-sub">Loose fur everywhere!</div></div></div>
+      </div>
+      <div class="quiz-nav"><button class="quiz-back" onclick="goBack(3)">← Back</button><button class="quiz-next" id="next3" disabled onclick="goNext(3)">Next →</button></div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="quiz-step" id="step4">
+      <div class="quiz-q">How active is your dog?</div>
+      <div class="quiz-q-sub">Active dogs need extra paw and coat protection</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'very')"><span class="quiz-option-icon">🏃</span><div><div class="quiz-option-label">Very Active</div><div class="quiz-option-sub">Long walks, runs, outdoor play daily</div></div></div>
+        <div class="quiz-option" onclick="selectOption(this,'moderate')"><span class="quiz-option-icon">🚶</span><div><div class="quiz-option-label">Moderately Active</div><div class="quiz-option-sub">Regular walks, occasional outdoor play</div></div></div>
+        <div class="quiz-option" onclick="selectOption(this,'calm')"><span class="quiz-option-icon">🛋</span><div><div class="quiz-option-label">Calm & Homebody</div><div class="quiz-option-sub">Prefers indoor comfort</div></div></div>
+        <div class="quiz-option" onclick="selectOption(this,'puppy')"><span class="quiz-option-icon">🐶</span><div><div class="quiz-option-label">Puppy (under 1yr)</div><div class="quiz-option-sub">Needs gentle, age-appropriate care</div></div></div>
+      </div>
+      <div class="quiz-nav"><button class="quiz-back" onclick="goBack(4)">← Back</button><button class="quiz-next" id="next4" disabled onclick="goNext(4)">Next →</button></div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="quiz-step" id="step5">
+      <div class="quiz-q">What matters most to you?</div>
+      <div class="quiz-q-sub">We'll prioritise what's most important to you and your dog</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="selectOption(this,'natural')"><span class="quiz-option-icon">🌿</span><div><div class="quiz-option-label">100% Natural Ingredients</div><div class="quiz-option-sub">No chemicals, completely organic</div></div></div>
+        <div class="quiz-option" onclick="selectOption(this,'results')"><span class="quiz-option-icon">✨</span><div><div class="quiz-option-label">Visible Results Fast</div><div class="quiz-option-sub">I want to see transformation quickly</div></div></div>
+        <div class="quiz-option" onclick="selectOption(this,'scent')"><span class="quiz-option-icon">🌸</span><div><div class="quiz-option-label">Beautiful Scent</div><div class="quiz-option-sub">My dog should smell amazing</div></div></div>
+        <div class="quiz-option" onclick="selectOption(this,'value')"><span class="quiz-option-icon">💎</span><div><div class="quiz-option-label">Best Value Bundle</div><div class="quiz-option-sub">Complete routine at best price</div></div></div>
+      </div>
+      <div class="quiz-nav"><button class="quiz-back" onclick="goBack(5)">← Back</button><button class="quiz-next" id="next5" disabled onclick="showResults()">See My Routine →</button></div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="quiz-result" id="quizResult">
+    <div class="result-hero">
+      <div class="result-icon" id="resultIcon">🐕</div>
+      <div class="result-label">Your Personalised Routine</div>
+      <div class="result-name" id="resultName">The <em>Silk & Glow</em> Routine</div>
+      <div class="result-desc" id="resultDesc">Based on your answers, your dog thrives with a gentle, moisture-rich routine that enhances coat shine and supports healthy skin. Here are the products we recommend.</div>
+    </div>
+    <div class="result-products-title">Your <em>recommended</em> products</div>
+    <div class="result-products" id="resultProducts"></div>
+    <div class="result-actions">
+      <button class="btn-primary" onclick="addAllResults()">Add All to Cart</button>
+      <button class="btn-ghost" onclick="retakeQuiz()">Retake Quiz</button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:16px">Not sure? <a href="contact.html" style="color:var(--gold)">Chat with our dog care team</a> for a personalised consultation.</p>
+  </div>
+</main>
+
+<div class="benefits"><div class="benefit"><span class="benefit-icon">🐾</span><div class="benefit-title">Personalised</div><div class="benefit-sub">Routine tailored to your dog</div></div><div class="benefit"><span class="benefit-icon">🧪</span><div class="benefit-title">Vet Backed</div><div class="benefit-sub">All recommendations vet-approved</div></div><div class="benefit"><span class="benefit-icon">🚚</span><div class="benefit-title">Free Shipping</div><div class="benefit-sub">On orders above ₹999</div></div><div class="benefit"><span class="benefit-icon">↩️</span><div class="benefit-title">30-Day Returns</div><div class="benefit-sub">No questions asked</div></div></div>
+<footer class="footer"><div class="footer-grid"><div><div class="footer-logo">Velvet <em>Paws</em> 🐾</div><p class="footer-tagline">Premium beauty and care for dogs who are purely loved.</p><div class="footer-socials"><a href="#" class="social-btn">📷</a><a href="#" class="social-btn">📘</a></div></div><div><p class="footer-head">Shop</p><ul class="footer-links"><li><a href="bath-grooming.html">Bath & Grooming</a></li><li><a href="natural-wellness.html">Wellness</a></li><li><a href="pawcare.html">Paw Care</a></li><li><a href="giftsets.html">Gift Sets</a></li></ul></div><div><p class="footer-head">Company</p><ul class="footer-links"><li><a href="about.html">About</a></li><li><a href="journal.html">Journal</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><p class="footer-head">Support</p><ul class="footer-links"><li><a href="contact.html#faq">FAQ</a></li><li><a href="shipping.html">Shipping</a></li><li><a href="#">Returns</a></li></ul></div></div><div class="footer-bottom"><p class="footer-copy">© 2026 Velvet Paws. All rights reserved.</p><div class="footer-badges"><div class="footer-badge">🔒 Secure</div><div class="footer-badge">✦ Made in India</div></div></div></footer>
+
+<div class="toast" id="toast" role="alert"><span>🐾</span><span id="toastMsg">Done!</span></div>
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const answers = {};
+const ROUTINES = {
+  default: { icon:'🐕', name:'The <em>Silk & Glow</em> Routine', desc:'A balanced routine with our bestselling shampoo, coat serum and paw balm — perfect for most dogs.', products:[{name:'Silk Coat Shampoo',price:'₹799',emoji:'🧴',bg:'#faecd8',url:'product.html'},{name:'Golden Paw Balm',price:'₹649',emoji:'🐾',bg:'#fdf0d8',url:'pawcare.html'},{name:'Silk Coat Serum',price:'₹899',emoji:'✨',bg:'#f7f0e6',url:'pawcare.html'}]},
+  sensitive: { icon:'🌸', name:'The <em>Gentle Care</em> Routine', desc:'Ultra-gentle, hypoallergenic formulas with oat and aloe for sensitive, reactive skin.', products:[{name:'Oat & Aloe Shampoo',price:'₹849',emoji:'🌾',bg:'#eef5ec',url:'bath-grooming.html'},{name:'Calming Night Mist',price:'₹749',emoji:'🌙',bg:'#f5eef8',url:'natural-wellness.html'},{name:'Skin Repair Serum',price:'₹1,099',emoji:'💧',bg:'#fdf0d8',url:'natural-wellness.html'}]},
+  shedding: { icon:'🌊', name:'The <em>De-Shed</em> Routine', desc:'Targets excessive shedding with our strengthening shampoo, de-shedding brush and coat oil.', products:[{name:'Strengthen Shampoo',price:'₹849',emoji:'💪',bg:'#faecd8',url:'bath-grooming.html'},{name:'Bamboo Detangle Brush',price:'₹549',emoji:'🪮',bg:'#eef5ec',url:'pawcare.html'},{name:'Deep Nourish Coat Oil',price:'₹799',emoji:'💆',bg:'#f2d9c8',url:'pawcare.html'}]},
+  puppy: { icon:'🐶', name:'The <em>Puppy First</em> Routine', desc:'Specially formulated for puppies 8 weeks+. Gentle, tear-free, with natural botanicals.', products:[{name:'Puppy Gentle Shampoo',price:'₹699',emoji:'🍼',bg:'#fdf0d8',url:'bath-grooming.html'},{name:'Paw Foam Cleanser',price:'₹399',emoji:'🫧',bg:'#fdf8f2',url:'pawcare.html'},{name:'Welcome Pup Kit',price:'₹1,499',emoji:'🐶',bg:'#faecd8',url:'giftsets.html'}]},
+  value: { icon:'💎', name:'The <em>Best Value</em> Bundle', desc:'Our most popular set — everything your dog needs at the best price, ready to gift.', products:[{name:'Royal Pamper Kit',price:'₹2,999',emoji:'🎁',bg:'var(--gold-pale)',url:'giftsets.html'},{name:'Natural Wellness Bundle',price:'₹2,399',emoji:'🌿',bg:'#eef5ec',url:'giftsets.html'},{name:'Bath Time Bliss Set',price:'₹1,299',emoji:'🛁',bg:'#fdf8f2',url:'giftsets.html'}]}
+};
+
+let currentStep=0;
+function startQuiz(){document.getElementById('quizHero').style.display='none';document.getElementById('quizBody').style.display='block';currentStep=1;updateProgress(1);}
+function selectOption(el,val){el.closest('.quiz-options').querySelectorAll('.quiz-option').forEach(o=>o.classList.remove('selected'));el.classList.add('selected');const stepNum=parseInt(el.closest('.quiz-step').id.replace('step',''));answers[stepNum]=val;const btn=document.getElementById('next'+stepNum);if(btn)btn.disabled=false;}
+function goNext(step){if(answers[step]){document.getElementById('step'+step).classList.remove('active');document.getElementById('step'+(step+1)).classList.add('active');updateProgress(step+1);}}
+function goBack(step){document.getElementById('step'+step).classList.remove('active');document.getElementById('step'+(step-1)).classList.add('active');updateProgress(step-1);}
+function updateProgress(step){document.getElementById('progressLabel').textContent='Question '+step+' of 5';const pct=step*20;document.getElementById('progressPct').textContent=pct+'%';document.getElementById('progressFill').style.width=pct+'%';}
+function showResults(){
+  document.getElementById('quizBody').style.display='none';
+  let routine=ROUTINES.default;
+  if(answers[3]==='sensitive'||answers[3]==='dry') routine=ROUTINES.sensitive;
+  else if(answers[3]==='shedding') routine=ROUTINES.shedding;
+  else if(answers[4]==='puppy') routine=ROUTINES.puppy;
+  else if(answers[5]==='value') routine=ROUTINES.value;
+  document.getElementById('resultIcon').textContent=routine.icon;
+  document.getElementById('resultName').innerHTML=routine.name;
+  document.getElementById('resultDesc').textContent=routine.desc;
+  document.getElementById('resultProducts').innerHTML=routine.products.map(p=>`<div class="result-prod" onclick="window.location.href='${p.url}'"><div class="result-prod-img" style="background:${p.bg}">${p.emoji}</div><div class="result-prod-body"><div class="result-prod-name">${p.name}</div><div class="result-prod-price">${p.price}</div><button class="result-prod-add" onclick="event.stopPropagation();showToast('${p.name} added! 🛍')">+ Add to Cart</button></div></div>`).join('');
+  document.getElementById('quizResult').classList.add('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function addAllResults(){showToast('All recommended products added to cart! 🎉');}
+function retakeQuiz(){Object.keys(answers).forEach(k=>delete answers[k]);document.querySelectorAll('.quiz-option').forEach(o=>o.classList.remove('selected'));document.querySelectorAll('[id^=next]').forEach(b=>b.disabled=true);document.getElementById('quizResult').classList.remove('show');document.getElementById('quizBody').style.display='none';document.getElementById('quizHero').style.display='block';}
+function toggleMobileNav(){document.getElementById('mobileNav').classList.toggle('open');document.getElementById('hamburger').classList.toggle('open');document.body.style.overflow=document.getElementById('mobileNav').classList.contains('open')?'hidden':'';}
+function closeMobileNav(){document.getElementById('mobileNav').classList.remove('open');document.getElementById('hamburger').classList.remove('open');document.body.style.overflow='';}
+let toastTimer;
+function showToast(m){clearTimeout(toastTimer);const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=m;t.classList.add('show');toastTimer=setTimeout(()=>t.classList.remove('show'),3000);}
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>40);document.getElementById('btt').classList.toggle('visible',window.scrollY>300);},{passive:true});
+
+  // ── CORE CART ────────────────────────────────────────────────────
+  var cartData=cartData||[];
+  function addToCart(item){var ex=cartData.find(function(i){return i.name===item.name&&i.variant===item.variant});if(ex){ex.qty++;ex.price+=item.price;}else{cartData.push(Object.assign({},item,{qty:1,id:Date.now()+Math.random()}));}renderCart();showToast(item.name+' added! 🛍');setTimeout(openCart,350);}
+  function removeFromCart(id){cartData=cartData.filter(function(i){return i.id!==id});renderCart();}
+  function changeQty(id,d){var item=cartData.find(function(i){return i.id===id});if(!item)return;var u=item.price/item.qty;item.qty=Math.max(1,item.qty+d);item.price=item.qty*u;renderCart();}
+  function renderCart(){var body=document.getElementById('cartBody'),foot=document.getElementById('cartFoot'),empty=document.getElementById('cartEmpty'),countEl=document.getElementById('cartCount');if(countEl)countEl.textContent=cartData.reduce(function(s,i){return s+i.qty},0);if(!cartData.length){if(empty)empty.style.display='flex';if(foot)foot.style.display='none';if(body){body.innerHTML='';if(empty)body.appendChild(empty);}return;}if(empty)empty.style.display='none';if(foot)foot.style.display='block';if(body)body.innerHTML=cartData.map(function(item){return '<div class="cart-item" style="display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--border)"><div style="width:72px;height:72px;border-radius:12px;background:var(--gold-pale);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0">'+( item.emoji||'🐾')+'</div><div style="flex:1"><div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:2px">Velvet Paws</div><div style="font-family:var(--serif);font-size:15px;font-weight:600;margin-bottom:2px">'+item.name+'</div><div style="font-size:11px;color:var(--muted);margin-bottom:10px">'+( item.variant||'')+'</div><div style="display:flex;align-items:center;justify-content:space-between"><div style="display:flex;align-items:center;border:1px solid var(--border);border-radius:100px;overflow:hidden;background:var(--soft)"><button style="width:32px;height:32px;background:transparent;font-size:16px;cursor:pointer;border:none;display:flex;align-items:center;justify-content:center" onclick="changeQty('+item.id+',-1)">−</button><span style="width:28px;text-align:center;font-size:13px;font-weight:500">'+item.qty+'</span><button style="width:32px;height:32px;background:transparent;font-size:16px;cursor:pointer;border:none;display:flex;align-items:center;justify-content:center" onclick="changeQty('+item.id+',1)">+</button></div><div style="display:flex;align-items:center;gap:8px"><span style="font-family:var(--serif);font-size:15px;font-weight:600">₹'+item.price.toLocaleString('en-IN')+'</span><button onclick="removeFromCart('+item.id+')" style="width:28px;height:28px;border-radius:50%;border:1px solid var(--border);background:transparent;font-size:11px;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center">✕</button></div></div></div></div>';}).join('');var total=cartData.reduce(function(s,i){return s+i.price},0);var tv=document.getElementById('cartTotal');if(tv)tv.textContent='₹'+total.toLocaleString('en-IN');var rem=Math.max(0,999-total),pct=Math.min(100,(total/999)*100);var sf=document.getElementById('shipFill');if(sf)sf.style.width=pct+'%';var sm=document.getElementById('shipMsg');if(sm){if(!rem){sm.textContent='🎉 Free shipping unlocked!';sm.style.color='var(--sage)';}else{sm.innerHTML='🚚 Add ₹'+rem+' more for free shipping!';sm.style.color='';}}  }
+  function openCart(){document.getElementById('cartDrawer').classList.add('open');document.getElementById('cartOverlay').classList.add('open');document.body.style.overflow='hidden';}
+  function closeCart(){document.getElementById('cartDrawer').classList.remove('open');document.getElementById('cartOverlay').classList.remove('open');document.body.style.overflow='';}
+  // ── SEARCH ───────────────────────────────────────────────────────
+  var searchProducts=[{name:'Silk Coat Shampoo',price:'₹799',emoji:'🧴',url:'product.html'},{name:'Golden Paw Balm',price:'₹649',emoji:'🐾',url:'pawcare.html'},{name:'Lavender Calm Mist',price:'₹649',emoji:'🌸',url:'natural-wellness.html'},{name:'Deep Nourish Coat Oil',price:'₹799',emoji:'💆',url:'pawcare.html'},{name:'Bamboo Detangle Brush',price:'₹549',emoji:'🪮',url:'pawcare.html'},{name:'Silk Coat Serum',price:'₹899',emoji:'✨',url:'pawcare.html'},{name:'Royal Pamper Kit',price:'₹2,999',emoji:'🎁',url:'giftsets.html'},{name:'Natural Wellness Bundle',price:'₹2,399',emoji:'🌿',url:'giftsets.html'},{name:'Birthday Bark Box',price:'₹1,799',emoji:'🎂',url:'giftsets.html'},{name:'Probiotic Gut Drops',price:'₹849',emoji:'🔬',url:'natural-wellness.html'},{name:'Paw Foam Cleanser',price:'₹399',emoji:'🫧',url:'pawcare.html'},{name:'Welcome Pup Starter Kit',price:'₹1,499',emoji:'🐶',url:'giftsets.html'}];
+  function openSearch(){document.getElementById('searchModal').classList.add('open');document.getElementById('searchOverlay').classList.add('open');document.body.style.overflow='hidden';setTimeout(function(){var el=document.getElementById('searchInput');if(el)el.focus();},100);}
+  function closeSearch(){document.getElementById('searchModal').classList.remove('open');document.getElementById('searchOverlay').classList.remove('open');document.body.style.overflow='';var si=document.getElementById('searchInput');if(si)si.value='';var sr=document.getElementById('searchResults');if(sr)sr.innerHTML='';var st=document.getElementById('searchTrending');if(st)st.style.display='';}
+  function doSearch(q){var si=document.getElementById('searchInput');if(si)si.value=q;handleSearch(q);}
+  function handleSearch(q){var res=document.getElementById('searchResults'),trd=document.getElementById('searchTrending');if(!q||!q.trim()){if(res)res.innerHTML='';if(trd)trd.style.display='';return;}if(trd)trd.style.display='none';var m=searchProducts.filter(function(p){return p.name.toLowerCase().includes(q.toLowerCase())});if(!res)return;if(!m.length){res.innerHTML='<div style="text-align:center;padding:32px;color:var(--muted);grid-column:1/-1;font-size:14px">No results for &ldquo;'+q+'&rdquo;<br><small>Try: shampoo, balm, brush</small></div>';return;}res.innerHTML=m.map(function(p){return '<div class="search-result-card" onclick="window.location.href=''+p.url+''"><div class="search-result-img">'+p.emoji+'</div><div class="search-result-body"><div class="search-result-name">'+p.name+'</div><div class="search-result-price">'+p.price+'</div></div></div>'}).join('');}
+  // ── COOKIE ───────────────────────────────────────────────────────
+  (function(){try{if(!localStorage.getItem('vp_cookie_consent'))setTimeout(function(){var b=document.getElementById('cookieBanner');if(b)b.classList.add('show');},1800);}catch(e){}})();
+  function closeCookie(a){try{localStorage.setItem('vp_cookie_consent',a?'accepted':'declined');}catch(e){}var b=document.getElementById('cookieBanner');if(b){b.style.transform='translateY(100%)';setTimeout(function(){b.remove();},500);}}
+  // ── PAGE LOADER ──────────────────────────────────────────────────
+  function hideLoader(){var l=document.getElementById('pageLoader');if(l&&!l.classList.contains('hidden'))l.classList.add('hidden');}
+  window.addEventListener('load',function(){setTimeout(hideLoader,800);});
+  setTimeout(hideLoader,1500);
+  // ── SCROLL REVEAL ────────────────────────────────────────────────
+  (function(){var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:0.1});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});})();
+  // ── MOBILE NAV ───────────────────────────────────────────────────
+  function toggleMobileNav(){var mn=document.getElementById('mobileNav'),hb=document.getElementById('hamburger');if(mn)mn.classList.toggle('open');if(hb)hb.classList.toggle('open');document.body.style.overflow=(mn&&mn.classList.contains('open'))?'hidden':'';}
+  function closeMobileNav(){var mn=document.getElementById('mobileNav'),hb=document.getElementById('hamburger');if(mn)mn.classList.remove('open');if(hb)hb.classList.remove('open');document.body.style.overflow='';}
+  // ── BACK TO TOP / NAV SCROLL ────────────────────────────────────
+  window.addEventListener('scroll',function(){var nb=document.getElementById('navbar');if(nb)nb.classList.toggle('scrolled',window.scrollY>40);var bt=document.getElementById('btt');if(bt)bt.classList.toggle('visible',window.scrollY>300);},{passive:true});
+  // Removed duplicate declaration of toastTimer and showToast to prevent redeclaration errors.
+  function showToast(m){clearTimeout(toastTimer);var t=document.getElementById('toast');var tm=document.getElementById('toastMsg');if(!t||!tm)return;tm.textContent=m;t.classList.add('show');toastTimer=setTimeout(function(){t.classList.remove('show');},3000);}
+  // ── KEYBOARD ────────────────────────────────────────────────────
+  document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();openSearch();}if(e.key==='Escape'){closeSearch();closeCart();}});
+</script>
+
+<!-- PAGE LOADER -->
+<div class="page-loader" id="pageLoader"><div class="loader-logo">Velvet <em>Paws</em></div><div class="loader-paw">🐾</div><div class="loader-bar"><div class="loader-fill"></div></div></div>
+<!-- SEARCH MODAL -->
+<div class="search-overlay" id="searchOverlay" onclick="closeSearch()"></div>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-modal-inner">
+    <div class="search-bar"><span class="search-bar-icon">🔍</span><input class="search-input" id="searchInput" type="text" placeholder="Search products, ingredients…" oninput="handleSearch(this.value)" autocomplete="off"/><button class="search-close" onclick="closeSearch()" aria-label="Close">✕</button></div>
+    <div class="search-trending" id="searchTrending"><div class="search-trending-label">Trending searches</div><div class="search-pills"><span class="search-pill" onclick="doSearch('Silk Coat Shampoo')">Silk Coat Shampoo</span><span class="search-pill" onclick="doSearch('Paw Balm')">Paw Balm</span><span class="search-pill" onclick="doSearch('Calming Mist')">Calming Mist</span><span class="search-pill" onclick="doSearch('Gift Set')">Gift Set</span><span class="search-pill" onclick="doSearch('Coat Oil')">Coat Oil</span></div></div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+<!-- WHATSAPP -->
+<div class="wa-float" id="waFloat"><div class="wa-bubble" id="waBubble" style="position:relative"><button style="position:absolute;top:8px;right:10px;font-size:14px;color:var(--muted);cursor:pointer;background:none;border:none;" onclick="document.getElementById('waBubble').style.display='none'" aria-label="Close">✕</button><strong>Hi there! 🐾</strong>Need help? Chat with us — we reply fast!</div><button class="wa-btn" onclick="window.open('https://wa.me/918045678900?text=Hi%20Velvet%20Paws!%20I%20need%20some%20help.','_blank')" aria-label="WhatsApp">💬</button></div>
+<!-- COOKIE BANNER -->
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite"><div class="cookie-text">🍪 We use cookies to improve your experience, personalise content and analyse traffic. <a href="privacy.html">Privacy Policy</a></div><div class="cookie-actions"><button class="cookie-btn cookie-decline" onclick="closeCookie(false)">Decline</button><button class="cookie-btn cookie-accept" onclick="closeCookie(true)">Accept All</button></div></div>
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+  <div class="cart-head"><h2 class="cart-title">Your Cart 🐾</h2><button class="cart-close" onclick="closeCart()" aria-label="Close cart">✕</button></div>
+  <div class="cart-body" id="cartBody"><div class="cart-empty" id="cartEmpty"><span class="cart-empty-icon">🛒</span><p style="font-size:14px;line-height:1.7;color:var(--muted)">Your cart is empty.<br>Start exploring!</p><button class="cart-empty-btn" onclick="closeCart()">Start Shopping</button></div></div>
+  <div class="cart-foot" id="cartFoot" style="display:none"><div class="cart-subtotal"><span class="cs-lbl">Subtotal</span><span class="cs-val" id="cartTotal">₹0</span></div><div class="cart-ship-msg" id="shipMsg">🚚 Add ₹999 more for free shipping!</div><div class="cart-ship-bar"><div class="cart-ship-fill" id="shipFill" style="width:0%"></div></div><button class="cart-cta">Proceed to Checkout →</button><button class="cart-cta2" onclick="closeCart()">Continue Shopping</button><p class="cart-note">🔒 Secure checkout · Free 30-day returns</p></div>
+</aside>
+<script src="api.js"></script>
+</body>
+</html>

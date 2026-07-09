@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Velvet Paws</title>
+  <!-- SEO & Open Graph -->
+  <meta name="description" content="The story behind India's most loved dog care brand. Born from a bath-time crisis, grown by 10,000+ paw parents. Meet our founders." />
+  <meta name="keywords" content="dog shampoo india, premium dog grooming, velvet paws, dog care products, paw balm, dog wellness" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://velvetpaws.in/about.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="About Us — Velvet Paws" />
+  <meta property="og:description" content="The story behind India's most loved dog care brand. Born from a bath-time crisis, grown by 10,000+ paw parents. Meet our founders." />
+  <meta property="og:url" content="https://velvetpaws.in/about.html" />
+  <meta property="og:image" content="https://velvetpaws.in/og-about.jpg" />
+  <meta property="og:site_name" content="Velvet Paws" />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About Us — Velvet Paws" />
+  <meta name="twitter:description" content="The story behind India's most loved dog care brand. Born from a bath-time crisis, grown by 10,000+ paw parents. Meet our founders." />
+  <meta name="twitter:image" content="https://velvetpaws.in/og-about.jpg" />
+  <meta name="twitter:site" content="@velvetpaws_in" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    /* ── ABOUT HERO ── */
+    .about-hero {
+      background: var(--bark);
+      padding: 100px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-hero::before {
+      content: '';
+      position: absolute; top: -120px; right: -120px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,136,58,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .about-hero::after {
+      content: '';
+      position: absolute; bottom: -80px; left: -80px;
+      width: 320px; height: 320px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(130,156,120,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .about-hero-left { position: relative; z-index: 2; }
+    .about-hero-eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+    .eyebrow-line { width: 36px; height: 1.5px; background: var(--gold); }
+    .eyebrow-text { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+    .about-hero-title { font-family: var(--serif); font-size: 54px; line-height: 1.06; color: var(--cream); font-weight: 600; margin-bottom: 28px; }
+    .about-hero-title em { font-style: italic; color: var(--gold-lt); }
+    .about-hero-body { font-size: 15px; line-height: 1.9; color: rgba(253,248,242,0.65); font-weight: 300; max-width: 440px; }
+    .about-hero-right { display: flex; flex-direction: column; gap: 20px; position: relative; z-index: 2; }
+    .about-stat {
+      background: rgba(253,248,242,0.06);
+      border: 1px solid rgba(253,248,242,0.1);
+      border-radius: var(--radius-md);
+      padding: 28px 32px;
+      display: flex; align-items: center; gap: 20px;
+    }
+    .about-stat-num { font-family: var(--serif); font-size: 42px; font-weight: 700; color: var(--gold); line-height: 1; }
+    .about-stat-label { font-size: 13px; color: rgba(253,248,242,0.6); line-height: 1.6; }
+    .about-stat-label strong { display: block; font-size: 16px; color: var(--cream); margin-bottom: 2px; font-weight: 500; }
+
+    /* ── STORY SECTION ── */
+    .story-wrap { padding: 96px 48px; }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .story-visual {
+      background: var(--gold-pale);
+      border-radius: var(--radius-lg);
+      aspect-ratio: 4/3;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 120px;
+      position: relative;
+      overflow: hidden;
+    }
+    .story-visual::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(201,136,58,0.08) 100%);
+    }
+    .story-label { position: absolute; bottom: 24px; left: 24px; right: 24px; background: rgba(30,18,7,0.7); backdrop-filter: blur(12px); border-radius: var(--radius-sm); padding: 16px 20px; }
+    .story-label-title { font-family: var(--serif); font-size: 16px; color: var(--cream); font-weight: 600; margin-bottom: 2px; }
+    .story-label-sub { font-size: 11px; color: var(--gold-lt); letter-spacing: 1px; text-transform: uppercase; }
+    .story-text-wrap {}
+    .story-title { font-family: var(--serif); font-size: 42px; line-height: 1.1; font-weight: 600; margin-bottom: 24px; }
+    .story-title em { font-style: italic; color: var(--gold); }
+    .story-body { font-size: 15px; line-height: 1.9; color: var(--muted); font-weight: 300; margin-bottom: 20px; }
+    .story-signature { font-family: var(--serif); font-size: 22px; font-style: italic; color: var(--gold-deep); margin-top: 12px; }
+
+    /* ── VALUES ── */
+    .values-wrap { background: var(--soft); padding: 96px 48px; }
+    .values-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; margin-top: 56px; }
+    .value-card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      border: 1px solid var(--border);
+      transition: all var(--trans);
+      position: relative;
+      overflow: hidden;
+    }
+    .value-card::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+      transform: scaleX(0);
+      transition: transform var(--trans);
+      transform-origin: left;
+    }
+    .value-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .value-card:hover::before { transform: scaleX(1); }
+    .value-icon { font-size: 42px; margin-bottom: 20px; display: block; }
+    .value-title { font-family: var(--serif); font-size: 22px; font-weight: 600; margin-bottom: 12px; }
+    .value-body { font-size: 13px; line-height: 1.8; color: var(--muted); font-weight: 300; }
+
+    /* ── FOUNDERS ── */
+    .founders-wrap { padding: 96px 48px; }
+    .founders-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; margin-top: 56px; }
+    .founder-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all var(--trans);
+    }
+    .founder-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .founder-img {
+      aspect-ratio: 1;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 72px;
+      background: var(--gold-pale);
+    }
+    .founder-info { padding: 24px 28px; }
+    .founder-name { font-family: var(--serif); font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+    .founder-role { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .founder-bio { font-size: 13px; color: var(--muted); line-height: 1.75; font-weight: 300; }
+
+    /* ── TIMELINE ── */
+    .timeline-wrap { background: var(--bark); padding: 96px 48px; }
+    .timeline-title { font-family: var(--serif); font-size: 44px; font-weight: 600; color: var(--cream); text-align: center; margin-bottom: 16px; }
+    .timeline-title em { font-style: italic; color: var(--gold-lt); }
+    .timeline-sub { font-size: 14px; color: rgba(253,248,242,0.5); text-align: center; margin-bottom: 64px; font-weight: 300; }
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      max-width: 680px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(180deg, var(--gold) 0%, rgba(201,136,58,0.1) 100%);
+    }
+    .tl-item { padding: 0 0 48px 40px; position: relative; }
+    .tl-item::before {
+      content: '';
+      position: absolute; left: -5px; top: 6px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(201,136,58,0.25);
+    }
+    .tl-year { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; font-weight: 500; }
+    .tl-heading { font-family: var(--serif); font-size: 22px; color: var(--cream); font-weight: 600; margin-bottom: 10px; }
+    .tl-body { font-size: 13px; color: rgba(253,248,242,0.55); line-height: 1.8; font-weight: 300; }
+
+    /* ── PRESS ── */
+    .press-wrap { padding: 72px 48px; }
+    .press-row { display: flex; align-items: center; justify-content: center; gap: 56px; flex-wrap: wrap; margin-top: 48px; }
+    .press-item {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      opacity: 0.4;
+      transition: opacity var(--trans);
+    }
+    .press-item:hover { opacity: 0.8; }
+    .press-logo { font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--bark); letter-spacing: -0.5px; }
+    .press-quote { font-size: 11px; color: var(--muted); font-style: italic; text-align: center; max-width: 160px; line-height: 1.5; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .about-hero { padding: 64px 24px; grid-template-columns: 1fr; gap: 40px; }
+      .about-hero-title { font-size: 40px; }
+      .story-wrap { padding: 64px 24px; }
+      .story-grid { grid-template-columns: 1fr; gap: 40px; }
+      .values-wrap { padding: 64px 24px; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+      .founders-wrap { padding: 64px 24px; }
+      .founders-grid { grid-template-columns: 1fr 1fr; }
+      .timeline-wrap { padding: 64px 24px; }
+      .press-wrap { padding: 48px 24px; }
+    }
+    @media (max-width: 600px) {
+      .about-hero { padding: 48px 16px; }
+      .about-hero-title { font-size: 32px; }
+      .story-wrap { padding: 48px 16px; }
+      .story-title { font-size: 32px; }
+      .values-wrap { padding: 48px 16px; }
+      .values-grid { grid-template-columns: 1fr; }
+      .founders-wrap { padding: 48px 16px; }
+      .founders-grid { grid-template-columns: 1fr; }
+      .timeline-wrap { padding: 48px 16px; }
+      .press-wrap { padding: 40px 16px; }
+      .press-row { gap: 32px; }
+    }
+  
+    /* ── SEARCH MODAL ──────────────────────────────────────────────── */
+    .search-overlay { position:fixed; inset:0; background:rgba(30,18,7,0.55); z-index:500; opacity:0; pointer-events:none; transition:opacity 0.3s ease; backdrop-filter:blur(6px); }
+    .search-overlay.open { opacity:1; pointer-events:all; }
+    .search-modal { position:fixed; top:0; left:0; right:0; z-index:501; background:var(--cream); padding:0; transform:translateY(-100%); transition:transform 0.4s cubic-bezier(0.4,0,0.2,1); box-shadow:0 8px 48px rgba(30,18,7,0.18); }
+    .search-modal.open { transform:translateY(0); }
+    .search-modal-inner { max-width:760px; margin:0 auto; padding:28px 24px 20px; }
+    .search-bar { display:flex; align-items:center; gap:16px; border-bottom:2px solid var(--bark); padding-bottom:16px; margin-bottom:20px; }
+    .search-bar-icon { font-size:20px; color:var(--bark); flex-shrink:0; }
+    .search-input { flex:1; font-family:var(--serif); font-size:26px; border:none; outline:none; background:transparent; color:var(--bark); }
+    .search-input::placeholder { color:rgba(30,18,7,0.25); }
+    .search-close { width:40px; height:40px; border-radius:50%; border:1.5px solid var(--border); background:transparent; font-size:18px; color:var(--muted); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all var(--trans); flex-shrink:0; }
+    .search-close:hover { border-color:var(--bark); color:var(--bark); }
+    .search-trending { margin-bottom:16px; }
+    .search-trending-label { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
+    .search-pills { display:flex; gap:8px; flex-wrap:wrap; }
+    .search-pill { padding:7px 16px; border-radius:var(--radius-pill); border:1.5px solid var(--border); font-size:12px; color:var(--bark); background:var(--soft); cursor:pointer; transition:all var(--trans); }
+    .search-pill:hover { border-color:var(--gold); color:var(--gold); background:var(--gold-pale); }
+    .search-results { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; max-height:280px; overflow-y:auto; }
+    .search-result-card { background:var(--soft); border-radius:var(--radius-md); overflow:hidden; cursor:pointer; transition:all var(--trans); border:1px solid var(--border); }
+    .search-result-card:hover { border-color:var(--gold); transform:translateY(-2px); }
+    .search-result-img { height:80px; display:flex; align-items:center; justify-content:center; font-size:36px; background:var(--gold-pale); }
+    .search-result-body { padding:10px 12px; }
+    .search-result-name { font-size:12px; font-weight:600; color:var(--bark); margin-bottom:2px; }
+    .search-result-price { font-size:11px; color:var(--gold); font-weight:500; }
+    .search-empty { text-align:center; padding:32px; color:var(--muted); font-size:14px; grid-column:1/-1; }
+    /* ── WHATSAPP FLOAT ─────────────────────────────────────────── */
+    .wa-float { position:fixed; bottom:96px; right:32px; z-index:400; display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+    .wa-bubble { background:white; border-radius:var(--radius-md); padding:14px 18px; font-size:13px; color:var(--bark); box-shadow:0 4px 24px rgba(30,18,7,0.15); max-width:240px; line-height:1.6; border:1px solid var(--border); animation:waBubble 0.4s 2s both; opacity:0; }
+    .wa-bubble strong { display:block; font-weight:600; margin-bottom:2px; }
+    .wa-bubble-close { position:absolute; top:8px; right:10px; font-size:14px; color:var(--muted); cursor:pointer; background:none; border:none; padding:0; }
+    .wa-btn { width:56px; height:56px; border-radius:50%; background:#25D366; display:flex; align-items:center; justify-content:center; font-size:28px; box-shadow:0 4px 20px rgba(37,211,102,0.45); cursor:pointer; border:none; transition:all var(--trans); animation:waBounce 3s 3s ease-in-out infinite; }
+    .wa-btn:hover { transform:scale(1.1); box-shadow:0 6px 28px rgba(37,211,102,0.55); }
+    @keyframes waBubble { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes waBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+    @media(max-width:600px){ .wa-float{bottom:80px;right:16px;} .wa-bubble{display:none;} }
+    /* ── COOKIE BANNER ──────────────────────────────────────────── */
+    .cookie-banner { position:fixed; bottom:0; left:0; right:0; z-index:450; background:var(--bark); padding:20px 48px; display:flex; align-items:center; justify-content:space-between; gap:24px; transform:translateY(100%); transition:transform 0.5s cubic-bezier(0.4,0,0.2,1); box-shadow:0 -4px 32px rgba(30,18,7,0.2); flex-wrap:wrap; }
+    .cookie-banner.show { transform:translateY(0); }
+    .cookie-text { font-size:13px; color:rgba(253,248,242,0.75); line-height:1.7; max-width:600px; font-weight:300; }
+    .cookie-text a { color:var(--gold-lt); text-decoration:underline; }
+    .cookie-actions { display:flex; gap:10px; flex-shrink:0; flex-wrap:wrap; }
+    .cookie-btn { padding:10px 22px; border-radius:var(--radius-pill); font-size:12px; letter-spacing:1px; text-transform:uppercase; font-weight:500; cursor:pointer; transition:all var(--trans); white-space:nowrap; }
+    .cookie-accept { background:var(--gold); color:white; border:none; }
+    .cookie-accept:hover { background:var(--gold-deep); }
+    .cookie-decline { background:transparent; color:rgba(253,248,242,0.6); border:1.5px solid rgba(253,248,242,0.2); }
+    .cookie-decline:hover { border-color:rgba(253,248,242,0.5); color:var(--cream); }
+    @media(max-width:600px){ .cookie-banner{padding:16px;} .cookie-actions{width:100%;} .cookie-btn{flex:1;text-align:center;} }
+    /* ── PAGE LOADER ────────────────────────────────────────────── */
+    .page-loader { position:fixed; inset:0; z-index:9999; background:var(--cream); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; transition:opacity 0.5s ease, visibility 0.5s ease; }
+    .page-loader.hidden { opacity:0; visibility:hidden; }
+    .loader-logo { font-family:var(--serif); font-size:28px; font-weight:600; color:var(--bark); }
+    .loader-logo em { font-style:italic; color:var(--gold); }
+    .loader-paw { font-size:40px; animation:loaderPaw 1s ease-in-out infinite; }
+    .loader-bar { width:120px; height:2px; background:var(--border); border-radius:1px; overflow:hidden; }
+    .loader-fill { height:100%; background:linear-gradient(90deg,var(--gold),var(--gold-lt)); border-radius:1px; animation:loaderFill 1.2s ease-in-out forwards; }
+    @keyframes loaderPaw { 0%,100%{transform:scale(1) rotate(-5deg)} 50%{transform:scale(1.15) rotate(5deg)} }
+    @keyframes loaderFill { from{width:0} to{width:100%} }
+  </style>
+</head>
+<body>
+
+<!-- ANNOUNCE -->
+<div class="announce" aria-hidden="true">
+  <div class="announce-track">
+    <div class="announce-item">🐾 Free Shipping Over ₹999<span class="announce-sep"></span></div>
+    <div class="announce-item">✦ Vet-Approved Formulas<span class="announce-sep"></span></div>
+    <div class="announce-item">🌿 100% Plant-Based Ingredients<span class="announce-sep"></span></div>
+    <div class="announce-item">⭐ 10,000+ Happy Paws<span class="announce-sep"></span></div>
+    <div class="announce-item">🐾 Free Shipping Over ₹999<span class="announce-sep"></span></div>
+    <div class="announce-item">✦ Vet-Approved Formulas<span class="announce-sep"></span></div>
+    <div class="announce-item">🌿 100% Plant-Based Ingredients<span class="announce-sep"></span></div>
+    <div class="announce-item">⭐ 10,000+ Happy Paws<span class="announce-sep"></span></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="navbar" role="navigation">
+  <a href="index.html" class="nav-logo">Velvet <em>Paws</em> 🐾</a>
+  <ul class="nav-links" role="list">
+    <li><a href="bath-grooming.html">Bath & Grooming</a></li>
+    <li><a href="natural-wellness.html">Wellness</a></li>
+    <li><a href="pawcare.html">Paw Care</a></li>
+    <li><a href="giftsets.html">Gift Sets</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="journal.html">Journal</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-icon" aria-label="Search" onclick="openSearch()">🔍</button>
+    <button class="nav-icon" aria-label="Wishlist" onclick="window.location.href='wishlist.html'">♡</button>
+    <button class="nav-cart" onclick="openCart()" aria-label="Cart">
+      🛍 <span>Cart</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" id="mobileNav">
+  <a href="index.html" onclick="closeMobileNav()">Home</a>
+  <a href="bath-grooming.html" onclick="closeMobileNav()">Bath & Grooming</a>
+  <a href="natural-wellness.html" onclick="closeMobileNav()">Natural Wellness</a>
+  <a href="pawcare.html" onclick="closeMobileNav()">Paw Care</a>
+  <a href="giftsets.html" onclick="closeMobileNav()">Gift Sets</a>
+  <a href="about.html" onclick="closeMobileNav()">About Us</a>
+  <a href="journal.html" onclick="closeMobileNav()">Journal</a>
+  <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+</nav>
+
+<!-- BREADCRUMB -->
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="index.html">Home</a>
+  <span class="breadcrumb-sep">›</span>
+  <span class="breadcrumb-cur">About Us</span>
+</nav>
+
+<!-- HERO -->
+<section class="about-hero" aria-label="About Velvet Paws">
+  <div class="about-hero-left">
+    <div class="about-hero-eyebrow" style="opacity:0;animation:fadeUp 0.7s 0.1s forwards">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Our Story</span>
+    </div>
+    <h1 class="about-hero-title" style="opacity:0;animation:fadeUp 0.7s 0.2s forwards">
+      Born from a love<br>for <em>good dogs</em>
+    </h1>
+    <p class="about-hero-body" style="opacity:0;animation:fadeUp 0.7s 0.3s forwards">
+      Velvet Paws was founded with one belief: our dogs deserve the same care and quality we seek for ourselves. Every product we make is a testament to that love — pure ingredients, gentle formulas, and results that speak for themselves.
+    </p>
+  </div>
+  <div class="about-hero-right" style="opacity:0;animation:fadeIn 0.9s 0.4s forwards">
+    <div class="about-stat">
+      <div class="about-stat-num">10K+</div>
+      <div class="about-stat-label">
+        <strong>Happy Paw Parents</strong>
+        Across India loving the Velvet Paws difference
+      </div>
+    </div>
+    <div class="about-stat">
+      <div class="about-stat-num">35+</div>
+      <div class="about-stat-label">
+        <strong>Natural Ingredients</strong>
+        Ethically sourced, vet-tested and dog-approved
+      </div>
+    </div>
+    <div class="about-stat">
+      <div class="about-stat-num">4.9★</div>
+      <div class="about-stat-label">
+        <strong>Average Rating</strong>
+        Based on 3,200+ verified customer reviews
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story-wrap" aria-label="Our story">
+  <div class="story-grid">
+    <div class="story-visual reveal">
+      🐕
+      <div class="story-label">
+        <div class="story-label-title">Founded in Bangalore, 2022</div>
+        <div class="story-label-sub">Made with love in India 🇮🇳</div>
+      </div>
+    </div>
+    <div class="story-text-wrap reveal reveal-delay-1">
+      <p class="sec-eyebrow">The Beginning</p>
+      <h2 class="story-title">A bath-time crisis<br>sparked a <em>movement</em></h2>
+      <p class="story-body">It started with Mia — a golden retriever with sensitive skin who would itch for days after every bath. Her owner, Priya (our co-founder), spent months scouring ingredients lists only to find alcohol, sulphates, and synthetics in everything on the market.</p>
+      <p class="story-body">So she started making things at home. Her kitchen became a lab. Word spread through dog parks and WhatsApp groups. By month three, she was shipping hand-poured shampoo bottles to strangers across India.</p>
+      <p class="story-body">Today, Velvet Paws is the country's most trusted premium dog care brand — born from a bath-time crisis, grown by a community of people who believe good dogs deserve great care.</p>
+      <div class="story-signature">— Priya Sharma, Co-founder</div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values-wrap" aria-label="Our values">
+  <div class="sec-centered reveal">
+    <p class="sec-eyebrow" style="justify-content:center">What we believe</p>
+    <h2 class="sec-title">Values that <em>guide</em> everything</h2>
+    <p class="sec-sub">Every formula, every ingredient, every choice — filtered through these non-negotiables.</p>
+  </div>
+  <div class="values-grid">
+    <div class="value-card reveal">
+      <span class="value-icon">🌱</span>
+      <h3 class="value-title">Purity First</h3>
+      <p class="value-body">No parabens, sulphates, artificial dyes, or synthetic fragrances. Ever. We started with a clean list and we've never needed to compromise it.</p>
+    </div>
+    <div class="value-card reveal reveal-delay-1">
+      <span class="value-icon">🧪</span>
+      <h3 class="value-title">Science Meets Nature</h3>
+      <p class="value-body">Every formula is co-developed with qualified veterinary dermatologists. Beautiful and effective aren't opposites — we prove it with every bottle.</p>
+    </div>
+    <div class="value-card reveal reveal-delay-2">
+      <span class="value-icon">🐾</span>
+      <h3 class="value-title">Dog-Led Design</h3>
+      <p class="value-body">From scent intensity to lather to packaging size — everything is tested by real dogs and real paw parents before it reaches you.</p>
+    </div>
+    <div class="value-card reveal">
+      <span class="value-icon">🌍</span>
+      <h3 class="value-title">Sustainability</h3>
+      <p class="value-body">Recyclable packaging, refill pouches, and a commitment to reduce our footprint with every product we launch. Good for your dog, good for the planet.</p>
+    </div>
+    <div class="value-card reveal reveal-delay-1">
+      <span class="value-icon">🤝</span>
+      <h3 class="value-title">Community</h3>
+      <p class="value-body">10% of profits support stray animal welfare NGOs across India. Because every dog — not just the pampered ones — deserves dignity and care.</p>
+    </div>
+    <div class="value-card reveal reveal-delay-2">
+      <span class="value-icon">💛</span>
+      <h3 class="value-title">Radical Transparency</h3>
+      <p class="value-body">Full ingredient lists, honest sourcing notes, and real reviews with no filters. You deserve to know exactly what you're putting on your dog.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDERS -->
+<section class="founders-wrap" aria-label="Meet the team">
+  <div class="sec-centered reveal">
+    <p class="sec-eyebrow" style="justify-content:center">The people behind it</p>
+    <h2 class="sec-title">Meet the <em>founders</em></h2>
+  </div>
+  <div class="founders-grid">
+    <div class="founder-card reveal">
+      <div class="founder-img">👩‍🔬</div>
+      <div class="founder-info">
+        <div class="founder-name">Priya Sharma</div>
+        <div class="founder-role">Co-Founder & Chief Formulator</div>
+        <p class="founder-bio">Former biochemist turned pet wellness entrepreneur. Mia's mom. Obsessed with clean ingredients and dog-park conversations that turn into product ideas.</p>
+      </div>
+    </div>
+    <div class="founder-card reveal reveal-delay-1">
+      <div class="founder-img" style="background:var(--sage-pale)">👨‍💼</div>
+      <div class="founder-info">
+        <div class="founder-name">Arjun Malhotra</div>
+        <div class="founder-role">Co-Founder & CEO</div>
+        <p class="founder-bio">Ex-FMCG brand builder who believes the pet care market was long overdue for a revolution. Dad to Bruno the Labrador and three rescue cats.</p>
+      </div>
+    </div>
+    <div class="founder-card reveal reveal-delay-2">
+      <div class="founder-img" style="background:#f2d9c8">👩‍⚕️</div>
+      <div class="founder-info">
+        <div class="founder-name">Dr. Kavya Nair</div>
+        <div class="founder-role">Head of Veterinary Science</div>
+        <p class="founder-bio">Veterinary dermatologist with 12 years of clinical practice. Ensures every Velvet Paws product is safe, effective, and gentle for every coat type and breed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-wrap" aria-label="Our journey">
+  <h2 class="timeline-title reveal">Our <em>journey</em> so far</h2>
+  <p class="timeline-sub reveal">From kitchen experiments to India's most loved dog care brand</p>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-year">2022 — Seed</div>
+      <div class="tl-heading">First 100 bottles, hand-poured</div>
+      <p class="tl-body">Priya's kitchen shampoo sells out in 48 hours via a WhatsApp group. The Velvet Paws Instagram account posts its first photo: Mia in a bubble bath.</p>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-year">2023 — Launch</div>
+      <div class="tl-heading">Official website goes live</div>
+      <p class="tl-body">We launch velvetpaws.in with 6 products, partner with Dr. Kavya Nair, and ship to 18 cities in the first month. Featured in Vogue India's "Pet Issue".</p>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-year">2024 — Growth</div>
+      <div class="tl-heading">10,000 orders milestone</div>
+      <p class="tl-body">Natural Wellness range launches to a 4-hour waitlist. We move to a dedicated production facility in Bangalore. Seed funding secured from Sequoia Surge.</p>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-year">2025 — Scale</div>
+      <div class="tl-heading">Nationwide distribution & refill programme</div>
+      <p class="tl-body">Available at 200+ pet stores. Eco-refill pouches launched. Over 50,000 kg of plastic saved. Named one of India's 50 Most Innovative Brands by Fortune India.</p>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-year">2026 — Now</div>
+      <div class="tl-heading">Premium international expansion</div>
+      <p class="tl-body">Launching in UAE and Singapore. New Paw Spa collection. Velvet Paws community hits 100,000 paw parents. And we're just getting started.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section class="press-wrap" aria-label="Press mentions">
+  <div class="sec-centered reveal">
+    <p class="sec-eyebrow" style="justify-content:center">As featured in</p>
+  </div>
+  <div class="press-row reveal">
+    <div class="press-item">
+      <div class="press-logo">Vogue India</div>
+      <div class="press-quote">"The pet care brand every dog parent needs"</div>
+    </div>
+    <div class="press-item">
+      <div class="press-logo">Forbes India</div>
+      <div class="press-quote">"Disrupting a ₹5,000 Cr industry"</div>
+    </div>
+    <div class="press-item">
+      <div class="press-logo">Business Standard</div>
+      <div class="press-quote">"India's fastest growing pet wellness brand"</div>
+    </div>
+    <div class="press-item">
+      <div class="press-logo">YourStory</div>
+      <div class="press-quote">"From a kitchen to 10,000 happy customers"</div>
+    </div>
+    <div class="press-item">
+      <div class="press-logo">The Hindu</div>
+      <div class="press-quote">"Clean beauty comes to pet care"</div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<div class="benefits">
+  <div class="benefit reveal"><span class="benefit-icon">🌱</span><div class="benefit-title">100% Plant-Based</div><div class="benefit-sub">No synthetics, no sulphates, ever</div></div>
+  <div class="benefit reveal reveal-delay-1"><span class="benefit-icon">🧪</span><div class="benefit-title">Vet Formulated</div><div class="benefit-sub">Co-developed with veterinary dermatologists</div></div>
+  <div class="benefit reveal reveal-delay-2"><span class="benefit-icon">🚚</span><div class="benefit-title">Free Shipping</div><div class="benefit-sub">On all orders above ₹999</div></div>
+  <div class="benefit reveal reveal-delay-3"><span class="benefit-icon">↩️</span><div class="benefit-title">30-Day Returns</div><div class="benefit-sub">Hassle-free, no questions asked</div></div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Velvet <em>Paws</em> 🐾</div>
+      <p class="footer-tagline">Premium beauty and care for dogs who are purely loved. Crafted with intention, delivered with love.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn" aria-label="Instagram">📷</a>
+        <a href="#" class="social-btn" aria-label="Facebook">📘</a>
+        <a href="#" class="social-btn" aria-label="Twitter">🐦</a>
+        <a href="#" class="social-btn" aria-label="YouTube">▶️</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-head">Shop</p>
+      <ul class="footer-links">
+        <li><a href="bath-grooming.html">Bath & Grooming</a></li>
+        <li><a href="natural-wellness.html">Natural Wellness</a></li>
+        <li><a href="pawcare.html">Paw & Coat Care</a></li>
+        <li><a href="giftsets.html">Gift Sets</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-head">Company</p>
+      <ul class="footer-links">
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="journal.html">Journal</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-head">Support</p>
+      <ul class="footer-links">
+        <li><a href="contact.html#faq">FAQ</a></li>
+        <li><a href="shipping.html">Shipping Info</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="tracking.html">Track Order</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Velvet Paws. All rights reserved. Crafted with love for good dogs everywhere.</p>
+    <div class="footer-badges">
+      <div class="footer-badge">🔒 Secure Checkout</div>
+      <div class="footer-badge">✦ Made in India</div>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+  <div class="cart-head">
+    <h2 class="cart-title">Your Cart 🐾</h2>
+    <button class="cart-close" onclick="closeCart()" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty" id="cartEmpty">
+      <span class="cart-empty-icon">🛒</span>
+      <p style="font-size:14px;line-height:1.7;color:var(--muted)">Your cart is empty.<br>Explore our collections!</p>
+      <button class="cart-empty-btn" onclick="closeCart()">Start Shopping</button>
+    </div>
+  </div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="cart-subtotal">
+      <span class="cs-lbl">Subtotal</span>
+      <span class="cs-val" id="cartTotal">₹0</span>
+    </div>
+    <div class="cart-ship-msg" id="shipMsg">🚚 Add ₹999 more for free shipping!</div>
+    <div class="cart-ship-bar"><div class="cart-ship-fill" id="shipFill" style="width:0%"></div></div>
+    <button class="cart-cta">Proceed to Checkout →</button>
+    <button class="cart-cta2" onclick="closeCart()">Continue Shopping</button>
+    <p class="cart-note">🔒 Secure checkout · Free 30-day returns</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="alert" aria-live="polite">
+  <span>🐾</span><span id="toastMsg">Done!</span>
+</div>
+<button class="btt" id="btt" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  let cartData = [];
+
+  function addToCart(item) {
+    const ex = cartData.find(i => i.name === item.name && i.variant === item.variant);
+    if (ex) { ex.qty++; ex.price += item.price; }
+    else { cartData.push({ ...item, qty: 1, id: Date.now() + Math.random() }); }
+    renderCart(); showToast(item.name + ' added!'); setTimeout(openCart, 350);
+  }
+  function removeFromCart(id) { cartData = cartData.filter(i => i.id !== id); renderCart(); }
+  function changeQty(id, d) {
+    const item = cartData.find(i => i.id === id); if (!item) return;
+    const u = item.price / item.qty; item.qty = Math.max(1, item.qty + d); item.price = item.qty * u;
+    renderCart();
+  }
+  function renderCart() {
+    const body = document.getElementById('cartBody'), foot = document.getElementById('cartFoot'), empty = document.getElementById('cartEmpty');
+    document.getElementById('cartCount').textContent = cartData.reduce((s, i) => s + i.qty, 0);
+    if (!cartData.length) { empty.style.display = 'flex'; foot.style.display = 'none'; body.innerHTML = ''; body.appendChild(empty); return; }
+    empty.style.display = 'none'; foot.style.display = 'block';
+    body.innerHTML = cartData.map(item => `<div class="cart-item"><div class="ci-img">${item.emoji || '🐾'}</div><div class="ci-info"><div class="ci-brand">Velvet Paws</div><div class="ci-name">${item.name}</div><div class="ci-variant">${item.variant || ''}</div><div class="ci-row"><div class="ci-qty"><button class="ci-q-btn" onclick="changeQty(${item.id},-1)">−</button><span class="ci-q-num">${item.qty}</span><button class="ci-q-btn" onclick="changeQty(${item.id},1)">+</button></div><div style="display:flex;align-items:center;gap:6px"><span class="ci-price">₹${item.price.toLocaleString('en-IN')}</span><button class="ci-remove" onclick="removeFromCart(${item.id})">✕</button></div></div></div></div>`).join('');
+    const total = cartData.reduce((s, i) => s + i.price, 0);
+    document.getElementById('cartTotal').textContent = '₹' + total.toLocaleString('en-IN');
+    const rem = Math.max(0, 999 - total), pct = Math.min(100, (total / 999) * 100);
+    document.getElementById('shipFill').style.width = pct + '%';
+    const msg = document.getElementById('shipMsg');
+    if (!rem) { msg.textContent = '🎉 Free shipping unlocked!'; msg.style.color = 'var(--sage)'; }
+    else { msg.innerHTML = `🚚 Add ₹${rem} more for free shipping!`; msg.style.color = ''; }
+  }
+  function openCart() { document.getElementById('cartDrawer').classList.add('open'); document.getElementById('cartOverlay').classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeCart() { document.getElementById('cartDrawer').classList.remove('open'); document.getElementById('cartOverlay').classList.remove('open'); document.body.style.overflow = ''; }
+
+  let toastTimer;
+  function showToast(msg) { clearTimeout(toastTimer); const t = document.getElementById('toast'); document.getElementById('toastMsg').textContent = msg; t.classList.add('show'); toastTimer = setTimeout(() => t.classList.remove('show'), 3000); }
+
+  function toggleMobileNav() {
+    document.getElementById('mobileNav').classList.toggle('open');
+    document.getElementById('hamburger').classList.toggle('open');
+    document.body.style.overflow = document.getElementById('mobileNav').classList.contains('open') ? 'hidden' : '';
+  }
+  function closeMobileNav() {
+    document.getElementById('mobileNav').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+    document.getElementById('btt').classList.toggle('visible', window.scrollY > 300);
+  }, { passive: true });
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
+
+  // ── SEARCH MODAL ────────────────────────────────────────────────
+  const searchProducts = [
+    {name:'Silk Coat Shampoo',price:'₹799',emoji:'🧴',url:'product.html'},
+    {name:'Golden Paw Balm',price:'₹649',emoji:'🐾',url:'pawcare.html'},
+    {name:'Lavender Calm Mist',price:'₹649',emoji:'🌸',url:'natural-wellness.html'},
+    {name:'Deep Nourish Coat Oil',price:'₹799',emoji:'💆',url:'pawcare.html'},
+    {name:'Bamboo Detangle Brush',price:'₹549',emoji:'🪮',url:'pawcare.html'},
+    {name:'Paw Foam Cleanser',price:'₹399',emoji:'🫧',url:'pawcare.html'},
+    {name:'Silk Coat Serum',price:'₹899',emoji:'✨',url:'pawcare.html'},
+    {name:'Royal Pamper Kit',price:'₹2,999',emoji:'🎁',url:'giftsets.html'},
+    {name:'Natural Wellness Bundle',price:'₹2,399',emoji:'🌿',url:'giftsets.html'},
+    {name:'Probiotic Gut Drops',price:'₹849',emoji:'🔬',url:'natural-wellness.html'},
+    {name:'Calming Night Mist',price:'₹749',emoji:'🌙',url:'natural-wellness.html'},
+    {name:'Birthday Bark Box',price:'₹1,799',emoji:'🎂',url:'giftsets.html'},
+  ];
+  function openSearch() {
+    document.getElementById('searchModal').classList.add('open');
+    document.getElementById('searchOverlay').classList.add('open');
+    document.body.style.overflow='hidden';
+    setTimeout(()=>document.getElementById('searchInput').focus(),100);
+  }
+  function closeSearch() {
+    document.getElementById('searchModal').classList.remove('open');
+    document.getElementById('searchOverlay').classList.remove('open');
+    document.body.style.overflow='';
+    document.getElementById('searchInput').value='';
+    document.getElementById('searchResults').innerHTML='';
+    document.getElementById('searchTrending').style.display='';
+  }
+  function doSearch(q) {
+    document.getElementById('searchInput').value=q;
+    handleSearch(q);
+  }
+  function handleSearch(q) {
+    const res = document.getElementById('searchResults');
+    const trending = document.getElementById('searchTrending');
+    if (!q.trim()) { res.innerHTML=''; trending.style.display=''; return; }
+    trending.style.display='none';
+    const matches = searchProducts.filter(p=>p.name.toLowerCase().includes(q.toLowerCase()));
+    if (!matches.length) { res.innerHTML='<div class=\"search-empty\">No products found for &ldquo;'+q+'&rdquo;<br><small>Try: shampoo, balm, brush</small></div>'; return; }
+    res.innerHTML = matches.map(p=>`<div class="search-result-card" onclick="window.location.href='${p.url}'"><div class="search-result-img">${p.emoji}</div><div class="search-result-body"><div class="search-result-name">${p.name}</div><div class="search-result-price">${p.price}</div></div></div>`).join('');
+  }
+  document.addEventListener('keydown',e=>{ if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();openSearch();} if(e.key==='Escape'){closeSearch();} });
+
+  // ── COOKIE BANNER ───────────────────────────────────────────────
+  (function(){
+    if (!localStorage.getItem('vp_cookie_consent')) {
+      setTimeout(()=>document.getElementById('cookieBanner').classList.add('show'), 1800);
+    }
+  })();
+  function closeCookie(accept) {
+    localStorage.setItem('vp_cookie_consent', accept ? 'accepted' : 'declined');
+    const b = document.getElementById('cookieBanner');
+    b.style.transform='translateY(100%)';
+    setTimeout(()=>b.remove(), 500);
+  }
+
+  // ── PAGE LOADER ──────────────────────────────────────────────────
+  function hideLoader() {
+    const loader = document.getElementById('pageLoader');
+    if (loader && !loader.classList.contains('hidden')) loader.classList.add('hidden');
+  }
+  window.addEventListener('load', function(){ setTimeout(hideLoader, 900); });
+  setTimeout(hideLoader, 1500); // fallback: never stay stuck past 1.5s
+</script>
+
+<!-- SEARCH MODAL -->
+<div class="search-overlay" id="searchOverlay" onclick="closeSearch()"></div>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-modal-inner">
+    <div class="search-bar">
+      <span class="search-bar-icon">🔍</span>
+      <input class="search-input" id="searchInput" type="text" placeholder="Search products, ingredients…" oninput="handleSearch(this.value)" autocomplete="off" />
+      <button class="search-close" onclick="closeSearch()" aria-label="Close search">✕</button>
+    </div>
+    <div class="search-trending" id="searchTrending">
+      <div class="search-trending-label">Trending searches</div>
+      <div class="search-pills">
+        <span class="search-pill" onclick="doSearch('Silk Coat Shampoo')">Silk Coat Shampoo</span>
+        <span class="search-pill" onclick="doSearch('Paw Balm')">Paw Balm</span>
+        <span class="search-pill" onclick="doSearch('Calming Mist')">Calming Mist</span>
+        <span class="search-pill" onclick="doSearch('Gift Set')">Gift Set</span>
+        <span class="search-pill" onclick="doSearch('Puppy')">Puppy</span>
+        <span class="search-pill" onclick="doSearch('Coat Oil')">Coat Oil</span>
+      </div>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-float" id="waFloat">
+  <div class="wa-bubble" id="waBubble" style="position:relative">
+    <button class="wa-bubble-close" onclick="document.getElementById('waBubble').style.display='none'" aria-label="Close">✕</button>
+    <strong>Hi there! 🐾</strong>
+    Need help choosing the right product for your dog? Chat with us!
+  </div>
+  <button class="wa-btn" onclick="window.open('https://wa.me/918045678900?text=Hi%20Velvet%20Paws!%20I%20need%20help%20with%20my%20dog%20care%20products.','_blank')" aria-label="Chat on WhatsApp">💬</button>
+</div>
+
+<!-- COOKIE BANNER -->
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+  <div class="cookie-text">
+    🍪 We use cookies to improve your experience, personalise content and analyse our traffic. By clicking "Accept", you consent to our use of cookies. <a href="privacy.html">Privacy Policy</a>
+  </div>
+  <div class="cookie-actions">
+    <button class="cookie-btn cookie-decline" onclick="closeCookie(false)">Decline</button>
+    <button class="cookie-btn cookie-accept" onclick="closeCookie(true)">Accept All</button>
+  </div>
+</div>
+
+<!-- PAGE LOADER -->
+<div class="page-loader" id="pageLoader">
+  <div class="loader-logo">Velvet <em>Paws</em></div>
+  <div class="loader-paw">🐾</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+<script src="api.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p /Users/navay/Desktop/paw/src/routes /Users/navay/Desktop/paw/src/config /Users/navay/Desktop/paw/src/middleware /Users/navay/Desktop/paw/src/utils && echo \"Directories created\")"
+    ],
+    "additionalDirectories": [
+      "/Users/navay/Desktop/paw/src"
+    ]
+  }
+}

@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paw & Coat Care — Velvet Paws</title>
+  <!-- SEO & Open Graph -->
+  <meta name="description" content="Golden Paw Balm, Silk Coat Serum, bamboo brushes & more. Heal cracked paws and transform dull coats with our plant-based range." />
+  <meta name="keywords" content="dog shampoo india, premium dog grooming, velvet paws, dog care products, paw balm, dog wellness" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://velvetpaws.in/pawcare.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Paw & Coat Care — Velvet Paws" />
+  <meta property="og:description" content="Golden Paw Balm, Silk Coat Serum, bamboo brushes & more. Heal cracked paws and transform dull coats with our plant-based range." />
+  <meta property="og:url" content="https://velvetpaws.in/pawcare.html" />
+  <meta property="og:image" content="https://velvetpaws.in/og-pawcare.jpg" />
+  <meta property="og:site_name" content="Velvet Paws" />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Paw & Coat Care — Velvet Paws" />
+  <meta name="twitter:description" content="Golden Paw Balm, Silk Coat Serum, bamboo brushes & more. Heal cracked paws and transform dull coats with our plant-based range." />
+  <meta name="twitter:image" content="https://velvetpaws.in/og-pawcare.jpg" />
+  <meta name="twitter:site" content="@velvetpaws_in" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    /* ── COLLECTION HERO ── */
+    .col-hero { background: var(--blush); padding: 60px 48px 0; display: grid; grid-template-columns: 1fr auto; align-items: flex-end; gap: 40px; position: relative; overflow: hidden; }
+    .col-hero::before { content: ''; position: absolute; right: -40px; top: -40px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(201,136,58,0.12) 0%, transparent 70%); pointer-events: none; }
+    .col-hero-left { padding-bottom: 48px; }
+    .col-hero-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .eyebrow-line { width: 36px; height: 1.5px; background: var(--gold); }
+    .eyebrow-text { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+    .col-hero-title { font-family: var(--serif); font-size: 56px; line-height: 1.05; color: var(--bark); font-weight: 600; margin-bottom: 18px; }
+    .col-hero-title em { font-style: italic; color: var(--gold); }
+    .col-hero-sub { font-size: 15px; color: var(--muted); line-height: 1.85; max-width: 480px; font-weight: 300; }
+    .col-hero-meta { display: flex; align-items: center; gap: 20px; margin-top: 28px; flex-wrap: wrap; }
+    .col-hero-stat { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--bark-mid); }
+    .col-hero-stat-icon { width: 32px; height: 32px; border-radius: 50%; background: rgba(201,136,58,0.15); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+    .col-hero-stat-sep { width: 1px; height: 20px; background: var(--border); }
+    .col-hero-right { display: flex; flex-direction: column; gap: 12px; align-self: flex-end; }
+    .hero-float-card { background: var(--card); border-radius: var(--radius-md); padding: 18px 22px; border: 1px solid rgba(201,136,58,0.2); box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 14px; min-width: 200px; animation: floatCard 4s ease-in-out infinite; }
+    .hero-float-card:nth-child(2) { animation-delay: 1.5s; }
+    @keyframes floatCard { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+    .hfc-icon { font-size: 28px; }
+    .hfc-title { font-family: var(--serif); font-size: 15px; font-weight: 600; color: var(--bark); }
+    .hfc-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .hero-big-emoji { font-size: 120px; align-self: flex-end; animation: floatEmoji 5s ease-in-out infinite; filter: drop-shadow(0 12px 32px rgba(201,136,58,0.2)); }
+    @keyframes floatEmoji { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-12px) rotate(2deg)} }
+
+    /* ── SUBCATEGORY PILLS ── */
+    .subcats { padding: 28px 48px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--border); }
+    .subcat-pill { padding: 9px 20px; border-radius: var(--radius-pill); font-size: 12px; letter-spacing: 0.5px; border: 1.5px solid var(--border); background: var(--card); color: var(--bark); transition: all var(--trans); display: flex; align-items: center; gap: 6px; white-space: nowrap; cursor: pointer; }
+    .subcat-pill:hover { border-color: var(--gold); color: var(--gold); }
+    .subcat-pill.active { background: var(--bark); color: var(--cream); border-color: var(--bark); }
+    .subcat-pill span { font-size: 14px; }
+
+    /* ── TOOLBAR ── */
+    .toolbar { padding: 20px 48px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 12px; }
+    .toolbar-left { display: flex; align-items: center; gap: 12px; }
+    .result-count { font-size: 13px; color: var(--muted); }
+    .result-count strong { color: var(--bark); font-weight: 600; }
+    .toolbar-right { display: flex; align-items: center; gap: 12px; }
+    .sort-label { font-size: 12px; color: var(--muted); }
+    .sort-select { padding: 9px 32px 9px 16px; border-radius: var(--radius-pill); border: 1.5px solid var(--border); background: var(--card); font-family: var(--sans); font-size: 12px; color: var(--bark); outline: none; cursor: pointer; transition: border-color var(--trans); appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231e1207' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
+    .sort-select:focus { border-color: var(--gold); }
+
+    /* ── PRODUCT GRID ── */
+    .prods-section { padding: 40px 48px 80px; }
+    .prods-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+
+    /* ── PRODUCT CARD ── */
+    .prod-card { background: var(--card); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); transition: all var(--trans); cursor: pointer; }
+    .prod-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .prod-card-img { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 80px; position: relative; }
+    .prod-card-emoji { filter: drop-shadow(0 8px 20px rgba(30,18,7,0.12)); }
+    .prod-tag { position: absolute; top: 14px; left: 14px; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; padding: 5px 12px; border-radius: var(--radius-sm); font-weight: 600; }
+    .tag-new { background: var(--bark); color: var(--gold-lt); }
+    .tag-best { background: var(--gold); color: white; }
+    .tag-sale { background: #e05050; color: white; }
+    .prod-wish-btn { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.9); border: 1px solid var(--border); font-size: 16px; color: var(--muted); transition: all var(--trans); display: flex; align-items: center; justify-content: center; }
+    .prod-wish-btn:hover { color: #e05050; background: white; transform: scale(1.1); }
+    .prod-quick { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(30,18,7,0.85); color: var(--cream); padding: 12px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; text-align: center; opacity: 0; transition: opacity var(--trans); backdrop-filter: blur(8px); }
+    .prod-card:hover .prod-quick { opacity: 1; }
+    .prod-card-body { padding: 20px 22px 22px; }
+    .prod-card-brand { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+    .prod-card-name { font-family: var(--serif); font-size: 18px; font-weight: 600; margin-bottom: 6px; line-height: 1.25; }
+    .prod-card-stars { font-size: 12px; color: var(--gold); margin-bottom: 8px; }
+    .prod-card-stars span { color: var(--muted); font-size: 11px; }
+    .prod-card-desc { font-size: 12px; color: var(--muted); line-height: 1.7; margin-bottom: 16px; font-weight: 300; }
+    .prod-card-footer { display: flex; align-items: center; justify-content: space-between; }
+    .prod-card-price { font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--bark); }
+    .prod-card-old { font-size: 13px; text-decoration: line-through; color: rgba(30,18,7,0.3); margin-left: 6px; }
+    .prod-add { background: var(--bark); color: var(--cream); padding: 10px 20px; border-radius: var(--radius-pill); font-size: 12px; letter-spacing: 0.8px; transition: all var(--trans); font-weight: 500; }
+    .prod-add:hover { background: var(--gold); transform: translateY(-1px); }
+
+    /* ── CARE GUIDE ── */
+    .guide-wrap { background: var(--soft); padding: 80px 48px; }
+    .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin-top: 56px; }
+    .guide-steps { display: flex; flex-direction: column; gap: 28px; }
+    .guide-step { display: flex; gap: 20px; }
+    .step-num { width: 44px; height: 44px; border-radius: 50%; background: var(--gold-pale); border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 16px; font-weight: 700; color: var(--gold-deep); flex-shrink: 0; }
+    .step-content { flex: 1; }
+    .step-title { font-family: var(--serif); font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+    .step-body { font-size: 13px; color: var(--muted); line-height: 1.7; font-weight: 300; }
+    .guide-visual { background: var(--blush); border-radius: var(--radius-lg); aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; font-size: 100px; position: relative; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .col-hero { padding: 48px 24px 0; grid-template-columns: 1fr; }
+      .col-hero-right { display: none; }
+      .col-hero-title { font-size: 40px; }
+      .subcats { padding: 20px 24px; }
+      .toolbar { padding: 16px 24px; }
+      .prods-section { padding: 28px 24px 56px; }
+      .prods-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .guide-wrap { padding: 56px 24px; }
+      .guide-grid { grid-template-columns: 1fr; gap: 40px; }
+    }
+    @media (max-width: 600px) {
+      .col-hero { padding: 40px 16px 0; }
+      .col-hero-title { font-size: 32px; }
+      .subcats { padding: 16px; gap: 8px; }
+      .toolbar { padding: 12px 16px; }
+      .prods-section { padding: 20px 16px 48px; }
+      .prods-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .prod-card-name { font-size: 15px; }
+      .guide-wrap { padding: 40px 16px; }
+    }
+  
+    /* ── SEARCH MODAL ──────────────────────────────────────────────── */
+    .search-overlay { position:fixed; inset:0; background:rgba(30,18,7,0.55); z-index:500; opacity:0; pointer-events:none; transition:opacity 0.3s ease; backdrop-filter:blur(6px); }
+    .search-overlay.open { opacity:1; pointer-events:all; }
+    .search-modal { position:fixed; top:0; left:0; right:0; z-index:501; background:var(--cream); padding:0; transform:translateY(-100%); transition:transform 0.4s cubic-bezier(0.4,0,0.2,1); box-shadow:0 8px 48px rgba(30,18,7,0.18); }
+    .search-modal.open { transform:translateY(0); }
+    .search-modal-inner { max-width:760px; margin:0 auto; padding:28px 24px 20px; }
+    .search-bar { display:flex; align-items:center; gap:16px; border-bottom:2px solid var(--bark); padding-bottom:16px; margin-bottom:20px; }
+    .search-bar-icon { font-size:20px; color:var(--bark); flex-shrink:0; }
+    .search-input { flex:1; font-family:var(--serif); font-size:26px; border:none; outline:none; background:transparent; color:var(--bark); }
+    .search-input::placeholder { color:rgba(30,18,7,0.25); }
+    .search-close { width:40px; height:40px; border-radius:50%; border:1.5px solid var(--border); background:transparent; font-size:18px; color:var(--muted); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all var(--trans); flex-shrink:0; }
+    .search-close:hover { border-color:var(--bark); color:var(--bark); }
+    .search-trending { margin-bottom:16px; }
+    .search-trending-label { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
+    .search-pills { display:flex; gap:8px; flex-wrap:wrap; }
+    .search-pill { padding:7px 16px; border-radius:var(--radius-pill); border:1.5px solid var(--border); font-size:12px; color:var(--bark); background:var(--soft); cursor:pointer; transition:all var(--trans); }
+    .search-pill:hover { border-color:var(--gold); color:var(--gold); background:var(--gold-pale); }
+    .search-results { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; max-height:280px; overflow-y:auto; }
+    .search-result-card { background:var(--soft); border-radius:var(--radius-md); overflow:hidden; cursor:pointer; transition:all var(--trans); border:1px solid var(--border); }
+    .search-result-card:hover { border-color:var(--gold); transform:translateY(-2px); }
+    .search-result-img { height:80px; display:flex; align-items:center; justify-content:center; font-size:36px; background:var(--gold-pale); }
+    .search-result-body { padding:10px 12px; }
+    .search-result-name { font-size:12px; font-weight:600; color:var(--bark); margin-bottom:2px; }
+    .search-result-price { font-size:11px; color:var(--gold); font-weight:500; }
+    .search-empty { text-align:center; padding:32px; color:var(--muted); font-size:14px; grid-column:1/-1; }
+    /* ── WHATSAPP FLOAT ─────────────────────────────────────────── */
+    .wa-float { position:fixed; bottom:96px; right:32px; z-index:400; display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+    .wa-bubble { background:white; border-radius:var(--radius-md); padding:14px 18px; font-size:13px; color:var(--bark); box-shadow:0 4px 24px rgba(30,18,7,0.15); max-width:240px; line-height:1.6; border:1px solid var(--border); animation:waBubble 0.4s 2s both; opacity:0; }
+    .wa-bubble strong { display:block; font-weight:600; margin-bottom:2px; }
+    .wa-bubble-close { position:absolute; top:8px; right:10px; font-size:14px; color:var(--muted); cursor:pointer; background:none; border:none; padding:0; }
+    .wa-btn { width:56px; height:56px; border-radius:50%; background:#25D366; display:flex; align-items:center; justify-content:center; font-size:28px; box-shadow:0 4px 20px rgba(37,211,102,0.45); cursor:pointer; border:none; transition:all var(--trans); animation:waBounce 3s 3s ease-in-out infinite; }
+    .wa-btn:hover { transform:scale(1.1); box-shadow:0 6px 28px rgba(37,211,102,0.55); }
+    @keyframes waBubble { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes waBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+    @media(max-width:600px){ .wa-float{bottom:80px;right:16px;} .wa-bubble{display:none;} }
+    /* ── COOKIE BANNER ──────────────────────────────────────────── */
+    .cookie-banner { position:fixed; bottom:0; left:0; right:0; z-index:450; background:var(--bark); padding:20px 48px; display:flex; align-items:center; justify-content:space-between; gap:24px; transform:translateY(100%); transition:transform 0.5s cubic-bezier(0.4,0,0.2,1); box-shadow:0 -4px 32px rgba(30,18,7,0.2); flex-wrap:wrap; }
+    .cookie-banner.show { transform:translateY(0); }
+    .cookie-text { font-size:13px; color:rgba(253,248,242,0.75); line-height:1.7; max-width:600px; font-weight:300; }
+    .cookie-text a { color:var(--gold-lt); text-decoration:underline; }
+    .cookie-actions { display:flex; gap:10px; flex-shrink:0; flex-wrap:wrap; }
+    .cookie-btn { padding:10px 22px; border-radius:var(--radius-pill); font-size:12px; letter-spacing:1px; text-transform:uppercase; font-weight:500; cursor:pointer; transition:all var(--trans); white-space:nowrap; }
+    .cookie-accept { background:var(--gold); color:white; border:none; }
+    .cookie-accept:hover { background:var(--gold-deep); }
+    .cookie-decline { background:transparent; color:rgba(253,248,242,0.6); border:1.5px solid rgba(253,248,242,0.2); }
+    .cookie-decline:hover { border-color:rgba(253,248,242,0.5); color:var(--cream); }
+    @media(max-width:600px){ .cookie-banner{padding:16px;} .cookie-actions{width:100%;} .cookie-btn{flex:1;text-align:center;} }
+    /* ── PAGE LOADER ────────────────────────────────────────────── */
+    .page-loader { position:fixed; inset:0; z-index:9999; background:var(--cream); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; transition:opacity 0.5s ease, visibility 0.5s ease; }
+    .page-loader.hidden { opacity:0; visibility:hidden; }
+    .loader-logo { font-family:var(--serif); font-size:28px; font-weight:600; color:var(--bark); }
+    .loader-logo em { font-style:italic; color:var(--gold); }
+    .loader-paw { font-size:40px; animation:loaderPaw 1s ease-in-out infinite; }
+    .loader-bar { width:120px; height:2px; background:var(--border); border-radius:1px; overflow:hidden; }
+    .loader-fill { height:100%; background:linear-gradient(90deg,var(--gold),var(--gold-lt)); border-radius:1px; animation:loaderFill 1.2s ease-in-out forwards; }
+    @keyframes loaderPaw { 0%,100%{transform:scale(1) rotate(-5deg)} 50%{transform:scale(1.15) rotate(5deg)} }
+    @keyframes loaderFill { from{width:0} to{width:100%} }
+  </style>
+</head>
+<body>
+
+<!-- ANNOUNCE -->
+<div class="announce" aria-hidden="true">
+  <div class="announce-track">
+    <div class="announce-item">🐾 Free Shipping Over ₹999<span class="announce-sep"></span></div>
+    <div class="announce-item">✦ Vet-Approved Formulas<span class="announce-sep"></span></div>
+    <div class="announce-item">🌿 100% Plant-Based Ingredients<span class="announce-sep"></span></div>
+    <div class="announce-item">⭐ 10,000+ Happy Paws<span class="announce-sep"></span></div>
+    <div class="announce-item">🐾 Free Shipping Over ₹999<span class="announce-sep"></span></div>
+    <div class="announce-item">✦ Vet-Approved Formulas<span class="announce-sep"></span></div>
+    <div class="announce-item">🌿 100% Plant-Based Ingredients<span class="announce-sep"></span></div>
+    <div class="announce-item">⭐ 10,000+ Happy Paws<span class="announce-sep"></span></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="navbar" role="navigation">
+  <a href="index.html" class="nav-logo">Velvet <em>Paws</em> 🐾</a>
+  <ul class="nav-links" role="list">
+    <li><a href="bath-grooming.html">Bath & Grooming</a></li>
+    <li><a href="natural-wellness.html">Wellness</a></li>
+    <li><a href="pawcare.html" class="active">Paw Care</a></li>
+    <li><a href="giftsets.html">Gift Sets</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="journal.html">Journal</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-icon" aria-label="Search" onclick="openSearch()">🔍</button>
+    <button class="nav-icon" aria-label="Wishlist" onclick="window.location.href='wishlist.html'">♡</button>
+    <button class="nav-cart" onclick="openCart()" aria-label="Cart">
+      🛍 <span>Cart</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" id="mobileNav">
+  <a href="index.html" onclick="closeMobileNav()">Home</a>
+  <a href="bath-grooming.html" onclick="closeMobileNav()">Bath & Grooming</a>
+  <a href="natural-wellness.html" onclick="closeMobileNav()">Natural Wellness</a>
+  <a href="pawcare.html" onclick="closeMobileNav()">Paw Care</a>
+  <a href="giftsets.html" onclick="closeMobileNav()">Gift Sets</a>
+  <a href="about.html" onclick="closeMobileNav()">About Us</a>
+  <a href="journal.html" onclick="closeMobileNav()">Journal</a>
+  <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+</nav>
+
+<!-- BREADCRUMB -->
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="index.html">Home</a>
+  <span class="breadcrumb-sep">›</span>
+  <span class="breadcrumb-cur">Paw & Coat Care</span>
+</nav>
+
+<!-- COLLECTION HERO -->
+<section class="col-hero" aria-label="Paw and Coat Care collection">
+  <div class="col-hero-left">
+    <div class="col-hero-eyebrow" style="opacity:0;animation:fadeUp 0.7s 0.1s forwards">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Paw & Coat Care</span>
+    </div>
+    <h1 class="col-hero-title" style="opacity:0;animation:fadeUp 0.7s 0.2s forwards">
+      Every paw.<br>Every <em>coat.</em><br>Perfected.
+    </h1>
+    <p class="col-hero-sub" style="opacity:0;animation:fadeUp 0.7s 0.3s forwards">
+      From cracked paw balms to silky coat serums — our targeted treatments nourish from nose to tail. Because every inch of your dog deserves the best.
+    </p>
+    <div class="col-hero-meta" style="opacity:0;animation:fadeUp 0.7s 0.4s forwards">
+      <div class="col-hero-stat">
+        <div class="col-hero-stat-icon">🐾</div>
+        <span><strong>12 products</strong></span>
+      </div>
+      <div class="col-hero-stat-sep"></div>
+      <div class="col-hero-stat">
+        <div class="col-hero-stat-icon">⭐</div>
+        <span><strong>4.8 avg rating</strong></span>
+      </div>
+      <div class="col-hero-stat-sep"></div>
+      <div class="col-hero-stat">
+        <div class="col-hero-stat-icon">🌱</div>
+        <span><strong>Plant-based</strong></span>
+      </div>
+    </div>
+  </div>
+  <div class="col-hero-right" style="opacity:0;animation:fadeIn 0.9s 0.3s forwards">
+    <div class="hero-float-card">
+      <span class="hfc-icon">🐾</span>
+      <div>
+        <div class="hfc-title">Paw Balm</div>
+        <div class="hfc-sub">Heals & protects cracked paws</div>
+      </div>
+    </div>
+    <div class="hero-float-card">
+      <span class="hfc-icon">✨</span>
+      <div>
+        <div class="hfc-title">Coat Serum</div>
+        <div class="hfc-sub">Adds mirror-like shine & softness</div>
+      </div>
+    </div>
+    <div class="hero-big-emoji">🐕</div>
+  </div>
+</section>
+
+<!-- SUBCATEGORY PILLS -->
+<div class="subcats" role="navigation" aria-label="Filter by subcategory">
+  <button class="subcat-pill active" onclick="filterSub(this,'all')"><span>🐾</span> All Products</button>
+  <button class="subcat-pill" onclick="filterSub(this,'paw')"><span>🐾</span> Paw Care</button>
+  <button class="subcat-pill" onclick="filterSub(this,'coat')"><span>✨</span> Coat Care</button>
+  <button class="subcat-pill" onclick="filterSub(this,'brush')"><span>🪮</span> Brushes & Tools</button>
+  <button class="subcat-pill" onclick="filterSub(this,'nail')"><span>💅</span> Nail Care</button>
+  <button class="subcat-pill" onclick="filterSub(this,'ear')"><span>👂</span> Ear & Eye</button>
+</div>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="toolbar-left">
+    <span class="result-count"><strong id="resultCount">12</strong> products</span>
+  </div>
+  <div class="toolbar-right">
+    <span class="sort-label">Sort by:</span>
+    <select class="sort-select" id="sortSelect" onchange="showToast('Sorting by: '+this.options[this.selectedIndex].text)">
+      <option>Featured</option>
+      <option>Newest</option>
+      <option>Price: Low to High</option>
+      <option>Price: High to Low</option>
+      <option>Best Rated</option>
+    </select>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="prods-section">
+  <div class="prods-grid" id="productsGrid" data-category="paw-coat-care">
+
+    <article class="prod-card reveal" data-sub="paw">
+      <div class="prod-card-img" style="background:#fdf0d8">
+        <span class="prod-card-emoji">🐾</span>
+        <span class="prod-tag tag-best">Best Seller</span>
+        <button class="prod-wish-btn" onclick="toggleWish(event,this)" aria-label="Wishlist">♡</button>
+        <div class="prod-quick" onclick="window.location.href='product.html'">Quick View →</div>
+      </div>
+      <div class="prod-card-body">
+        <p class="prod-card-brand">Velvet Paws</p>
+        <h2 class="prod-card-name">Golden Paw Balm</h2>
+        <div class="prod-card-stars">★★★★★ <span>(412)</span></div>
+        <p class="prod-card-desc">Intensive healing balm with shea butter, beeswax & calendula. Repairs cracked, dry paw pads overnight.</p>
+        <div class="prod-card-footer">
+          <div><span class="prod-card-price">₹649</span><span class="prod-card-old">₹799</span></div>
+          <button class="prod-add" onclick="addToCart({name:'Golden Paw Balm',price:649,emoji:'🐾',variant:'50g Tin'})">+ Add</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod-card reveal reveal-delay-1" data-sub="coat">
+      <div class="prod-card-img" style="background:#f7f0e6">
+        <span class="prod-card-emoji">✨</span>
+        <span class="prod-tag tag-new">New</span>
+        <button class="prod-wish-btn" onclick="toggleWish(event,this)" aria-label="Wishlist">♡</button>
+        <div class="prod-quick" onclick="window.location.href='product.html'">Quick View →</div>
+      </div>
+      <div class="prod-card-body">
+        <p class="prod-card-brand">Velvet Paws</p>
+        <h2 class="prod-card-name">Silk Coat Serum</h2>
+        <div class="prod-card-stars">★★★★★ <span>(289)</span></div>
+        <p class="prod-card-desc">Lightweight leave-in serum with argan oil & silk proteins. Transforms dull coats to glossy perfection.</p>
+        <div class="prod-card-footer">
+          <div><span class="prod-card-price">₹899</span><span class="prod-card-old">₹1,099</span></div>
+          <button class="prod-add" onclick="addToCart({name:'Silk Coat Serum',price:899,emoji:'✨',variant:'100ml'})">+ Add</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod-card reveal reveal-delay-2" data-sub="brush">
+      <div class="prod-card-img" style="background:#eef5ec">
+        <span class="prod-card-emoji">🪮</span>
+        <button class="prod-wish-btn" onclick="toggleWish(event,this)" aria-label="Wishlist">♡</button>
+        <div class="prod-quick" onclick="window.location.href='product.html'">Quick View →</div>
+      </div>
+      <div class="prod-card-body">
+        <p class="prod-card-brand">Velvet Paws</p>
+        <h2 class="prod-card-name">Bamboo Detangle Brush</h2>
+        <div class="prod-card-stars">★★★★☆ <span>(176)</span></div>
+        <p class="prod-card-desc">Eco-friendly bamboo handle with flexible boar bristles. Glides through tangles without pulling or tugging.</p>
+        <div class="prod-card-footer">
+          <div><span class="prod-card-price">₹549</span></div>
+          <button class="prod-add" onclick="addToCart({name:'Bamboo Detangle Brush',price:549,emoji:'🪮',variant:'Standard'})">+ Add</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod-card reveal" data-sub="paw">
+      <div class="prod-card-img" style="background:#fdf8f2">
+        <span class="prod-card-emoji">🫧</span>
+        <span class="prod-tag tag-new">New</span>
+        <button class="prod-wish-btn" onclick="toggleWish(event,this)" aria-label="Wishlist">♡</button>
+        <div class="prod-quick" onclick="showToast('Quick view coming soon!')">Quick View →</div>
+      </div>
+      <div class="prod-card-body">
+        <p class="prod-card-brand">Velvet Paws</p>
+        <h2 class="prod-card-name">Paw Foam Cleanser</h2>
+        <div class="prod-card-stars">★★★★★ <span>(98)</span></div>
+        <p class="prod-card-desc">Quick-dry foam for cleaning paws after walks. Kills germs, removes dirt, leaves a subtle lavender scent.</p>
+        <div class="prod-card-footer">
+          <div><span class="prod-card-price">₹399</span></div>
+          <button class="prod-add" onclick="addToCart({name:'Paw Foam Cleanser',price:399,emoji:'🫧',variant:'150ml'})">+ Add</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod-card reveal reveal-delay-1" data-sub="coat">
+      <div class="prod-card-img" style="background:#f2d9c8">
+        <span class="prod-card-emoji">💆</span>
+        <span class="prod-tag tag-best">Top Rated</span>
+        <button class="prod-wish-btn" onclick="toggleWish(event,this)" aria-label="Wishlist">♡</button>
+        <div class="prod-quick" onclick="showToast('Quick view coming soon!')">Quick View →</div>
+      </div>
+      <div class="prod-card-body">
+        <p class="prod-card-brand">Velvet Paws</p>
+        <h2 class="prod-card-name">Deep Nourish Coat Oil</h2>
+        <div class="prod-card-stars">★★★★★ <span>(334)</span></div>
+        <p class="prod-card-desc">Cold-pressed coconut & jojoba oil blend. Penetrates deep to nourish skin, reduce shedding & add shine.</p>
+        <div class="prod-card-footer">
+          <div><span class="prod-card-price">₹799</span><span class="prod-card-old">₹999</span></div>
+          <button class="prod-add" onclick="addToCart({name:'Deep Nourish Coat Oil',price:799,emoji:'💆',variant:'60ml'})">+ Add</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod-card reveal reveal-delay-2" data-sub="nail">
+      <div class="prod-card-img" style="background:#fdf0d8">
+        <span class="prod-card-emoji">💅</span>
+        <button class="prod-wish-btn" onclick="toggleWish(event,this)" aria-label="Wishlist">♡</button>
+        <div class="prod-quick" onclick="showToast('Quick view coming soon!')">Quick View →</div>
+      </div>
+      <div class="prod-card-body">
+        <p class="prod-card-brand">Velvet Paws</p>
+        <h2 class="prod-card-name">Precision Nail Trimmer</h2>
+        <div class="prod-card-stars">★★★★☆ <span>(204)</span></div>
+        <p class="prod-card-desc">Stainless steel nail trimmer with built-in safety guard and comfort-grip handle. Stress-free grooming for you both.</p>
+        <div class="prod-card-footer">
+          <div><span class="prod-card-price">₹699</span></div>
+          <button class="prod-add" onclick="addToCart({name:'Precision Nail Trimmer',price:699,emoji:'💅',variant:'Standard'})">+ Add</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod-card reveal" data-sub="ear">
+      <div class="prod-card-img" style="background:#eef5ec">
+        <span class="prod-card-emoji">👂</span>
+        <button class="prod-wish-btn" onclick="toggleWish(event,this)" aria-label="Wishlist">♡</button>
+        <div class="prod-quick" onclick="showToast('Quick view coming soon!')">Quick View →</div>
+      </div>
+      <div class="prod-card-body">
+        <p class="prod-card-brand">Velvet Paws</p>
+        <h2 class="prod-card-name">Gentle Ear Cleanser</h2>
+        <div class="prod-card-stars">★★★★★ <span>(156)</span></div>
+        <p class="prod-card-desc">pH-balanced ear solution with witch hazel & aloe. Safely dissolves wax and prevents odour. Vet-approved formula.</p>
+        <div class="prod-card-footer">
+          <div><span class="prod-card-price">₹449</span></div>
+          <button class="prod-add" onclick="addToCart({name:'Gentle Ear Cleanser',price:449,emoji:'👂',variant:'120ml'})">+ Add</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod-card reveal reveal-delay-1" data-sub="coat">
+      <div class="prod-card-img" style="background:#fdf0d8">
+        <span class="prod-card-emoji">🌸</span>
+        <span class="prod-tag tag-new">New</span>
+        <button class="prod-wish-btn" onclick="toggleWish(event,this)" aria-label="Wishlist">♡</button>
+        <div class="prod-quick" onclick="showToast('Quick view coming soon!')">Quick View →</div>
+      </div>
+      <div class="prod-card-body">
+        <p class="prod-card-brand">Velvet Paws</p>
+        <h2 class="prod-card-name">Rose & Collagen Detangler</h2>
+        <div class="prod-card-stars">★★★★★ <span>(87)</span></div>
+        <p class="prod-card-desc">Leave-in detangling spray with rose hip extract and collagen peptides. Perfect for long-haired breeds.</p>
+        <div class="prod-card-footer">
+          <div><span class="prod-card-price">₹599</span></div>
+          <button class="prod-add" onclick="addToCart({name:'Rose & Collagen Detangler',price:599,emoji:'🌸',variant:'200ml'})">+ Add</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod-card reveal reveal-delay-2" data-sub="paw">
+      <div class="prod-card-img" style="background:#f7f0e6">
+        <span class="prod-card-emoji">🧤</span>
+        <span class="prod-tag tag-sale">Sale</span>
+        <button class="prod-wish-btn" onclick="toggleWish(event,this)" aria-label="Wishlist">♡</button>
+        <div class="prod-quick" onclick="showToast('Quick view coming soon!')">Quick View →</div>
+      </div>
+      <div class="prod-card-body">
+        <p class="prod-card-brand">Velvet Paws</p>
+        <h2 class="prod-card-name">Paw Massage Mitts</h2>
+        <div class="prod-card-stars">★★★★☆ <span>(142)</span></div>
+        <p class="prod-card-desc">Silicone massage mitts that clean and exfoliate paws while giving your dog a relaxing rubdown. Pair with Paw Balm.</p>
+        <div class="prod-card-footer">
+          <div><span class="prod-card-price">₹349</span><span class="prod-card-old">₹499</span></div>
+          <button class="prod-add" onclick="addToCart({name:'Paw Massage Mitts',price:349,emoji:'🧤',variant:'Pair'})">+ Add</button>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</div>
+
+<!-- CARE GUIDE -->
+<section class="guide-wrap" aria-label="Paw care guide">
+  <div class="sec-centered reveal">
+    <p class="sec-eyebrow" style="justify-content:center">Expert tips</p>
+    <h2 class="sec-title">How to <em>care</em> for your dog's paws</h2>
+  </div>
+  <div class="guide-grid">
+    <div class="guide-steps">
+      <div class="guide-step reveal">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">Check daily after walks</div>
+          <p class="step-body">Inspect paw pads for cuts, thorns, or cracks. Monsoon and winter months are especially harsh — look for redness or swelling.</p>
+        </div>
+      </div>
+      <div class="guide-step reveal reveal-delay-1">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">Clean with foam cleanser</div>
+          <p class="step-body">Use our Paw Foam Cleanser after every outdoor walk to remove germs, dust, and chemicals from pavements and parks.</p>
+        </div>
+      </div>
+      <div class="guide-step reveal reveal-delay-2">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">Apply balm overnight</div>
+          <p class="step-body">Massage Golden Paw Balm into pads and between toes 2–3 times a week at bedtime. The magic happens while they sleep.</p>
+        </div>
+      </div>
+      <div class="guide-step reveal reveal-delay-3">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">Trim nails every 3–4 weeks</div>
+          <p class="step-body">Overgrown nails cause discomfort and can alter posture. Our Precision Nail Trimmer makes it stress-free for you both.</p>
+        </div>
+      </div>
+    </div>
+    <div class="guide-visual reveal">🐾</div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<div class="benefits">
+  <div class="benefit"><span class="benefit-icon">🌱</span><div class="benefit-title">100% Plant-Based</div><div class="benefit-sub">No synthetics or harsh chemicals</div></div>
+  <div class="benefit"><span class="benefit-icon">🧪</span><div class="benefit-title">Vet Formulated</div><div class="benefit-sub">Developed with veterinary experts</div></div>
+  <div class="benefit"><span class="benefit-icon">🚚</span><div class="benefit-title">Free Shipping</div><div class="benefit-sub">On all orders above ₹999</div></div>
+  <div class="benefit"><span class="benefit-icon">↩️</span><div class="benefit-title">30-Day Returns</div><div class="benefit-sub">Hassle-free, no questions asked</div></div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Velvet <em>Paws</em> 🐾</div>
+      <p class="footer-tagline">Premium beauty and care for dogs who are purely loved.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">📷</a><a href="#" class="social-btn">📘</a>
+        <a href="#" class="social-btn">🐦</a><a href="#" class="social-btn">▶️</a>
+      </div>
+    </div>
+    <div><p class="footer-head">Shop</p><ul class="footer-links"><li><a href="bath-grooming.html">Bath & Grooming</a></li><li><a href="natural-wellness.html">Natural Wellness</a></li><li><a href="pawcare.html">Paw & Coat Care</a></li><li><a href="giftsets.html">Gift Sets</a></li></ul></div>
+    <div><p class="footer-head">Company</p><ul class="footer-links"><li><a href="about.html">About Us</a></li><li><a href="journal.html">Journal</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><p class="footer-head">Support</p><ul class="footer-links"><li><a href="contact.html#faq">FAQ</a></li><li><a href="shipping.html">Shipping</a></li><li><a href="#">Returns</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Velvet Paws. All rights reserved.</p>
+    <div class="footer-badges"><div class="footer-badge">🔒 Secure Checkout</div><div class="footer-badge">✦ Made in India</div></div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true">
+  <div class="cart-head"><h2 class="cart-title">Your Cart 🐾</h2><button class="cart-close" onclick="closeCart()">✕</button></div>
+  <div class="cart-body" id="cartBody"><div class="cart-empty" id="cartEmpty"><span class="cart-empty-icon">🛒</span><p style="font-size:14px;line-height:1.7;color:var(--muted)">Your cart is empty.</p><button class="cart-empty-btn" onclick="closeCart()">Start Shopping</button></div></div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="cart-subtotal"><span class="cs-lbl">Subtotal</span><span class="cs-val" id="cartTotal">₹0</span></div>
+    <div class="cart-ship-msg" id="shipMsg">🚚 Add ₹999 more for free shipping!</div>
+    <div class="cart-ship-bar"><div class="cart-ship-fill" id="shipFill" style="width:0%"></div></div>
+    <button class="cart-cta">Proceed to Checkout →</button>
+    <button class="cart-cta2" onclick="closeCart()">Continue Shopping</button>
+    <p class="cart-note">🔒 Secure checkout · Free 30-day returns</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="alert"><span>🐾</span><span id="toastMsg">Done!</span></div>
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script>
+  let cartData = [];
+  function addToCart(item) { const ex=cartData.find(i=>i.name===item.name&&i.variant===item.variant); if(ex){ex.qty++;ex.price+=item.price;}else{cartData.push({...item,qty:1,id:Date.now()+Math.random()});} renderCart(); showToast(item.name+' added!'); setTimeout(openCart,350); }
+  function removeFromCart(id) { cartData=cartData.filter(i=>i.id!==id); renderCart(); }
+  function changeQty(id,d) { const item=cartData.find(i=>i.id===id); if(!item)return; const u=item.price/item.qty; item.qty=Math.max(1,item.qty+d); item.price=item.qty*u; renderCart(); }
+  function renderCart() {
+    const body=document.getElementById('cartBody'),foot=document.getElementById('cartFoot'),empty=document.getElementById('cartEmpty');
+    document.getElementById('cartCount').textContent=cartData.reduce((s,i)=>s+i.qty,0);
+    if(!cartData.length){empty.style.display='flex';foot.style.display='none';body.innerHTML='';body.appendChild(empty);return;}
+    empty.style.display='none';foot.style.display='block';
+    body.innerHTML=cartData.map(item=>`<div class="cart-item"><div class="ci-img">${item.emoji||'🐾'}</div><div class="ci-info"><div class="ci-brand">Velvet Paws</div><div class="ci-name">${item.name}</div><div class="ci-variant">${item.variant||''}</div><div class="ci-row"><div class="ci-qty"><button class="ci-q-btn" onclick="changeQty(${item.id},-1)">−</button><span class="ci-q-num">${item.qty}</span><button class="ci-q-btn" onclick="changeQty(${item.id},1)">+</button></div><div style="display:flex;align-items:center;gap:6px"><span class="ci-price">₹${item.price.toLocaleString('en-IN')}</span><button class="ci-remove" onclick="removeFromCart(${item.id})">✕</button></div></div></div></div>`).join('');
+    const total=cartData.reduce((s,i)=>s+i.price,0); document.getElementById('cartTotal').textContent='₹'+total.toLocaleString('en-IN');
+    const rem=Math.max(0,999-total),pct=Math.min(100,(total/999)*100); document.getElementById('shipFill').style.width=pct+'%';
+    const msg=document.getElementById('shipMsg'); if(!rem){msg.textContent='🎉 Free shipping unlocked!';msg.style.color='var(--sage)';}else{msg.innerHTML=`🚚 Add ₹${rem} more for free shipping!`;msg.style.color='';}
+  }
+  function openCart(){document.getElementById('cartDrawer').classList.add('open');document.getElementById('cartOverlay').classList.add('open');document.body.style.overflow='hidden';}
+  function closeCart(){document.getElementById('cartDrawer').classList.remove('open');document.getElementById('cartOverlay').classList.remove('open');document.body.style.overflow='';}
+  function toggleWish(e,btn){e.stopPropagation();const on=btn.textContent.trim()==='♥';btn.textContent=on?'♡':'♥';btn.style.color=on?'':'#e05050';showToast(on?'Removed from wishlist':'Added to wishlist! ♥');}
+  let toastTimer; function showToast(msg){clearTimeout(toastTimer);const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=msg;t.classList.add('show');toastTimer=setTimeout(()=>t.classList.remove('show'),3000);}
+  function filterSub(btn,sub){document.querySelectorAll('.subcat-pill').forEach(p=>p.classList.remove('active'));btn.classList.add('active');const cards=document.querySelectorAll('.prod-card');let count=0;cards.forEach(card=>{const show=sub==='all'||card.dataset.sub===sub;card.style.display=show?'':'none';if(show)count++;});document.getElementById('resultCount').textContent=count;showToast('Showing '+count+' products');}
+  function toggleMobileNav(){document.getElementById('mobileNav').classList.toggle('open');document.getElementById('hamburger').classList.toggle('open');document.body.style.overflow=document.getElementById('mobileNav').classList.contains('open')?'hidden':'';}
+  function closeMobileNav(){document.getElementById('mobileNav').classList.remove('open');document.getElementById('hamburger').classList.remove('open');document.body.style.overflow='';}
+  window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>40);document.getElementById('btt').classList.toggle('visible',window.scrollY>300);},{passive:true});
+  const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart();});
+
+  // ── SEARCH MODAL ────────────────────────────────────────────────
+  const searchProducts = [
+    {name:'Silk Coat Shampoo',price:'₹799',emoji:'🧴',url:'product.html'},
+    {name:'Golden Paw Balm',price:'₹649',emoji:'🐾',url:'pawcare.html'},
+    {name:'Lavender Calm Mist',price:'₹649',emoji:'🌸',url:'natural-wellness.html'},
+    {name:'Deep Nourish Coat Oil',price:'₹799',emoji:'💆',url:'pawcare.html'},
+    {name:'Bamboo Detangle Brush',price:'₹549',emoji:'🪮',url:'pawcare.html'},
+    {name:'Paw Foam Cleanser',price:'₹399',emoji:'🫧',url:'pawcare.html'},
+    {name:'Silk Coat Serum',price:'₹899',emoji:'✨',url:'pawcare.html'},
+    {name:'Royal Pamper Kit',price:'₹2,999',emoji:'🎁',url:'giftsets.html'},
+    {name:'Natural Wellness Bundle',price:'₹2,399',emoji:'🌿',url:'giftsets.html'},
+    {name:'Probiotic Gut Drops',price:'₹849',emoji:'🔬',url:'natural-wellness.html'},
+    {name:'Calming Night Mist',price:'₹749',emoji:'🌙',url:'natural-wellness.html'},
+    {name:'Birthday Bark Box',price:'₹1,799',emoji:'🎂',url:'giftsets.html'},
+  ];
+  function openSearch() {
+    document.getElementById('searchModal').classList.add('open');
+    document.getElementById('searchOverlay').classList.add('open');
+    document.body.style.overflow='hidden';
+    setTimeout(()=>document.getElementById('searchInput').focus(),100);
+  }
+  function closeSearch() {
+    document.getElementById('searchModal').classList.remove('open');
+    document.getElementById('searchOverlay').classList.remove('open');
+    document.body.style.overflow='';
+    document.getElementById('searchInput').value='';
+    document.getElementById('searchResults').innerHTML='';
+    document.getElementById('searchTrending').style.display='';
+  }
+  function doSearch(q) {
+    document.getElementById('searchInput').value=q;
+    handleSearch(q);
+  }
+  function handleSearch(q) {
+    const res = document.getElementById('searchResults');
+    const trending = document.getElementById('searchTrending');
+    if (!q.trim()) { res.innerHTML=''; trending.style.display=''; return; }
+    trending.style.display='none';
+    const matches = searchProducts.filter(p=>p.name.toLowerCase().includes(q.toLowerCase()));
+    if (!matches.length) { res.innerHTML='<div class=\"search-empty\">No products found for &ldquo;'+q+'&rdquo;<br><small>Try: shampoo, balm, brush</small></div>'; return; }
+    res.innerHTML = matches.map(p=>`<div class="search-result-card" onclick="window.location.href='${p.url}'"><div class="search-result-img">${p.emoji}</div><div class="search-result-body"><div class="search-result-name">${p.name}</div><div class="search-result-price">${p.price}</div></div></div>`).join('');
+  }
+  document.addEventListener('keydown',e=>{ if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();openSearch();} if(e.key==='Escape'){closeSearch();} });
+
+  // ── COOKIE BANNER ───────────────────────────────────────────────
+  (function(){
+    if (!localStorage.getItem('vp_cookie_consent')) {
+      setTimeout(()=>document.getElementById('cookieBanner').classList.add('show'), 1800);
+    }
+  })();
+  function closeCookie(accept) {
+    localStorage.setItem('vp_cookie_consent', accept ? 'accepted' : 'declined');
+    const b = document.getElementById('cookieBanner');
+    b.style.transform='translateY(100%)';
+    setTimeout(()=>b.remove(), 500);
+  }
+
+  // ── PAGE LOADER ──────────────────────────────────────────────────
+  function hideLoader() {
+    const loader = document.getElementById('pageLoader');
+    if (loader && !loader.classList.contains('hidden')) loader.classList.add('hidden');
+  }
+  window.addEventListener('load', function(){ setTimeout(hideLoader, 900); });
+  setTimeout(hideLoader, 1500); // fallback: never stay stuck past 1.5s
+</script>
+
+<!-- SEARCH MODAL -->
+<div class="search-overlay" id="searchOverlay" onclick="closeSearch()"></div>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-modal-inner">
+    <div class="search-bar">
+      <span class="search-bar-icon">🔍</span>
+      <input class="search-input" id="searchInput" type="text" placeholder="Search products, ingredients…" oninput="handleSearch(this.value)" autocomplete="off" />
+      <button class="search-close" onclick="closeSearch()" aria-label="Close search">✕</button>
+    </div>
+    <div class="search-trending" id="searchTrending">
+      <div class="search-trending-label">Trending searches</div>
+      <div class="search-pills">
+        <span class="search-pill" onclick="doSearch('Silk Coat Shampoo')">Silk Coat Shampoo</span>
+        <span class="search-pill" onclick="doSearch('Paw Balm')">Paw Balm</span>
+        <span class="search-pill" onclick="doSearch('Calming Mist')">Calming Mist</span>
+        <span class="search-pill" onclick="doSearch('Gift Set')">Gift Set</span>
+        <span class="search-pill" onclick="doSearch('Puppy')">Puppy</span>
+        <span class="search-pill" onclick="doSearch('Coat Oil')">Coat Oil</span>
+      </div>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-float" id="waFloat">
+  <div class="wa-bubble" id="waBubble" style="position:relative">
+    <button class="wa-bubble-close" onclick="document.getElementById('waBubble').style.display='none'" aria-label="Close">✕</button>
+    <strong>Hi there! 🐾</strong>
+    Need help choosing the right product for your dog? Chat with us!
+  </div>
+  <button class="wa-btn" onclick="window.open('https://wa.me/918045678900?text=Hi%20Velvet%20Paws!%20I%20need%20help%20with%20my%20dog%20care%20products.','_blank')" aria-label="Chat on WhatsApp">💬</button>
+</div>
+
+<!-- COOKIE BANNER -->
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+  <div class="cookie-text">
+    🍪 We use cookies to improve your experience, personalise content and analyse our traffic. By clicking "Accept", you consent to our use of cookies. <a href="privacy.html">Privacy Policy</a>
+  </div>
+  <div class="cookie-actions">
+    <button class="cookie-btn cookie-decline" onclick="closeCookie(false)">Decline</button>
+    <button class="cookie-btn cookie-accept" onclick="closeCookie(true)">Accept All</button>
+  </div>
+</div>
+
+<!-- PAGE LOADER -->
+<div class="page-loader" id="pageLoader">
+  <div class="loader-logo">Velvet <em>Paws</em></div>
+  <div class="loader-paw">🐾</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+<script src="api.js"></script>
+</body>
+</html>

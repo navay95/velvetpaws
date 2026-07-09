@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Journal — Velvet Paws</title>
+  <!-- SEO & Open Graph -->
+  <meta name="description" content="Expert grooming tips, wellness guides & dog care stories from our vets and groomers. New articles every week." />
+  <meta name="keywords" content="dog shampoo india, premium dog grooming, velvet paws, dog care products, paw balm, dog wellness" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://velvetpaws.in/journal.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Journal — Velvet Paws" />
+  <meta property="og:description" content="Expert grooming tips, wellness guides & dog care stories from our vets and groomers. New articles every week." />
+  <meta property="og:url" content="https://velvetpaws.in/journal.html" />
+  <meta property="og:image" content="https://velvetpaws.in/og-journal.jpg" />
+  <meta property="og:site_name" content="Velvet Paws" />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Journal — Velvet Paws" />
+  <meta name="twitter:description" content="Expert grooming tips, wellness guides & dog care stories from our vets and groomers. New articles every week." />
+  <meta name="twitter:image" content="https://velvetpaws.in/og-journal.jpg" />
+  <meta name="twitter:site" content="@velvetpaws_in" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    /* ── JOURNAL HERO ── */
+    .journal-hero {
+      background: var(--bark);
+      padding: 96px 48px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .journal-hero::before {
+      content: '';
+      position: absolute; top: -80px; right: -60px;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,136,58,0.1) 0%, transparent 70%);
+    }
+    .journal-hero-left { position: relative; z-index: 2; }
+    .journal-hero-eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+    .eyebrow-line { width: 36px; height: 1.5px; background: var(--gold); }
+    .eyebrow-text { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+    .journal-hero-title { font-family: var(--serif); font-size: 52px; line-height: 1.07; color: var(--cream); font-weight: 600; margin-bottom: 22px; }
+    .journal-hero-title em { font-style: italic; color: var(--gold-lt); }
+    .journal-hero-sub { font-size: 15px; color: rgba(253,248,242,0.6); line-height: 1.9; font-weight: 300; max-width: 400px; margin-bottom: 32px; }
+    .journal-hero-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-tag { padding: 7px 16px; border-radius: var(--radius-pill); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; border: 1px solid rgba(253,248,242,0.15); color: rgba(253,248,242,0.6); transition: all var(--trans); cursor: pointer; }
+    .hero-tag:hover, .hero-tag.active { background: var(--gold); border-color: var(--gold); color: white; }
+    /* Featured article in hero */
+    .journal-hero-right { position: relative; z-index: 2; }
+    .hero-article {
+      background: rgba(253,248,242,0.06);
+      border: 1px solid rgba(253,248,242,0.12);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all var(--trans);
+      cursor: pointer;
+    }
+    .hero-article:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+    .hero-art-img { aspect-ratio: 16/9; background: var(--gold-pale); display: flex; align-items: center; justify-content: center; font-size: 80px; position: relative; }
+    .hero-art-badge { position: absolute; top: 16px; left: 16px; background: var(--gold); color: white; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; padding: 5px 12px; border-radius: var(--radius-sm); font-weight: 600; }
+    .hero-art-body { padding: 24px 28px; }
+    .hero-art-cat { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .hero-art-title { font-family: var(--serif); font-size: 22px; color: var(--cream); font-weight: 600; margin-bottom: 10px; line-height: 1.3; }
+    .hero-art-sub { font-size: 13px; color: rgba(253,248,242,0.55); line-height: 1.7; font-weight: 300; margin-bottom: 16px; }
+    .hero-art-meta { display: flex; align-items: center; gap: 12px; font-size: 11px; color: rgba(253,248,242,0.4); }
+    .hero-art-dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
+
+    /* ── CATEGORY FILTER ── */
+    .journal-filter { padding: 36px 48px 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 36px; }
+    .jf-pill { padding: 9px 22px; border-radius: var(--radius-pill); font-size: 12px; letter-spacing: 0.5px; border: 1.5px solid var(--border); background: var(--card); color: var(--bark); transition: all var(--trans); cursor: pointer; }
+    .jf-pill:hover { border-color: var(--gold); color: var(--gold); }
+    .jf-pill.active { background: var(--bark); color: var(--cream); border-color: var(--bark); }
+
+    /* ── ARTICLES GRID ── */
+    .articles-wrap { padding: 56px 48px 80px; }
+    .articles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+
+    /* ── ARTICLE CARD ── */
+    .article-card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all var(--trans);
+      cursor: pointer;
+    }
+    .article-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .article-card:hover .art-img-inner { transform: scale(1.04); }
+    .art-img-wrap { aspect-ratio: 16/9; overflow: hidden; }
+    .art-img-inner { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 64px; transition: transform 0.5s ease; }
+    .art-body { padding: 22px 22px 24px; }
+    .art-cat { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; font-weight: 500; }
+    .art-title { font-family: var(--serif); font-size: 20px; font-weight: 600; margin-bottom: 10px; line-height: 1.3; }
+    .art-excerpt { font-size: 13px; color: var(--muted); line-height: 1.75; margin-bottom: 16px; font-weight: 300; }
+    .art-meta { display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--muted); }
+    .art-avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--gold-pale); display: flex; align-items: center; justify-content: center; font-size: 13px; }
+    .art-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--border); }
+    .art-read { font-size: 12px; color: var(--gold); font-weight: 500; margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; transition: gap var(--trans); }
+    .article-card:hover .art-read { gap: 10px; }
+
+    /* ── FEATURED WIDE CARD ── */
+    .article-card.wide {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .article-card.wide .art-img-wrap { aspect-ratio: auto; height: 100%; min-height: 260px; }
+    .article-card.wide .art-body { padding: 36px 32px; display: flex; flex-direction: column; justify-content: center; }
+    .article-card.wide .art-title { font-size: 26px; }
+
+    /* ── NEWSLETTER ── */
+    .journal-newsletter { background: var(--soft); padding: 72px 48px; }
+    .jn-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .jn-text {}
+    .jn-title { font-family: var(--serif); font-size: 38px; font-weight: 600; margin-bottom: 14px; }
+    .jn-title em { font-style: italic; color: var(--gold); }
+    .jn-sub { font-size: 14px; color: var(--muted); line-height: 1.9; font-weight: 300; }
+    .jn-form-wrap { display: flex; flex-direction: column; gap: 12px; }
+    .jn-form { display: flex; gap: 12px; }
+    .jn-input { flex: 1; padding: 15px 20px; border-radius: var(--radius-pill); border: 1.5px solid var(--border); background: var(--card); font-family: var(--sans); font-size: 14px; color: var(--bark); outline: none; transition: border-color var(--trans); }
+    .jn-input:focus { border-color: var(--gold); }
+    .jn-btn { background: var(--bark); color: var(--cream); padding: 15px 28px; border-radius: var(--radius-pill); font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; white-space: nowrap; transition: all var(--trans); }
+    .jn-btn:hover { background: var(--gold); }
+    .jn-note { font-size: 11px; color: var(--muted); }
+    .jn-perks { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 4px; }
+    .jn-perk { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+    .jn-perk::before { content: '✓'; color: var(--sage); font-weight: 700; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .journal-hero { padding: 64px 24px; grid-template-columns: 1fr; gap: 40px; }
+      .journal-hero-title { font-size: 38px; }
+      .journal-filter { padding: 28px 24px; }
+      .articles-wrap { padding: 40px 24px 60px; }
+      .articles-grid { grid-template-columns: repeat(2,1fr); }
+      .article-card.wide { grid-column: span 2; grid-template-columns: 1fr; }
+      .article-card.wide .art-img-wrap { min-height: 200px; }
+      .journal-newsletter { padding: 56px 24px; }
+      .jn-inner { grid-template-columns: 1fr; gap: 36px; }
+    }
+    @media (max-width: 600px) {
+      .journal-hero { padding: 48px 16px; }
+      .journal-hero-title { font-size: 30px; }
+      .journal-filter { padding: 20px 16px; }
+      .articles-wrap { padding: 28px 16px 48px; }
+      .articles-grid { grid-template-columns: 1fr; }
+      .article-card.wide { grid-column: span 1; grid-template-columns: 1fr; }
+      .journal-newsletter { padding: 40px 16px; }
+      .jn-form { flex-direction: column; }
+      .jn-title { font-size: 28px; }
+    }
+  
+    /* ── SEARCH MODAL ──────────────────────────────────────────────── */
+    .search-overlay { position:fixed; inset:0; background:rgba(30,18,7,0.55); z-index:500; opacity:0; pointer-events:none; transition:opacity 0.3s ease; backdrop-filter:blur(6px); }
+    .search-overlay.open { opacity:1; pointer-events:all; }
+    .search-modal { position:fixed; top:0; left:0; right:0; z-index:501; background:var(--cream); padding:0; transform:translateY(-100%); transition:transform 0.4s cubic-bezier(0.4,0,0.2,1); box-shadow:0 8px 48px rgba(30,18,7,0.18); }
+    .search-modal.open { transform:translateY(0); }
+    .search-modal-inner { max-width:760px; margin:0 auto; padding:28px 24px 20px; }
+    .search-bar { display:flex; align-items:center; gap:16px; border-bottom:2px solid var(--bark); padding-bottom:16px; margin-bottom:20px; }
+    .search-bar-icon { font-size:20px; color:var(--bark); flex-shrink:0; }
+    .search-input { flex:1; font-family:var(--serif); font-size:26px; border:none; outline:none; background:transparent; color:var(--bark); }
+    .search-input::placeholder { color:rgba(30,18,7,0.25); }
+    .search-close { width:40px; height:40px; border-radius:50%; border:1.5px solid var(--border); background:transparent; font-size:18px; color:var(--muted); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all var(--trans); flex-shrink:0; }
+    .search-close:hover { border-color:var(--bark); color:var(--bark); }
+    .search-trending { margin-bottom:16px; }
+    .search-trending-label { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
+    .search-pills { display:flex; gap:8px; flex-wrap:wrap; }
+    .search-pill { padding:7px 16px; border-radius:var(--radius-pill); border:1.5px solid var(--border); font-size:12px; color:var(--bark); background:var(--soft); cursor:pointer; transition:all var(--trans); }
+    .search-pill:hover { border-color:var(--gold); color:var(--gold); background:var(--gold-pale); }
+    .search-results { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; max-height:280px; overflow-y:auto; }
+    .search-result-card { background:var(--soft); border-radius:var(--radius-md); overflow:hidden; cursor:pointer; transition:all var(--trans); border:1px solid var(--border); }
+    .search-result-card:hover { border-color:var(--gold); transform:translateY(-2px); }
+    .search-result-img { height:80px; display:flex; align-items:center; justify-content:center; font-size:36px; background:var(--gold-pale); }
+    .search-result-body { padding:10px 12px; }
+    .search-result-name { font-size:12px; font-weight:600; color:var(--bark); margin-bottom:2px; }
+    .search-result-price { font-size:11px; color:var(--gold); font-weight:500; }
+    .search-empty { text-align:center; padding:32px; color:var(--muted); font-size:14px; grid-column:1/-1; }
+    /* ── WHATSAPP FLOAT ─────────────────────────────────────────── */
+    .wa-float { position:fixed; bottom:96px; right:32px; z-index:400; display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+    .wa-bubble { background:white; border-radius:var(--radius-md); padding:14px 18px; font-size:13px; color:var(--bark); box-shadow:0 4px 24px rgba(30,18,7,0.15); max-width:240px; line-height:1.6; border:1px solid var(--border); animation:waBubble 0.4s 2s both; opacity:0; }
+    .wa-bubble strong { display:block; font-weight:600; margin-bottom:2px; }
+    .wa-bubble-close { position:absolute; top:8px; right:10px; font-size:14px; color:var(--muted); cursor:pointer; background:none; border:none; padding:0; }
+    .wa-btn { width:56px; height:56px; border-radius:50%; background:#25D366; display:flex; align-items:center; justify-content:center; font-size:28px; box-shadow:0 4px 20px rgba(37,211,102,0.45); cursor:pointer; border:none; transition:all var(--trans); animation:waBounce 3s 3s ease-in-out infinite; }
+    .wa-btn:hover { transform:scale(1.1); box-shadow:0 6px 28px rgba(37,211,102,0.55); }
+    @keyframes waBubble { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes waBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+    @media(max-width:600px){ .wa-float{bottom:80px;right:16px;} .wa-bubble{display:none;} }
+    /* ── COOKIE BANNER ──────────────────────────────────────────── */
+    .cookie-banner { position:fixed; bottom:0; left:0; right:0; z-index:450; background:var(--bark); padding:20px 48px; display:flex; align-items:center; justify-content:space-between; gap:24px; transform:translateY(100%); transition:transform 0.5s cubic-bezier(0.4,0,0.2,1); box-shadow:0 -4px 32px rgba(30,18,7,0.2); flex-wrap:wrap; }
+    .cookie-banner.show { transform:translateY(0); }
+    .cookie-text { font-size:13px; color:rgba(253,248,242,0.75); line-height:1.7; max-width:600px; font-weight:300; }
+    .cookie-text a { color:var(--gold-lt); text-decoration:underline; }
+    .cookie-actions { display:flex; gap:10px; flex-shrink:0; flex-wrap:wrap; }
+    .cookie-btn { padding:10px 22px; border-radius:var(--radius-pill); font-size:12px; letter-spacing:1px; text-transform:uppercase; font-weight:500; cursor:pointer; transition:all var(--trans); white-space:nowrap; }
+    .cookie-accept { background:var(--gold); color:white; border:none; }
+    .cookie-accept:hover { background:var(--gold-deep); }
+    .cookie-decline { background:transparent; color:rgba(253,248,242,0.6); border:1.5px solid rgba(253,248,242,0.2); }
+    .cookie-decline:hover { border-color:rgba(253,248,242,0.5); color:var(--cream); }
+    @media(max-width:600px){ .cookie-banner{padding:16px;} .cookie-actions{width:100%;} .cookie-btn{flex:1;text-align:center;} }
+    /* ── PAGE LOADER ────────────────────────────────────────────── */
+    .page-loader { position:fixed; inset:0; z-index:9999; background:var(--cream); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; transition:opacity 0.5s ease, visibility 0.5s ease; }
+    .page-loader.hidden { opacity:0; visibility:hidden; }
+    .loader-logo { font-family:var(--serif); font-size:28px; font-weight:600; color:var(--bark); }
+    .loader-logo em { font-style:italic; color:var(--gold); }
+    .loader-paw { font-size:40px; animation:loaderPaw 1s ease-in-out infinite; }
+    .loader-bar { width:120px; height:2px; background:var(--border); border-radius:1px; overflow:hidden; }
+    .loader-fill { height:100%; background:linear-gradient(90deg,var(--gold),var(--gold-lt)); border-radius:1px; animation:loaderFill 1.2s ease-in-out forwards; }
+    @keyframes loaderPaw { 0%,100%{transform:scale(1) rotate(-5deg)} 50%{transform:scale(1.15) rotate(5deg)} }
+    @keyframes loaderFill { from{width:0} to{width:100%} }
+  </style>
+</head>
+<body>
+
+<!-- ANNOUNCE -->
+<div class="announce" aria-hidden="true">
+  <div class="announce-track">
+    <div class="announce-item">🐾 Free Shipping Over ₹999<span class="announce-sep"></span></div>
+    <div class="announce-item">✦ New Journal Articles Weekly<span class="announce-sep"></span></div>
+    <div class="announce-item">🌿 Expert Grooming Tips<span class="announce-sep"></span></div>
+    <div class="announce-item">⭐ 10,000+ Happy Paws<span class="announce-sep"></span></div>
+    <div class="announce-item">🐾 Free Shipping Over ₹999<span class="announce-sep"></span></div>
+    <div class="announce-item">✦ New Journal Articles Weekly<span class="announce-sep"></span></div>
+    <div class="announce-item">🌿 Expert Grooming Tips<span class="announce-sep"></span></div>
+    <div class="announce-item">⭐ 10,000+ Happy Paws<span class="announce-sep"></span></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="navbar" role="navigation">
+  <a href="index.html" class="nav-logo">Velvet <em>Paws</em> 🐾</a>
+  <ul class="nav-links" role="list">
+    <li><a href="bath-grooming.html">Bath & Grooming</a></li>
+    <li><a href="natural-wellness.html">Wellness</a></li>
+    <li><a href="pawcare.html">Paw Care</a></li>
+    <li><a href="giftsets.html">Gift Sets</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="journal.html" class="active">Journal</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-icon" aria-label="Search" onclick="openSearch()">🔍</button>
+    <button class="nav-icon" aria-label="Wishlist" onclick="window.location.href='wishlist.html'">♡</button>
+    <button class="nav-cart" onclick="openCart()" aria-label="Cart">🛍 <span>Cart</span><span class="cart-count" id="cartCount">0</span></button>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" id="mobileNav">
+  <a href="index.html" onclick="closeMobileNav()">Home</a>
+  <a href="bath-grooming.html" onclick="closeMobileNav()">Bath & Grooming</a>
+  <a href="natural-wellness.html" onclick="closeMobileNav()">Natural Wellness</a>
+  <a href="pawcare.html" onclick="closeMobileNav()">Paw Care</a>
+  <a href="giftsets.html" onclick="closeMobileNav()">Gift Sets</a>
+  <a href="about.html" onclick="closeMobileNav()">About Us</a>
+  <a href="journal.html" onclick="closeMobileNav()">Journal</a>
+  <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+</nav>
+
+<!-- BREADCRUMB -->
+<nav class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">›</span><span class="breadcrumb-cur">The Journal</span></nav>
+
+<!-- HERO -->
+<section class="journal-hero" aria-label="Journal hero">
+  <div class="journal-hero-left">
+    <div class="journal-hero-eyebrow" style="opacity:0;animation:fadeUp 0.7s 0.1s forwards">
+      <div class="eyebrow-line"></div><span class="eyebrow-text">The Velvet Paws Journal</span>
+    </div>
+    <h1 class="journal-hero-title" style="opacity:0;animation:fadeUp 0.7s 0.2s forwards">
+      Stories, tips &<br><em>expert advice</em>
+    </h1>
+    <p class="journal-hero-sub" style="opacity:0;animation:fadeUp 0.7s 0.3s forwards">
+      Everything you need to know about keeping your dog healthy, happy, and gloriously well-groomed. From vet experts, dog parents, and the Velvet Paws team.
+    </p>
+    <div class="journal-hero-tags" style="opacity:0;animation:fadeUp 0.7s 0.4s forwards">
+      <span class="hero-tag active" onclick="filterCat(this,'all')">All Topics</span>
+      <span class="hero-tag" onclick="filterCat(this,'grooming')">Grooming</span>
+      <span class="hero-tag" onclick="filterCat(this,'wellness')">Wellness</span>
+      <span class="hero-tag" onclick="filterCat(this,'nutrition')">Nutrition</span>
+      <span class="hero-tag" onclick="filterCat(this,'training')">Training</span>
+    </div>
+  </div>
+  <div class="journal-hero-right" style="opacity:0;animation:fadeIn 0.9s 0.3s forwards">
+    <div class="hero-article" onclick="showToast('Full article coming soon!')">
+      <div class="hero-art-img" style="background:var(--gold-pale)">
+        🐕
+        <span class="hero-art-badge">Editor's Pick</span>
+      </div>
+      <div class="hero-art-body">
+        <div class="hero-art-cat">Grooming Guide</div>
+        <div class="hero-art-title">The Complete Summer Grooming Guide for Indian Dogs</div>
+        <div class="hero-art-sub">How to keep your dog cool, itch-free, and glossy through India's brutal summer months — expert tips from Dr. Kavya Nair.</div>
+        <div class="hero-art-meta">
+          <span>Dr. Kavya Nair</span>
+          <span class="hero-art-dot"></span>
+          <span>8 min read</span>
+          <span class="hero-art-dot"></span>
+          <span>May 2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY FILTER -->
+<div class="journal-filter" role="navigation" aria-label="Filter articles">
+  <button class="jf-pill active" onclick="filterCat(this,'all')">All Articles</button>
+  <button class="jf-pill" onclick="filterCat(this,'grooming')">Grooming Tips</button>
+  <button class="jf-pill" onclick="filterCat(this,'wellness')">Wellness & Health</button>
+  <button class="jf-pill" onclick="filterCat(this,'nutrition')">Nutrition</button>
+  <button class="jf-pill" onclick="filterCat(this,'training')">Training</button>
+  <button class="jf-pill" onclick="filterCat(this,'breed')">Breed Guides</button>
+  <button class="jf-pill" onclick="filterCat(this,'stories')">Dog Stories</button>
+</div>
+
+<!-- ARTICLES -->
+<div class="articles-wrap">
+  <div class="articles-grid" id="articlesGrid">
+
+    <!-- WIDE FEATURED -->
+    <div class="article-card wide reveal" data-cat="grooming" onclick="showToast('Full article coming soon! 📖')">
+      <div class="art-img-wrap" style="background:#fdf0d8">
+        <div class="art-img-inner">🛁</div>
+      </div>
+      <div class="art-body">
+        <div class="art-cat">Grooming Guide</div>
+        <h2 class="art-title">How to Give Your Dog a Salon-Level Bath at Home</h2>
+        <p class="art-excerpt">Step-by-step guide from prep to dry — including the right water temperature, massage techniques, and which products to use for each coat type.</p>
+        <div class="art-meta">
+          <div class="art-avatar">👩‍🔬</div>
+          <span>Priya Sharma</span>
+          <span class="art-dot"></span>
+          <span>12 min read</span>
+          <span class="art-dot"></span>
+          <span>April 2026</span>
+        </div>
+        <div class="art-read">Read Article →</div>
+      </div>
+    </div>
+
+    <div class="article-card reveal reveal-delay-1" data-cat="wellness" onclick="showToast('Full article coming soon! 📖')">
+      <div class="art-img-wrap" style="background:#eef5ec">
+        <div class="art-img-inner">🌿</div>
+      </div>
+      <div class="art-body">
+        <div class="art-cat">Wellness</div>
+        <h2 class="art-title">5 Signs Your Dog's Skin is Unhappy (And How to Fix It)</h2>
+        <p class="art-excerpt">Itching, flaking, redness, dull coat — Dr. Kavya Nair explains what your dog's skin is telling you and how to restore its natural balance.</p>
+        <div class="art-meta">
+          <div class="art-avatar">👩‍⚕️</div>
+          <span>Dr. Kavya Nair</span>
+          <span class="art-dot"></span>
+          <span>6 min read</span>
+        </div>
+        <div class="art-read">Read Article →</div>
+      </div>
+    </div>
+
+    <div class="article-card reveal reveal-delay-2" data-cat="nutrition" onclick="showToast('Full article coming soon! 📖')">
+      <div class="art-img-wrap" style="background:#f2d9c8">
+        <div class="art-img-inner">🥦</div>
+      </div>
+      <div class="art-body">
+        <div class="art-cat">Nutrition</div>
+        <h2 class="art-title">The Diet-Coat Connection: What Your Dog Eats Shows on Their Fur</h2>
+        <p class="art-excerpt">Omega-3s, zinc, biotin — the nutrients that transform a dull, shedding coat into a glossy, healthy one. Plus, easy ways to add them to your dog's diet.</p>
+        <div class="art-meta">
+          <div class="art-avatar">👨‍💼</div>
+          <span>Arjun Malhotra</span>
+          <span class="art-dot"></span>
+          <span>7 min read</span>
+        </div>
+        <div class="art-read">Read Article →</div>
+      </div>
+    </div>
+
+    <div class="article-card reveal" data-cat="grooming" onclick="showToast('Full article coming soon! 📖')">
+      <div class="art-img-wrap" style="background:#fdf0d8">
+        <div class="art-img-inner">🐾</div>
+      </div>
+      <div class="art-body">
+        <div class="art-cat">Grooming Tips</div>
+        <h2 class="art-title">Cracked Paws? The Complete Seasonal Paw Care Routine</h2>
+        <p class="art-excerpt">Summer pavements and winter cold both wreak havoc on paw pads. Here's how to protect, heal, and maintain healthy paws year-round.</p>
+        <div class="art-meta">
+          <div class="art-avatar">👩‍🔬</div>
+          <span>Priya Sharma</span>
+          <span class="art-dot"></span>
+          <span>5 min read</span>
+        </div>
+        <div class="art-read">Read Article →</div>
+      </div>
+    </div>
+
+    <div class="article-card reveal reveal-delay-1" data-cat="training" onclick="showToast('Full article coming soon! 📖')">
+      <div class="art-img-wrap" style="background:#fdf8f2">
+        <div class="art-img-inner">🤝</div>
+      </div>
+      <div class="art-body">
+        <div class="art-cat">Training</div>
+        <h2 class="art-title">How to Make Your Dog Actually Enjoy Bath Time</h2>
+        <p class="art-excerpt">Desensitisation, positive reinforcement, and the right routine can turn bath-time dread into tail-wagging excitement. A trainer's guide.</p>
+        <div class="art-meta">
+          <div class="art-avatar">🐶</div>
+          <span>Guest Expert</span>
+          <span class="art-dot"></span>
+          <span>9 min read</span>
+        </div>
+        <div class="art-read">Read Article →</div>
+      </div>
+    </div>
+
+    <div class="article-card reveal reveal-delay-2" data-cat="breed" onclick="showToast('Full article coming soon! 📖')">
+      <div class="art-img-wrap" style="background:#eef5ec">
+        <div class="art-img-inner">🦮</div>
+      </div>
+      <div class="art-body">
+        <div class="art-cat">Breed Guide</div>
+        <h2 class="art-title">Golden Retriever Coat Care: The Definitive Guide</h2>
+        <p class="art-excerpt">Golden Retrievers have demanding coats — double-layered, prone to tangles, and heavy shedders. Here's exactly what they need and when.</p>
+        <div class="art-meta">
+          <div class="art-avatar">👩‍⚕️</div>
+          <span>Dr. Kavya Nair</span>
+          <span class="art-dot"></span>
+          <span>10 min read</span>
+        </div>
+        <div class="art-read">Read Article →</div>
+      </div>
+    </div>
+
+    <div class="article-card reveal" data-cat="stories" onclick="showToast('Full article coming soon! 📖')">
+      <div class="art-img-wrap" style="background:var(--soft)">
+        <div class="art-img-inner">💛</div>
+      </div>
+      <div class="art-body">
+        <div class="art-cat">Dog Stories</div>
+        <h2 class="art-title">Mia's Story: The Dog Who Started It All</h2>
+        <p class="art-excerpt">The tale of a golden retriever with sensitive skin and the woman who couldn't find a single gentle shampoo — and decided to make one herself.</p>
+        <div class="art-meta">
+          <div class="art-avatar">👩‍🔬</div>
+          <span>Priya Sharma</span>
+          <span class="art-dot"></span>
+          <span>4 min read</span>
+        </div>
+        <div class="art-read">Read Article →</div>
+      </div>
+    </div>
+
+    <div class="article-card reveal reveal-delay-1" data-cat="wellness" onclick="showToast('Full article coming soon! 📖')">
+      <div class="art-img-wrap" style="background:#fdf0d8">
+        <div class="art-img-inner">🧘</div>
+      </div>
+      <div class="art-body">
+        <div class="art-cat">Wellness</div>
+        <h2 class="art-title">Calming an Anxious Dog: Natural Approaches That Work</h2>
+        <p class="art-excerpt">Thunderstorms, firecrackers, separation anxiety — natural remedies, calming routines, and the right products to help your nervous dog find peace.</p>
+        <div class="art-meta">
+          <div class="art-avatar">👩‍⚕️</div>
+          <span>Dr. Kavya Nair</span>
+          <span class="art-dot"></span>
+          <span>8 min read</span>
+        </div>
+        <div class="art-read">Read Article →</div>
+      </div>
+    </div>
+
+    <div class="article-card reveal reveal-delay-2" data-cat="grooming" onclick="showToast('Full article coming soon! 📖')">
+      <div class="art-img-wrap" style="background:#f2d9c8">
+        <div class="art-img-inner">✂️</div>
+      </div>
+      <div class="art-body">
+        <div class="art-cat">Grooming Tips</div>
+        <h2 class="art-title">When & How to Trim Your Dog's Coat at Home</h2>
+        <p class="art-excerpt">Not all coat types need a professional trimmer every time. Learn which trims are safe to do yourself — and which ones should always go to a groomer.</p>
+        <div class="art-meta">
+          <div class="art-avatar">👩‍🔬</div>
+          <span>Priya Sharma</span>
+          <span class="art-dot"></span>
+          <span>6 min read</span>
+        </div>
+        <div class="art-read">Read Article →</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- LOAD MORE -->
+  <div style="text-align:center;margin-top:52px;" class="reveal">
+    <button class="btn-ghost" onclick="showToast('Loading more articles... 📚')">
+      Load More Articles
+    </button>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<section class="journal-newsletter" aria-label="Newsletter">
+  <div class="jn-inner">
+    <div class="reveal">
+      <p class="sec-eyebrow">Stay in the loop</p>
+      <h2 class="jn-title">Get grooming wisdom<br>in your <em>inbox</em></h2>
+      <p class="jn-sub">Weekly tips from our vets and groomers, early access to new articles, and exclusive offers. Trusted by 50,000+ paw parents across India.</p>
+    </div>
+    <div class="jn-form-wrap reveal reveal-delay-1">
+      <div class="jn-form">
+        <input class="jn-input" type="email" placeholder="Your email address" aria-label="Email" />
+        <button class="jn-btn" onclick="handleJournalNewsletter()">Subscribe</button>
+      </div>
+      <p class="jn-note">No spam, ever. Unsubscribe anytime.</p>
+      <div class="jn-perks">
+        <span class="jn-perk">Weekly grooming tips</span>
+        <span class="jn-perk">10% off your first order</span>
+        <span class="jn-perk">Vet Q&A digest</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<div class="benefits">
+  <div class="benefit"><span class="benefit-icon">✍️</span><div class="benefit-title">Expert Authors</div><div class="benefit-sub">Vets, groomers & dog behaviour experts</div></div>
+  <div class="benefit"><span class="benefit-icon">📅</span><div class="benefit-title">Weekly Content</div><div class="benefit-sub">New articles every Tuesday & Friday</div></div>
+  <div class="benefit"><span class="benefit-icon">🌿</span><div class="benefit-title">Evidence-Based</div><div class="benefit-sub">All advice reviewed by our vet team</div></div>
+  <div class="benefit"><span class="benefit-icon">🐾</span><div class="benefit-title">Dog-Approved</div><div class="benefit-sub">Tested by real dogs and their families</div></div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Velvet <em>Paws</em> 🐾</div>
+      <p class="footer-tagline">Premium beauty and care for dogs who are purely loved.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">📷</a><a href="#" class="social-btn">📘</a>
+        <a href="#" class="social-btn">🐦</a><a href="#" class="social-btn">▶️</a>
+      </div>
+    </div>
+    <div><p class="footer-head">Shop</p><ul class="footer-links"><li><a href="bath-grooming.html">Bath & Grooming</a></li><li><a href="natural-wellness.html">Natural Wellness</a></li><li><a href="pawcare.html">Paw & Coat Care</a></li><li><a href="giftsets.html">Gift Sets</a></li></ul></div>
+    <div><p class="footer-head">Company</p><ul class="footer-links"><li><a href="about.html">About Us</a></li><li><a href="journal.html">Journal</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><p class="footer-head">Support</p><ul class="footer-links"><li><a href="contact.html#faq">FAQ</a></li><li><a href="shipping.html">Shipping</a></li><li><a href="#">Returns</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Velvet Paws. All rights reserved.</p>
+    <div class="footer-badges"><div class="footer-badge">🔒 Secure Checkout</div><div class="footer-badge">✦ Made in India</div></div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true">
+  <div class="cart-head"><h2 class="cart-title">Your Cart 🐾</h2><button class="cart-close" onclick="closeCart()">✕</button></div>
+  <div class="cart-body" id="cartBody"><div class="cart-empty" id="cartEmpty"><span class="cart-empty-icon">🛒</span><p style="font-size:14px;line-height:1.7;color:var(--muted)">Your cart is empty.</p><button class="cart-empty-btn" onclick="closeCart()">Start Shopping</button></div></div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="cart-subtotal"><span class="cs-lbl">Subtotal</span><span class="cs-val" id="cartTotal">₹0</span></div>
+    <div class="cart-ship-msg" id="shipMsg">🚚 Add ₹999 more for free shipping!</div>
+    <div class="cart-ship-bar"><div class="cart-ship-fill" id="shipFill" style="width:0%"></div></div>
+    <button class="cart-cta">Proceed to Checkout →</button>
+    <button class="cart-cta2" onclick="closeCart()">Continue Shopping</button>
+    <p class="cart-note">🔒 Secure checkout · Free 30-day returns</p>
+  </div>
+</aside>
+<div class="toast" id="toast" role="alert"><span>📖</span><span id="toastMsg">Done!</span></div>
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script>
+  let cartData=[];
+  function renderCart(){const body=document.getElementById('cartBody'),foot=document.getElementById('cartFoot'),empty=document.getElementById('cartEmpty');document.getElementById('cartCount').textContent=cartData.reduce((s,i)=>s+i.qty,0);if(!cartData.length){empty.style.display='flex';foot.style.display='none';body.innerHTML='';body.appendChild(empty);}}
+  function openCart(){document.getElementById('cartDrawer').classList.add('open');document.getElementById('cartOverlay').classList.add('open');document.body.style.overflow='hidden';}
+  function closeCart(){document.getElementById('cartDrawer').classList.remove('open');document.getElementById('cartOverlay').classList.remove('open');document.body.style.overflow='';}
+  let toastTimer;
+  function showToast(msg){clearTimeout(toastTimer);const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=msg;t.classList.add('show');toastTimer=setTimeout(()=>t.classList.remove('show'),3000);}
+  function filterCat(btn,cat){
+    document.querySelectorAll('.jf-pill,.hero-tag').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.jf-pill').forEach(b=>{if(b.textContent.toLowerCase().includes(cat)||cat==='all'){}});
+    btn.classList.add('active');
+    const cards=document.querySelectorAll('.article-card');
+    cards.forEach(card=>{const show=cat==='all'||card.dataset.cat===cat;card.style.display=show?'':'none';});
+    showToast(cat==='all'?'Showing all articles':'Filtered by: '+btn.textContent);
+  }
+  function handleJournalNewsletter(){const input=document.querySelector('.jn-input');if(input.value){showToast('🎉 Subscribed! Check your inbox for a welcome gift.');input.value='';}else{showToast('Please enter your email address');}}
+  function toggleMobileNav(){document.getElementById('mobileNav').classList.toggle('open');document.getElementById('hamburger').classList.toggle('open');document.body.style.overflow=document.getElementById('mobileNav').classList.contains('open')?'hidden':'';}
+  function closeMobileNav(){document.getElementById('mobileNav').classList.remove('open');document.getElementById('hamburger').classList.remove('open');document.body.style.overflow='';}
+  window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>40);document.getElementById('btt').classList.toggle('visible',window.scrollY>300);},{passive:true});
+  const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart();});
+
+  // ── SEARCH MODAL ────────────────────────────────────────────────
+  const searchProducts = [
+    {name:'Silk Coat Shampoo',price:'₹799',emoji:'🧴',url:'product.html'},
+    {name:'Golden Paw Balm',price:'₹649',emoji:'🐾',url:'pawcare.html'},
+    {name:'Lavender Calm Mist',price:'₹649',emoji:'🌸',url:'natural-wellness.html'},
+    {name:'Deep Nourish Coat Oil',price:'₹799',emoji:'💆',url:'pawcare.html'},
+    {name:'Bamboo Detangle Brush',price:'₹549',emoji:'🪮',url:'pawcare.html'},
+    {name:'Paw Foam Cleanser',price:'₹399',emoji:'🫧',url:'pawcare.html'},
+    {name:'Silk Coat Serum',price:'₹899',emoji:'✨',url:'pawcare.html'},
+    {name:'Royal Pamper Kit',price:'₹2,999',emoji:'🎁',url:'giftsets.html'},
+    {name:'Natural Wellness Bundle',price:'₹2,399',emoji:'🌿',url:'giftsets.html'},
+    {name:'Probiotic Gut Drops',price:'₹849',emoji:'🔬',url:'natural-wellness.html'},
+    {name:'Calming Night Mist',price:'₹749',emoji:'🌙',url:'natural-wellness.html'},
+    {name:'Birthday Bark Box',price:'₹1,799',emoji:'🎂',url:'giftsets.html'},
+  ];
+  function openSearch() {
+    document.getElementById('searchModal').classList.add('open');
+    document.getElementById('searchOverlay').classList.add('open');
+    document.body.style.overflow='hidden';
+    setTimeout(()=>document.getElementById('searchInput').focus(),100);
+  }
+  function closeSearch() {
+    document.getElementById('searchModal').classList.remove('open');
+    document.getElementById('searchOverlay').classList.remove('open');
+    document.body.style.overflow='';
+    document.getElementById('searchInput').value='';
+    document.getElementById('searchResults').innerHTML='';
+    document.getElementById('searchTrending').style.display='';
+  }
+  function doSearch(q) {
+    document.getElementById('searchInput').value=q;
+    handleSearch(q);
+  }
+  function handleSearch(q) {
+    const res = document.getElementById('searchResults');
+    const trending = document.getElementById('searchTrending');
+    if (!q.trim()) { res.innerHTML=''; trending.style.display=''; return; }
+    trending.style.display='none';
+    const matches = searchProducts.filter(p=>p.name.toLowerCase().includes(q.toLowerCase()));
+    if (!matches.length) { res.innerHTML='<div class=\"search-empty\">No products found for &ldquo;'+q+'&rdquo;<br><small>Try: shampoo, balm, brush</small></div>'; return; }
+    res.innerHTML = matches.map(p=>`<div class="search-result-card" onclick="window.location.href='${p.url}'"><div class="search-result-img">${p.emoji}</div><div class="search-result-body"><div class="search-result-name">${p.name}</div><div class="search-result-price">${p.price}</div></div></div>`).join('');
+  }
+  document.addEventListener('keydown',e=>{ if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();openSearch();} if(e.key==='Escape'){closeSearch();} });
+
+  // ── COOKIE BANNER ───────────────────────────────────────────────
+  (function(){
+    if (!localStorage.getItem('vp_cookie_consent')) {
+      setTimeout(()=>document.getElementById('cookieBanner').classList.add('show'), 1800);
+    }
+  })();
+  function closeCookie(accept) {
+    localStorage.setItem('vp_cookie_consent', accept ? 'accepted' : 'declined');
+    const b = document.getElementById('cookieBanner');
+    b.style.transform='translateY(100%)';
+    setTimeout(()=>b.remove(), 500);
+  }
+
+  // ── PAGE LOADER ──────────────────────────────────────────────────
+  function hideLoader() {
+    const loader = document.getElementById('pageLoader');
+    if (loader && !loader.classList.contains('hidden')) loader.classList.add('hidden');
+  }
+  window.addEventListener('load', function(){ setTimeout(hideLoader, 900); });
+  setTimeout(hideLoader, 1500); // fallback: never stay stuck past 1.5s
+</script>
+
+<!-- SEARCH MODAL -->
+<div class="search-overlay" id="searchOverlay" onclick="closeSearch()"></div>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-modal-inner">
+    <div class="search-bar">
+      <span class="search-bar-icon">🔍</span>
+      <input class="search-input" id="searchInput" type="text" placeholder="Search products, ingredients…" oninput="handleSearch(this.value)" autocomplete="off" />
+      <button class="search-close" onclick="closeSearch()" aria-label="Close search">✕</button>
+    </div>
+    <div class="search-trending" id="searchTrending">
+      <div class="search-trending-label">Trending searches</div>
+      <div class="search-pills">
+        <span class="search-pill" onclick="doSearch('Silk Coat Shampoo')">Silk Coat Shampoo</span>
+        <span class="search-pill" onclick="doSearch('Paw Balm')">Paw Balm</span>
+        <span class="search-pill" onclick="doSearch('Calming Mist')">Calming Mist</span>
+        <span class="search-pill" onclick="doSearch('Gift Set')">Gift Set</span>
+        <span class="search-pill" onclick="doSearch('Puppy')">Puppy</span>
+        <span class="search-pill" onclick="doSearch('Coat Oil')">Coat Oil</span>
+      </div>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-float" id="waFloat">
+  <div class="wa-bubble" id="waBubble" style="position:relative">
+    <button class="wa-bubble-close" onclick="document.getElementById('waBubble').style.display='none'" aria-label="Close">✕</button>
+    <strong>Hi there! 🐾</strong>
+    Need help choosing the right product for your dog? Chat with us!
+  </div>
+  <button class="wa-btn" onclick="window.open('https://wa.me/918045678900?text=Hi%20Velvet%20Paws!%20I%20need%20help%20with%20my%20dog%20care%20products.','_blank')" aria-label="Chat on WhatsApp">💬</button>
+</div>
+
+<!-- COOKIE BANNER -->
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+  <div class="cookie-text">
+    🍪 We use cookies to improve your experience, personalise content and analyse our traffic. By clicking "Accept", you consent to our use of cookies. <a href="privacy.html">Privacy Policy</a>
+  </div>
+  <div class="cookie-actions">
+    <button class="cookie-btn cookie-decline" onclick="closeCookie(false)">Decline</button>
+    <button class="cookie-btn cookie-accept" onclick="closeCookie(true)">Accept All</button>
+  </div>
+</div>
+
+<!-- PAGE LOADER -->
+<div class="page-loader" id="pageLoader">
+  <div class="loader-logo">Velvet <em>Paws</em></div>
+  <div class="loader-paw">🐾</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+<script src="api.js"></script>
+</body>
+</html>

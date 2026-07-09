@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velvet Paws — Premium Dog Beauty & Care</title>
+  <!-- SEO & Open Graph -->
+  <meta name="description" content="India's most loved premium dog grooming brand. 100% plant-based, vet-approved shampoos, paw balms, coat serums & wellness products. Free shipping ₹999+." />
+  <meta name="keywords" content="dog shampoo india, premium dog grooming, velvet paws, dog care products, paw balm, dog wellness" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://velvetpaws.in/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Velvet Paws — Premium Dog Beauty & Care" />
+  <meta property="og:description" content="India's most loved premium dog grooming brand. 100% plant-based, vet-approved shampoos, paw balms, coat serums & wellness products. Free shipping ₹999+." />
+  <meta property="og:url" content="https://velvetpaws.in/" />
+  <meta property="og:image" content="https://velvetpaws.in/og-home.jpg" />
+  <meta property="og:site_name" content="Velvet Paws" />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Velvet Paws — Premium Dog Beauty & Care" />
+  <meta name="twitter:description" content="India's most loved premium dog grooming brand. 100% plant-based, vet-approved shampoos, paw balms, coat serums & wellness products. Free shipping ₹999+." />
+  <meta name="twitter:image" content="https://velvetpaws.in/og-home.jpg" />
+  <meta name="twitter:site" content="@velvetpaws_in" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    /* ─── RESET & TOKENS ─────────────────────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --cream:     #fdf8f2;
+      --soft:      #f7f0e6;
+      --card:      #ffffff;
+      --bark:      #1e1207;
+      --bark-mid:  #4a2e12;
+      --bark-lt:   #8a5c30;
+      --gold:      #c9883a;
+      --gold-lt:   #e8c48a;
+      --gold-pale: #fdf0d8;
+      --gold-deep: #a06828;
+      --sage:      #829c78;
+      --blush:     #f2d9c8;
+      --muted:     rgba(30,18,7,0.5);
+      --border:    rgba(30,18,7,0.08);
+      --serif:     'Playfair Display', Georgia, serif;
+      --sans:      'DM Sans', sans-serif;
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-pill: 100px;
+      --shadow-sm: 0 2px 12px rgba(30,18,7,0.06);
+      --shadow-md: 0 8px 32px rgba(30,18,7,0.10);
+      --shadow-lg: 0 16px 56px rgba(30,18,7,0.14);
+      --trans: 0.28s cubic-bezier(0.4,0,0.2,1);
+    }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--sans);
+      background: var(--cream);
+      color: var(--bark);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: var(--sans); border: none; outline: none; }
+    ul { list-style: none; }
+
+    /* ─── SCROLLBAR ──────────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--soft); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ─── ANNOUNCE STRIP ─────────────────────────────────────────────── */
+    .announce {
+      background: var(--bark);
+      padding: 10px 24px;
+      display: flex; align-items: center; justify-content: center; gap: 36px;
+      overflow: hidden;
+    }
+    .announce-inner {
+      display: flex; align-items: center; gap: 36px;
+      animation: marquee 28s linear infinite;
+      white-space: nowrap;
+    }
+    .announce-item {
+      font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase;
+      color: var(--gold-lt); display: flex; align-items: center; gap: 8px;
+    }
+    .announce-sep { width: 3px; height: 3px; border-radius: 50%; background: var(--gold); opacity: 0.5; flex-shrink: 0; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── NAVBAR ─────────────────────────────────────────────────────── */
+    .nav {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(253,248,242,0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+      transition: box-shadow var(--trans);
+    }
+    .nav.scrolled { box-shadow: var(--shadow-md); }
+    .nav-logo {
+      font-family: var(--serif); font-size: 22px; font-weight: 600;
+      letter-spacing: 0.3px; color: var(--bark);
+      display: flex; align-items: center; gap: 2px;
+    }
+    .nav-logo em { font-style: italic; color: var(--gold); }
+    .nav-logo .paw { font-style: normal; font-size: 18px; margin-left: 4px; }
+    .nav-links {
+      display: flex; align-items: center; gap: 36px;
+    }
+    .nav-links a {
+      font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--bark); opacity: 0.55; transition: opacity var(--trans);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1.5px; background: var(--gold);
+      transition: width var(--trans);
+    }
+    .nav-links a:hover { opacity: 1; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px; color: var(--bark);
+      transition: all var(--trans); background: transparent;
+    }
+    .nav-icon:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-pale); }
+    .nav-cart {
+      background: var(--bark); color: var(--cream);
+      padding: 10px 24px; border-radius: var(--radius-pill);
+      font-size: 12px; letter-spacing: 1px; text-transform: uppercase; font-weight: 500;
+      transition: all var(--trans); display: flex; align-items: center; gap: 8px;
+    }
+    .nav-cart:hover { background: var(--gold); transform: translateY(-1px); }
+    .cart-count {
+      background: var(--gold); color: white;
+      width: 18px; height: 18px; border-radius: 50%;
+      font-size: 10px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ─── HERO ───────────────────────────────────────────────────────── */
+    .hero {
+      display: grid; grid-template-columns: 1.05fr 0.95fr;
+      min-height: calc(100vh - 108px);
+    }
+    .hero-left {
+      padding: 80px 64px;
+      background: var(--soft);
+      display: flex; flex-direction: column; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-left::before {
+      content: '';
+      position: absolute; bottom: -80px; left: -80px;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,136,58,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 28px;
+      opacity: 0; animation: fadeUp 0.7s 0.1s forwards;
+    }
+    .eyebrow-line { width: 40px; height: 1.5px; background: var(--gold); }
+    .eyebrow-text {
+      font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--gold); font-weight: 500;
+    }
+    .hero-title {
+      font-family: var(--serif); font-size: 60px; line-height: 1.04;
+      color: var(--bark); font-weight: 600; margin-bottom: 24px;
+      opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-body {
+      font-size: 15px; line-height: 1.85; color: var(--muted);
+      max-width: 370px; font-weight: 300; margin-bottom: 40px;
+      opacity: 0; animation: fadeUp 0.7s 0.3s forwards;
+    }
+    .hero-btns {
+      display: flex; gap: 14px; align-items: center;
+      opacity: 0; animation: fadeUp 0.7s 0.4s forwards;
+    }
+    .btn-primary {
+      background: var(--bark); color: var(--cream);
+      padding: 15px 36px; border-radius: var(--radius-pill);
+      font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500;
+      transition: all var(--trans);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .btn-primary:hover { background: var(--gold); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .btn-primary svg { transition: transform var(--trans); }
+    .btn-primary:hover svg { transform: translateX(4px); }
+    .btn-ghost {
+      background: transparent; color: var(--bark);
+      padding: 15px 28px; border-radius: var(--radius-pill);
+      font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+      border: 1.5px solid rgba(30,18,7,0.2);
+      transition: all var(--trans);
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+    .hero-trust {
+      margin-top: 52px; display: flex; align-items: center; gap: 20px;
+      opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+    }
+    .trust-avatars { display: flex; }
+    .trust-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 2.5px solid var(--cream);
+      background: var(--blush); margin-left: -10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 600; color: var(--bark-mid);
+    }
+    .trust-avatar:first-child { margin-left: 0; }
+    .trust-text { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .trust-text strong { color: var(--bark); font-weight: 500; }
+
+    .hero-right {
+      background: var(--gold-pale);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 24px; padding: 60px 48px;
+      position: relative; overflow: hidden;
+    }
+    .hero-circles {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+    .hero-circle {
+      position: absolute; border-radius: 50%;
+      border: 1px solid rgba(201,136,58,0.2);
+    }
+    .hc1 { width: 380px; height: 380px; }
+    .hc2 { width: 280px; height: 280px; border-color: rgba(201,136,58,0.15); }
+    .hc3 { width: 180px; height: 180px; border-color: rgba(201,136,58,0.1); }
+    .hero-paw {
+      font-size: 110px; position: relative; z-index: 2;
+      animation: floatPaw 6s ease-in-out infinite;
+      filter: drop-shadow(0 16px 40px rgba(201,136,58,0.25));
+    }
+    @keyframes floatPaw {
+      0%,100% { transform: translateY(0) rotate(-3deg) scale(1); }
+      50% { transform: translateY(-16px) rotate(3deg) scale(1.04); }
+    }
+    .hero-stats {
+      display: flex; gap: 14px; position: relative; z-index: 2;
+    }
+    .hero-stat {
+      background: var(--card); border-radius: var(--radius-md);
+      padding: 16px 24px; text-align: center;
+      border: 1px solid rgba(201,136,58,0.2);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--trans);
+    }
+    .hero-stat:hover { transform: translateY(-3px); }
+    .stat-num {
+      font-family: var(--serif); font-size: 28px; color: var(--gold);
+      font-weight: 600; line-height: 1;
+    }
+    .stat-lbl { font-size: 11px; color: var(--muted); letter-spacing: 0.5px; margin-top: 4px; }
+    .hero-badge {
+      background: var(--bark); color: var(--gold-lt);
+      font-size: 11px; padding: 10px 22px; border-radius: var(--radius-pill);
+      letter-spacing: 1.2px; text-transform: uppercase; font-weight: 500;
+      position: relative; z-index: 2;
+    }
+
+    /* ─── STRIP ──────────────────────────────────────────────────────── */
+    .strip {
+      background: var(--bark); padding: 16px 48px;
+      display: flex; align-items: center; justify-content: center; gap: 40px;
+    }
+    .strip-item {
+      display: flex; align-items: center; gap: 9px;
+      font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase;
+      color: var(--gold-lt); opacity: 0.85; white-space: nowrap;
+    }
+    .strip-item span { font-size: 14px; }
+    .strip-sep { width: 3px; height: 3px; border-radius: 50%; background: var(--gold); opacity: 0.4; }
+
+    /* ─── SECTIONS ───────────────────────────────────────────────────── */
+    .sec { padding: 80px 48px; }
+    .sec-alt { background: var(--soft); }
+    .sec-head { text-align: center; margin-bottom: 52px; }
+    .sec-eyebrow {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: 14px;
+    }
+    .sec-eyebrow::before, .sec-eyebrow::after {
+      content: ''; width: 24px; height: 1px; background: var(--gold);
+    }
+    .sec-title {
+      font-family: var(--serif); font-size: 40px; color: var(--bark);
+      font-weight: 600; line-height: 1.15;
+    }
+
+    /* ─── CATEGORIES ─────────────────────────────────────────────────── */
+    .cats { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+    .cat {
+      background: var(--card); border-radius: var(--radius-md);
+      padding: 36px 20px; text-align: center;
+      border: 1px solid var(--border);
+      transition: all var(--trans); cursor: pointer;
+      position: relative; overflow: hidden;
+    }
+    .cat::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--gold-pale) 0%, transparent 100%);
+      opacity: 0; transition: opacity var(--trans);
+    }
+    .cat:hover { border-color: var(--gold); transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .cat:hover::before { opacity: 1; }
+    .cat-emoji { font-size: 36px; margin-bottom: 16px; display: block; line-height: 1; }
+    .cat-name {
+      font-family: var(--serif); font-size: 17px; color: var(--bark);
+      font-weight: 600; margin-bottom: 5px;
+    }
+    .cat-count { font-size: 12px; color: var(--muted); letter-spacing: 0.3px; }
+    .cat-arrow {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--gold-pale); color: var(--gold);
+      font-size: 14px; margin-top: 14px;
+      transition: all var(--trans);
+    }
+    .cat:hover .cat-arrow { background: var(--gold); color: white; }
+
+    /* ─── PRODUCTS ───────────────────────────────────────────────────── */
+    .prods { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .prod {
+      background: var(--card); border-radius: var(--radius-md);
+      overflow: hidden; border: 1px solid var(--border);
+      transition: all var(--trans); cursor: pointer;
+      display: flex; flex-direction: column;
+    }
+    .prod:hover { border-color: rgba(201,136,58,0.35); transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .prod-img {
+      height: 220px; display: flex; align-items: center; justify-content: center;
+      font-size: 72px; position: relative;
+      transition: transform 0.4s ease;
+    }
+    .prod:hover .prod-img { transform: scale(1.03); }
+    .prod-img-inner { position: relative; z-index: 2; transition: transform 0.4s ease; }
+    .prod:hover .prod-img-inner { transform: translateY(-6px); }
+    .prod-tag {
+      position: absolute; top: 14px; left: 14px;
+      font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase;
+      padding: 5px 13px; border-radius: var(--radius-sm);
+      font-weight: 500; z-index: 3;
+    }
+    .tag-best { background: var(--bark); color: var(--gold-lt); }
+    .tag-new  { background: var(--gold); color: white; }
+    .tag-org  { background: var(--sage); color: white; }
+    .tag-bun  { background: var(--bark-mid); color: var(--gold-lt); }
+    .prod-wish {
+      position: absolute; top: 14px; right: 14px;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255,255,255,0.9); border: none;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; color: var(--muted); z-index: 3;
+      transition: all var(--trans); opacity: 0;
+    }
+    .prod:hover .prod-wish { opacity: 1; }
+    .prod-wish:hover { background: white; color: #e05050; transform: scale(1.1); }
+    .prod-body { padding: 22px 22px 24px; flex: 1; display: flex; flex-direction: column; }
+    .prod-brand {
+      font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 5px; font-weight: 500;
+    }
+    .prod-name {
+      font-family: var(--serif); font-size: 19px; color: var(--bark);
+      font-weight: 600; margin-bottom: 7px; line-height: 1.3;
+    }
+    .prod-desc {
+      font-size: 13px; color: var(--muted); line-height: 1.7;
+      margin-bottom: 16px; font-weight: 300; flex: 1;
+    }
+    .prod-stars { color: var(--gold); font-size: 12px; margin-bottom: 14px; letter-spacing: 2px; }
+    .prod-stars span { font-size: 11px; color: var(--muted); margin-left: 4px; }
+    .prod-row { display: flex; align-items: center; justify-content: space-between; }
+    .prod-price { font-size: 19px; font-weight: 500; color: var(--bark); }
+    .prod-old { font-size: 13px; text-decoration: line-through; color: rgba(30,18,7,0.3); margin-left: 7px; }
+    .add-btn {
+      background: var(--bark); color: var(--cream);
+      padding: 10px 20px; border-radius: var(--radius-pill);
+      font-size: 11px; letter-spacing: 1px; text-transform: uppercase; font-weight: 500;
+      transition: all var(--trans);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .add-btn:hover { background: var(--gold); transform: scale(1.04); }
+
+    /* ─── WHY US ─────────────────────────────────────────────────────── */
+    .features { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .feat {
+      background: var(--card); border-radius: var(--radius-md);
+      padding: 36px 28px; border: 1px solid var(--border);
+      transition: all var(--trans); position: relative; overflow: hidden;
+    }
+    .feat::after {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 3px; height: 0; background: var(--gold);
+      transition: height 0.4s ease;
+    }
+    .feat:hover { border-color: rgba(201,136,58,0.25); transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .feat:hover::after { height: 100%; }
+    .feat-icon {
+      width: 52px; height: 52px; border-radius: 16px;
+      background: var(--gold-pale); display: flex; align-items: center;
+      justify-content: center; font-size: 24px; margin-bottom: 20px;
+    }
+    .feat-title {
+      font-family: var(--serif); font-size: 18px; color: var(--bark);
+      font-weight: 600; margin-bottom: 10px;
+    }
+    .feat-body { font-size: 13px; color: var(--muted); line-height: 1.8; font-weight: 300; }
+
+    /* ─── BANNER ─────────────────────────────────────────────────────── */
+    .banner-wrap { padding: 0 48px; }
+    .banner {
+      background: var(--bark); border-radius: var(--radius-lg);
+      display: grid; grid-template-columns: 1fr auto;
+      align-items: center; gap: 40px; padding: 60px 68px;
+      position: relative; overflow: hidden;
+    }
+    .banner-bg {
+      position: absolute; right: -80px; top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .banner-bg-circle {
+      border-radius: 50%; border-style: solid; border-color: rgba(201,136,58,0.12);
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    }
+    .bbc1 { width: 360px; height: 360px; border-width: 1px; }
+    .bbc2 { width: 260px; height: 260px; border-width: 0.8px; }
+    .bbc3 { width: 160px; height: 160px; border-width: 0.6px; }
+    .banner-eyebrow {
+      font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px; font-weight: 500;
+    }
+    .banner-title {
+      font-family: var(--serif); font-size: 46px; color: var(--cream);
+      font-weight: 600; line-height: 1.08; margin-bottom: 14px;
+    }
+    .banner-title em { font-style: italic; color: var(--gold); }
+    .banner-sub {
+      font-size: 14px; color: rgba(253,248,242,0.5);
+      line-height: 1.75; max-width: 420px; font-weight: 300;
+    }
+    .banner-code {
+      display: inline-block; margin-top: 16px;
+      background: rgba(201,136,58,0.15);
+      border: 1px dashed rgba(201,136,58,0.4);
+      padding: 8px 18px; border-radius: var(--radius-sm);
+      font-size: 13px; font-weight: 500; color: var(--gold-lt);
+      letter-spacing: 2px;
+    }
+    .banner-btn {
+      background: var(--gold); color: white;
+      padding: 17px 38px; border-radius: var(--radius-pill);
+      font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+      font-weight: 500; white-space: nowrap;
+      position: relative; z-index: 2;
+      transition: all var(--trans);
+      box-shadow: 0 4px 24px rgba(201,136,58,0.35);
+    }
+    .banner-btn:hover { background: var(--gold-lt); color: var(--bark); transform: translateY(-2px); box-shadow: 0 8px 36px rgba(201,136,58,0.4); }
+
+    /* ─── REVIEWS ────────────────────────────────────────────────────── */
+    .revs { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .rev {
+      background: var(--card); border-radius: var(--radius-md);
+      padding: 28px 24px; border: 1px solid var(--border);
+      transition: all var(--trans); position: relative;
+    }
+    .rev:hover { border-color: var(--gold-lt); transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .rev-quote {
+      font-size: 48px; line-height: 0.6; color: var(--gold-lt);
+      font-family: var(--serif); margin-bottom: 14px; display: block;
+    }
+    .rev-stars { color: var(--gold); font-size: 13px; letter-spacing: 2px; margin-bottom: 12px; }
+    .rev-text {
+      font-family: var(--serif); font-size: 15px; color: var(--bark);
+      line-height: 1.72; font-style: italic; margin-bottom: 20px; font-weight: 400;
+    }
+    .rev-author { display: flex; align-items: center; gap: 12px; }
+    .rev-av {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--gold-pale); display: flex; align-items: center;
+      justify-content: center; font-size: 14px; font-weight: 600;
+      color: var(--bark-mid); border: 2px solid rgba(201,136,58,0.2);
+      flex-shrink: 0;
+    }
+    .rev-name { font-size: 13px; font-weight: 500; color: var(--bark); }
+    .rev-dog { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* ─── INSTAGRAM STRIP ────────────────────────────────────────────── */
+    .insta-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .insta-handle {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 13px; color: var(--bark-mid); font-weight: 500;
+    }
+    .insta-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 12px; }
+    .insta-cell {
+      aspect-ratio: 1; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 40px; overflow: hidden;
+      transition: transform var(--trans); cursor: pointer;
+      position: relative;
+    }
+    .insta-cell::after {
+      content: 'View'; position: absolute; inset: 0;
+      background: rgba(30,18,7,0.4); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+      opacity: 0; transition: opacity var(--trans);
+    }
+    .insta-cell:hover { transform: scale(1.02); }
+    .insta-cell:hover::after { opacity: 1; }
+
+    /* ─── NEWSLETTER ─────────────────────────────────────────────────── */
+    .newsletter-wrap { padding: 0 48px 80px; }
+    .newsletter {
+      background: var(--soft); border-radius: var(--radius-lg);
+      padding: 56px 68px; text-align: center;
+      border: 1px solid var(--border);
+    }
+    .newsletter-title {
+      font-family: var(--serif); font-size: 36px; color: var(--bark);
+      font-weight: 600; margin-bottom: 10px;
+    }
+    .newsletter-title em { font-style: italic; color: var(--gold); }
+    .newsletter-sub {
+      font-size: 14px; color: var(--muted); margin-bottom: 32px;
+      line-height: 1.7; font-weight: 300;
+    }
+    .newsletter-form {
+      display: flex; gap: 12px; max-width: 480px; margin: 0 auto;
+    }
+    .newsletter-input {
+      flex: 1; padding: 14px 22px; border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border); background: var(--card);
+      font-family: var(--sans); font-size: 14px; color: var(--bark);
+      outline: none; transition: border-color var(--trans);
+    }
+    .newsletter-input:focus { border-color: var(--gold); }
+    .newsletter-input::placeholder { color: var(--muted); }
+    .newsletter-btn {
+      background: var(--bark); color: var(--cream);
+      padding: 14px 28px; border-radius: var(--radius-pill);
+      font-size: 12px; letter-spacing: 1px; text-transform: uppercase; font-weight: 500;
+      transition: all var(--trans); white-space: nowrap;
+    }
+    .newsletter-btn:hover { background: var(--gold); transform: translateY(-1px); }
+
+    /* ─── FOOTER ─────────────────────────────────────────────────────── */
+    .footer { background: var(--bark); color: var(--cream); padding: 68px 48px 32px; }
+    .footer-grid {
+      display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr;
+      gap: 48px; margin-bottom: 52px;
+    }
+    .footer-logo {
+      font-family: var(--serif); font-size: 22px; font-weight: 600;
+      letter-spacing: 0.3px; margin-bottom: 14px;
+    }
+    .footer-logo em { font-style: italic; color: var(--gold); }
+    .footer-tagline {
+      font-size: 13px; opacity: 0.42; line-height: 1.9;
+      font-weight: 300; max-width: 230px; margin-bottom: 28px;
+    }
+    .footer-socials { display: flex; gap: 10px; }
+    .social-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid rgba(253,248,242,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; color: var(--cream); opacity: 0.55;
+      transition: all var(--trans);
+    }
+    .social-btn:hover { border-color: var(--gold); opacity: 1; color: var(--gold); }
+    .footer-head {
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 20px; opacity: 0.8; font-weight: 500;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      font-size: 13px; opacity: 0.45; color: var(--cream);
+      font-weight: 300; transition: opacity var(--trans);
+    }
+    .footer-links a:hover { opacity: 1; }
+    .footer-bottom {
+      border-top: 1px solid rgba(253,248,242,0.08);
+      padding-top: 24px; display: flex;
+      justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .footer-copy { font-size: 11px; opacity: 0.3; letter-spacing: 0.3px; }
+    .footer-badges { display: flex; gap: 10px; }
+    .footer-badge {
+      background: rgba(253,248,242,0.06); border: 1px solid rgba(253,248,242,0.1);
+      border-radius: 8px; padding: 6px 12px; font-size: 10px; opacity: 0.5;
+      letter-spacing: 0.5px;
+    }
+
+    /* ─── MOBILE MENU ────────────────────────────────────────────────── */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px; background: transparent; border: none;
+    }
+    .hamburger span {
+      width: 24px; height: 2px; background: var(--bark);
+      transition: all var(--trans); display: block;
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: translateX(-8px); }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+    /* ─── MOBILE NAV DRAWER ──────────────────────────────────────────── */
+    .mobile-nav {
+      position: fixed; inset: 0; z-index: 190;
+      background: var(--cream);
+      display: flex; flex-direction: column;
+      padding: 100px 32px 40px;
+      transform: translateX(100%);
+      transition: transform 0.38s cubic-bezier(0.4,0,0.2,1);
+    }
+    .mobile-nav.open { transform: translateX(0); }
+    .mobile-nav a {
+      font-family: var(--serif); font-size: 28px; font-weight: 600;
+      color: var(--bark); padding: 14px 0;
+      border-bottom: 1px solid var(--border); display: block;
+      transition: color var(--trans); text-decoration: none;
+    }
+    .mobile-nav a:hover { color: var(--gold); }
+
+    /* ─── BACK TO TOP ────────────────────────────────────────────────── */
+    .btt {
+      position: fixed; bottom: 32px; right: 32px;
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--bark); color: var(--cream);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; box-shadow: var(--shadow-md);
+      opacity: 0; pointer-events: none;
+      transition: all var(--trans); z-index: 100;
+      cursor: pointer;
+    }
+    .btt.visible { opacity: 1; pointer-events: all; }
+    .btt:hover { background: var(--gold); transform: translateY(-3px); }
+
+    /* ─── TOAST ──────────────────────────────────────────────────────── */
+    .toast {
+      position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--bark); color: var(--cream);
+      padding: 14px 28px; border-radius: var(--radius-pill);
+      font-size: 13px; font-weight: 500;
+      display: flex; align-items: center; gap: 10px;
+      box-shadow: var(--shadow-lg); z-index: 300;
+      opacity: 0; pointer-events: none;
+      transition: all 0.3s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast-icon { font-size: 16px; }
+
+    /* ─── ANIMATIONS ─────────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .hero-title { font-size: 48px; }
+      .cats { grid-template-columns: repeat(2,1fr); }
+      .prods { grid-template-columns: repeat(2,1fr); }
+      .features { grid-template-columns: repeat(2,1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 56px 24px; }
+      .hero-title { font-size: 40px; }
+      .sec { padding: 56px 24px; }
+      .strip { gap: 20px; flex-wrap: wrap; }
+      .prods { grid-template-columns: 1fr; }
+      .revs { grid-template-columns: 1fr; }
+      .features { grid-template-columns: 1fr; }
+      .banner { grid-template-columns: 1fr; padding: 40px 32px; gap: 24px; }
+      .banner-wrap { padding: 0 24px; }
+      .newsletter-wrap { padding: 0 24px 56px; }
+      .newsletter { padding: 40px 28px; }
+      .newsletter-form { flex-direction: column; }
+      .footer { padding: 48px 24px 28px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .insta-grid { grid-template-columns: repeat(3,1fr); }
+      .btt { bottom: 20px; right: 20px; }
+    }
+
+    @media (max-width: 600px) {
+      .nav { padding: 0 16px; height: 64px; }
+      .nav-logo { font-size: 18px; }
+      .nav-cart span:not(.cart-count) { display: none; }
+      .hero-title { font-size: 32px; }
+      .hero-left { padding: 40px 16px; }
+      .hero-btns { flex-direction: column; gap: 10px; }
+      .sec { padding: 40px 16px; }
+      .sec-title { font-size: 30px; }
+      .cats { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .prods { grid-template-columns: 1fr 1fr; gap: 14px; }
+      .strip { display: none; }
+      .revs { grid-template-columns: 1fr; }
+      .insta-grid { grid-template-columns: repeat(2,1fr); }
+      .newsletter-wrap { padding: 0 16px 48px; }
+      .newsletter { padding: 32px 20px; }
+      .footer { padding: 40px 16px 24px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+      .banner-title { font-size: 32px; }
+      .banner { padding: 32px 24px; gap: 20px; }
+      .banner-wrap { padding: 0 16px; }
+    }
+  
+    /* ── SEARCH MODAL ──────────────────────────────────────────────── */
+    .search-overlay { position:fixed; inset:0; background:rgba(30,18,7,0.55); z-index:500; opacity:0; pointer-events:none; transition:opacity 0.3s ease; backdrop-filter:blur(6px); }
+    .search-overlay.open { opacity:1; pointer-events:all; }
+    .search-modal { position:fixed; top:0; left:0; right:0; z-index:501; background:var(--cream); padding:0; transform:translateY(-100%); transition:transform 0.4s cubic-bezier(0.4,0,0.2,1); box-shadow:0 8px 48px rgba(30,18,7,0.18); }
+    .search-modal.open { transform:translateY(0); }
+    .search-modal-inner { max-width:760px; margin:0 auto; padding:28px 24px 20px; }
+    .search-bar { display:flex; align-items:center; gap:16px; border-bottom:2px solid var(--bark); padding-bottom:16px; margin-bottom:20px; }
+    .search-bar-icon { font-size:20px; color:var(--bark); flex-shrink:0; }
+    .search-input { flex:1; font-family:var(--serif); font-size:26px; border:none; outline:none; background:transparent; color:var(--bark); }
+    .search-input::placeholder { color:rgba(30,18,7,0.25); }
+    .search-close { width:40px; height:40px; border-radius:50%; border:1.5px solid var(--border); background:transparent; font-size:18px; color:var(--muted); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all var(--trans); flex-shrink:0; }
+    .search-close:hover { border-color:var(--bark); color:var(--bark); }
+    .search-trending { margin-bottom:16px; }
+    .search-trending-label { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
+    .search-pills { display:flex; gap:8px; flex-wrap:wrap; }
+    .search-pill { padding:7px 16px; border-radius:var(--radius-pill); border:1.5px solid var(--border); font-size:12px; color:var(--bark); background:var(--soft); cursor:pointer; transition:all var(--trans); }
+    .search-pill:hover { border-color:var(--gold); color:var(--gold); background:var(--gold-pale); }
+    .search-results { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; max-height:280px; overflow-y:auto; }
+    .search-result-card { background:var(--soft); border-radius:var(--radius-md); overflow:hidden; cursor:pointer; transition:all var(--trans); border:1px solid var(--border); }
+    .search-result-card:hover { border-color:var(--gold); transform:translateY(-2px); }
+    .search-result-img { height:80px; display:flex; align-items:center; justify-content:center; font-size:36px; background:var(--gold-pale); }
+    .search-result-body { padding:10px 12px; }
+    .search-result-name { font-size:12px; font-weight:600; color:var(--bark); margin-bottom:2px; }
+    .search-result-price { font-size:11px; color:var(--gold); font-weight:500; }
+    .search-empty { text-align:center; padding:32px; color:var(--muted); font-size:14px; grid-column:1/-1; }
+    /* ── WHATSAPP FLOAT ─────────────────────────────────────────── */
+    .wa-float { position:fixed; bottom:96px; right:32px; z-index:400; display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+    .wa-bubble { background:white; border-radius:var(--radius-md); padding:14px 18px; font-size:13px; color:var(--bark); box-shadow:0 4px 24px rgba(30,18,7,0.15); max-width:240px; line-height:1.6; border:1px solid var(--border); animation:waBubble 0.4s 2s both; opacity:0; }
+    .wa-bubble strong { display:block; font-weight:600; margin-bottom:2px; }
+    .wa-bubble-close { position:absolute; top:8px; right:10px; font-size:14px; color:var(--muted); cursor:pointer; background:none; border:none; padding:0; }
+    .wa-btn { width:56px; height:56px; border-radius:50%; background:#25D366; display:flex; align-items:center; justify-content:center; font-size:28px; box-shadow:0 4px 20px rgba(37,211,102,0.45); cursor:pointer; border:none; transition:all var(--trans); animation:waBounce 3s 3s ease-in-out infinite; }
+    .wa-btn:hover { transform:scale(1.1); box-shadow:0 6px 28px rgba(37,211,102,0.55); }
+    @keyframes waBubble { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes waBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+    @media(max-width:600px){ .wa-float{bottom:80px;right:16px;} .wa-bubble{display:none;} }
+    /* ── COOKIE BANNER ──────────────────────────────────────────── */
+    .cookie-banner { position:fixed; bottom:0; left:0; right:0; z-index:450; background:var(--bark); padding:20px 48px; display:flex; align-items:center; justify-content:space-between; gap:24px; transform:translateY(100%); transition:transform 0.5s cubic-bezier(0.4,0,0.2,1); box-shadow:0 -4px 32px rgba(30,18,7,0.2); flex-wrap:wrap; }
+    .cookie-banner.show { transform:translateY(0); }
+    .cookie-text { font-size:13px; color:rgba(253,248,242,0.75); line-height:1.7; max-width:600px; font-weight:300; }
+    .cookie-text a { color:var(--gold-lt); text-decoration:underline; }
+    .cookie-actions { display:flex; gap:10px; flex-shrink:0; flex-wrap:wrap; }
+    .cookie-btn { padding:10px 22px; border-radius:var(--radius-pill); font-size:12px; letter-spacing:1px; text-transform:uppercase; font-weight:500; cursor:pointer; transition:all var(--trans); white-space:nowrap; }
+    .cookie-accept { background:var(--gold); color:white; border:none; }
+    .cookie-accept:hover { background:var(--gold-deep); }
+    .cookie-decline { background:transparent; color:rgba(253,248,242,0.6); border:1.5px solid rgba(253,248,242,0.2); }
+    .cookie-decline:hover { border-color:rgba(253,248,242,0.5); color:var(--cream); }
+    @media(max-width:600px){ .cookie-banner{padding:16px;} .cookie-actions{width:100%;} .cookie-btn{flex:1;text-align:center;} }
+    /* ── PAGE LOADER ────────────────────────────────────────────── */
+    .page-loader { position:fixed; inset:0; z-index:9999; background:var(--cream); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; transition:opacity 0.5s ease, visibility 0.5s ease; }
+    .page-loader.hidden { opacity:0; visibility:hidden; }
+    .loader-logo { font-family:var(--serif); font-size:28px; font-weight:600; color:var(--bark); }
+    .loader-logo em { font-style:italic; color:var(--gold); }
+    .loader-paw { font-size:40px; animation:loaderPaw 1s ease-in-out infinite; }
+    .loader-bar { width:120px; height:2px; background:var(--border); border-radius:1px; overflow:hidden; }
+    .loader-fill { height:100%; background:linear-gradient(90deg,var(--gold),var(--gold-lt)); border-radius:1px; animation:loaderFill 1.2s ease-in-out forwards; }
+    @keyframes loaderPaw { 0%,100%{transform:scale(1) rotate(-5deg)} 50%{transform:scale(1.15) rotate(5deg)} }
+    @keyframes loaderFill { from{width:0} to{width:100%} }
+  </style>
+</head>
+<body>
+
+  <!-- ── ANNOUNCE BAR ──────────────────────────────────────────────── -->
+  <div class="announce" aria-label="Announcements">
+    <div class="announce-inner">
+      <div class="announce-item"><span>✦</span> Free shipping above ₹999</div>
+      <div class="announce-sep"></div>
+      <div class="announce-item"><span>✦</span> Vet approved formulas</div>
+      <div class="announce-sep"></div>
+      <div class="announce-item"><span>✦</span> Cruelty free</div>
+      <div class="announce-sep"></div>
+      <div class="announce-item"><span>✦</span> 30-day easy returns</div>
+      <div class="announce-sep"></div>
+      <div class="announce-item"><span>✦</span> Free shipping above ₹999</div>
+      <div class="announce-sep"></div>
+      <div class="announce-item"><span>✦</span> Vet approved formulas</div>
+      <div class="announce-sep"></div>
+      <div class="announce-item"><span>✦</span> Cruelty free</div>
+      <div class="announce-sep"></div>
+      <div class="announce-item"><span>✦</span> 30-day easy returns</div>
+    </div>
+  </div>
+
+  <!-- ── NAVBAR ────────────────────────────────────────────────────── -->
+  <nav class="nav" id="navbar" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo" aria-label="Velvet Paws home">
+      Velvet <em>Paws</em> <span class="paw">🐾</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="bath-grooming.html">Bath & Grooming</a></li>
+      <li><a href="natural-wellness.html">Wellness</a></li>
+      <li><a href="pawcare.html">Paw Care</a></li>
+      <li><a href="giftsets.html">Gift Sets</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="journal.html">Journal</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-icon" aria-label="Search" title="Search" onclick="openSearch()">🔍</button>
+      <button class="nav-icon" aria-label="Wishlist" title="Wishlist" onclick="window.location.href='wishlist.html'">♡</button>
+      <button class="nav-cart" id="cartBtn" aria-label="Shopping cart" onclick="openCart()">
+        🛍 Cart
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── MOBILE NAV ─────────────────────────────────────────────────── -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="index.html" onclick="closeMobileNav()">Home</a>
+    <a href="bath-grooming.html" onclick="closeMobileNav()">Bath & Grooming</a>
+    <a href="natural-wellness.html" onclick="closeMobileNav()">Natural Wellness</a>
+    <a href="pawcare.html" onclick="closeMobileNav()">Paw Care</a>
+    <a href="giftsets.html" onclick="closeMobileNav()">Gift Sets</a>
+    <a href="about.html" onclick="closeMobileNav()">About Us</a>
+    <a href="journal.html" onclick="closeMobileNav()">Journal</a>
+    <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+  </nav>
+
+  <!-- ── HERO ─────────────────────────────────────────────────────── -->
+  <section class="hero" aria-label="Hero section">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Premium Dog Care</span>
+      </div>
+      <h1 class="hero-title">
+        Where luxury<br>meets <em>every wag</em><br>&amp; whisker
+      </h1>
+      <p class="hero-body">
+        Velvet-soft formulas crafted with the finest natural ingredients —
+        because your dog deserves a ritual, not just a routine.
+      </p>
+      <div class="hero-btns">
+        <a href="#products" class="btn-primary">
+          Shop Collection
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="#why-us" class="btn-ghost">Our Story</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-avatars">
+          <div class="trust-avatar">P</div>
+          <div class="trust-avatar">R</div>
+          <div class="trust-avatar">A</div>
+          <div class="trust-avatar">M</div>
+        </div>
+        <div class="trust-text">
+          <strong>2,400+ pet parents</strong> trust Velvet Paws<br>
+          Rated 4.9 ★ across 1,200+ reviews
+        </div>
+      </div>
+    </div>
+    <div class="hero-right" aria-hidden="true">
+      <div class="hero-circles">
+        <div class="hero-circle hc1"></div>
+        <div class="hero-circle hc2"></div>
+        <div class="hero-circle hc3"></div>
+      </div>
+      <div class="hero-paw">🐾</div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="stat-num">4.9★</div>
+          <div class="stat-lbl">Rating</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-num">2,400+</div>
+          <div class="stat-lbl">Happy Pups</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-lbl">Natural</div>
+        </div>
+      </div>
+      <div class="hero-badge">Vet Approved &amp; Cruelty Free ✦</div>
+    </div>
+  </section>
+
+  <!-- ── STRIP ─────────────────────────────────────────────────────── -->
+  <div class="strip" aria-label="Key benefits">
+    <div class="strip-item"><span>🌱</span> Natural Ingredients</div>
+    <div class="strip-sep"></div>
+    <div class="strip-item"><span>🧪</span> Vet Formulated</div>
+    <div class="strip-sep"></div>
+    <div class="strip-item"><span>🐰</span> Cruelty Free</div>
+    <div class="strip-sep"></div>
+    <div class="strip-item"><span>🚚</span> Free Ship ₹999+</div>
+    <div class="strip-sep"></div>
+    <div class="strip-item"><span>↩️</span> 30-Day Returns</div>
+  </div>
+
+  <!-- ── CATEGORIES ────────────────────────────────────────────────── -->
+  <section class="sec" id="categories" aria-labelledby="cats-title">
+    <div class="sec-head reveal">
+      <p class="sec-eyebrow">Browse the range</p>
+      <h2 class="sec-title" id="cats-title">Shop by Category</h2>
+    </div>
+    <div class="cats">
+      <div class="cat reveal reveal-delay-1" role="button" tabindex="0" aria-label="Bath and Grooming"
+      onclick="window.location.href='bath-grooming.html'">
+        <span class="cat-emoji">🛁</span>
+        <div class="cat-name">Bath &amp; Grooming</div>
+        <div class="cat-count">48 products</div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat reveal reveal-delay-2" role="button" tabindex="0" aria-label="Natural Wellness"
+       onclick="window.location.href='natural-wellness.html'">
+        <span class="cat-emoji">🌿</span>
+        <div class="cat-name">Natural Wellness</div>
+        <div class="cat-count">29 products</div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat reveal reveal-delay-3" role="button" tabindex="0" aria-label="Coat and Fur Care"
+       onclick="window.location.href='pawcare.html'">
+        <span class="cat-emoji">✨</span>
+        <div class="cat-name">Coat &amp; Fur Care</div>
+        <div class="cat-count">35 products</div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat reveal reveal-delay-4" role="button" tabindex="0" aria-label="Paw Essentials"
+       onclick="window.location.href='pawcare.html'">
+        <span class="cat-emoji">💅</span>
+        <div class="cat-name">Paw Essentials</div>
+        <div class="cat-count">22 products</div>
+        <div class="cat-arrow">→</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRODUCTS ──────────────────────────────────────────────────── -->
+  <section class="sec sec-alt" id="products" aria-labelledby="prods-title">
+    <div class="sec-head reveal">
+      <p class="sec-eyebrow">Customer favourites</p>
+      <h2 class="sec-title" id="prods-title">Most Loved Products</h2>
+    </div>
+    <div class="prods">
+
+      <article class="prod reveal reveal-delay-1" aria-label="Silk Coat Shampoo">
+        <div class="prod-img" style="background:#faecd8;">
+          <div class="prod-img-inner">🧴</div>
+          <span class="prod-tag tag-best">Bestseller</span>
+          <button class="prod-wish" aria-label="Add to wishlist">♡</button>
+        </div>
+        <div class="prod-body">
+          <p class="prod-brand">Velvet Paws</p>
+          <p class="prod-name">Silk Coat Shampoo</p>
+          <div class="prod-stars">★★★★★ <span>(342)</span></div>
+          <p class="prod-desc">Oat-infused, tangle-free formula with a soft floral scent. Leaves fur silky and gleaming.</p>
+          <div class="prod-row">
+            <div><span class="prod-price">₹799</span><span class="prod-old">₹1,099</span></div>
+            <button class="add-btn" onclick="addToCart('Silk Coat Shampoo', 799)">
+              + Add
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="prod reveal reveal-delay-2" aria-label="Lavender Calm Mist">
+        <div class="prod-img" style="background:#f5eef8;">
+          <div class="prod-img-inner">🌸</div>
+          <span class="prod-tag tag-new">New</span>
+          <button class="prod-wish" aria-label="Add to wishlist">♡</button>
+        </div>
+        <div class="prod-body">
+          <p class="prod-brand">Velvet Paws</p>
+          <p class="prod-name">Lavender Calm Mist</p>
+          <div class="prod-stars">★★★★★ <span>(158)</span></div>
+          <p class="prod-desc">Aromatherapy spritz to ease anxiety and leave fur lightly fragranced all day.</p>
+          <div class="prod-row">
+            <div><span class="prod-price">₹649</span></div>
+            <button class="add-btn" onclick="addToCart('Lavender Calm Mist', 649)">+ Add</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="prod reveal reveal-delay-3" aria-label="Paw Butter Balm">
+        <div class="prod-img" style="background:#eef3ec;">
+          <div class="prod-img-inner">🌿</div>
+          <span class="prod-tag tag-org">Organic</span>
+          <button class="prod-wish" aria-label="Add to wishlist">♡</button>
+        </div>
+        <div class="prod-body">
+          <p class="prod-brand">Velvet Paws</p>
+          <p class="prod-name">Paw Butter Balm</p>
+          <div class="prod-stars">★★★★★ <span>(214)</span></div>
+          <p class="prod-desc">Shea &amp; coconut blend that heals dry, cracked paws in days — naturally.</p>
+          <div class="prod-row">
+            <div><span class="prod-price">₹549</span></div>
+            <button class="add-btn" onclick="addToCart('Paw Butter Balm', 549)">+ Add</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="prod reveal reveal-delay-1" aria-label="Dazzle Dry Shampoo">
+        <div class="prod-img" style="background:#fdf4e4;">
+          <div class="prod-img-inner">✨</div>
+          <button class="prod-wish" aria-label="Add to wishlist">♡</button>
+        </div>
+        <div class="prod-body">
+          <p class="prod-brand">Velvet Paws</p>
+          <p class="prod-name">Dazzle Dry Shampoo</p>
+          <div class="prod-stars">★★★★☆ <span>(97)</span></div>
+          <p class="prod-desc">Quick-refresh powder shampoo — fresh &amp; fluffy between bath days, no water needed.</p>
+          <div class="prod-row">
+            <div><span class="prod-price">₹449</span><span class="prod-old">₹599</span></div>
+            <button class="add-btn" onclick="addToCart('Dazzle Dry Shampoo', 449)">+ Add</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="prod reveal reveal-delay-2" aria-label="De-shedding Brush">
+        <div class="prod-img" style="background:#faecd8;">
+          <div class="prod-img-inner">🐾</div>
+          <button class="prod-wish" aria-label="Add to wishlist">♡</button>
+        </div>
+        <div class="prod-body">
+          <p class="prod-brand">Velvet Paws</p>
+          <p class="prod-name">De-shedding Brush</p>
+          <div class="prod-stars">★★★★★ <span>(183)</span></div>
+          <p class="prod-desc">Ergonomic, gentle brush that removes loose fur effortlessly without any pulling.</p>
+          <div class="prod-row">
+            <div><span class="prod-price">₹1,199</span></div>
+            <button class="add-btn" onclick="addToCart('De-shedding Brush', 1199)">+ Add</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="prod reveal reveal-delay-3" aria-label="Luxury Starter Kit">
+        <div class="prod-img" style="background:#f0ecf8;">
+          <div class="prod-img-inner">💎</div>
+          <span class="prod-tag tag-bun">Bundle</span>
+          <button class="prod-wish" aria-label="Add to wishlist">♡</button>
+        </div>
+        <div class="prod-body">
+          <p class="prod-brand">Velvet Paws</p>
+          <p class="prod-name">Luxury Starter Kit</p>
+          <div class="prod-stars">★★★★★ <span>(421)</span></div>
+          <p class="prod-desc">5-piece grooming set — everything your dog needs in one beautiful velvet gift box.</p>
+          <div class="prod-row">
+            <div><span class="prod-price">₹2,499</span><span class="prod-old">₹3,200</span></div>
+            <button class="add-btn" onclick="addToCart('Luxury Starter Kit', 2499)">+ Add</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ── WHY US ────────────────────────────────────────────────────── -->
+  <section class="sec" id="why-us" aria-labelledby="why-title">
+    <div class="sec-head reveal">
+      <p class="sec-eyebrow">Why Velvet Paws</p>
+      <h2 class="sec-title" id="why-title">The Difference You Can Feel</h2>
+    </div>
+    <div class="features">
+      <div class="feat reveal reveal-delay-1">
+        <div class="feat-icon">🌱</div>
+        <h3 class="feat-title">100% Natural Ingredients</h3>
+        <p class="feat-body">Every formula is plant-based, free from parabens and sulfates — gentle enough for even the most sensitive skin.</p>
+      </div>
+      <div class="feat reveal reveal-delay-2">
+        <div class="feat-icon">🧪</div>
+        <h3 class="feat-title">Vet Approved &amp; Tested</h3>
+        <p class="feat-body">Developed in collaboration with veterinary dermatologists for safe, effective results you can trust completely.</p>
+      </div>
+      <div class="feat reveal reveal-delay-3">
+        <div class="feat-icon">♻️</div>
+        <h3 class="feat-title">Sustainably Packaged</h3>
+        <p class="feat-body">Recyclable, minimal packaging that looks beautiful on your shelf and is kind to the planet we all share.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PROMO BANNER ──────────────────────────────────────────────── -->
+  <div class="banner-wrap" aria-label="Promotional offer">
+    <div class="banner reveal">
+      <div class="banner-bg" aria-hidden="true">
+        <div class="banner-bg-circle bbc1"></div>
+        <div class="banner-bg-circle bbc2"></div>
+        <div class="banner-bg-circle bbc3"></div>
+      </div>
+      <div>
+        <p class="banner-eyebrow">Limited time offer</p>
+        <h2 class="banner-title">20% off your<br><em>first order</em></h2>
+        <p class="banner-sub">Join the Velvet Paws family. Free shipping on orders above ₹999.</p>
+        <div class="banner-code">VELVETNEW</div>
+      </div>
+      <button class="banner-btn" onclick="addToCart('Welcome Offer', 0)">Claim Offer ↗</button>
+    </div>
+  </div>
+
+  <!-- ── REVIEWS ───────────────────────────────────────────────────── -->
+  <section class="sec sec-alt" id="reviews" aria-labelledby="rev-title">
+    <div class="sec-head reveal">
+      <p class="sec-eyebrow">Happy tails</p>
+      <h2 class="sec-title" id="rev-title">What Pet Parents Say</h2>
+    </div>
+    <div class="revs">
+      <div class="rev reveal reveal-delay-1">
+        <span class="rev-quote">"</span>
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">My golden's fur has never looked so silky. The shampoo smells divine and the results are instant — absolutely love it.</p>
+        <div class="rev-author">
+          <div class="rev-av">P</div>
+          <div>
+            <div class="rev-name">Priya Sharma</div>
+            <div class="rev-dog">Mom of Bruno, Labrador · Delhi</div>
+          </div>
+        </div>
+      </div>
+      <div class="rev reveal reveal-delay-2">
+        <span class="rev-quote">"</span>
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">The paw butter healed Coco's cracked paws in under a week. All natural and it genuinely works — game changer!</p>
+        <div class="rev-author">
+          <div class="rev-av">R</div>
+          <div>
+            <div class="rev-name">Rohan Mehra</div>
+            <div class="rev-dog">Dad of Coco, Beagle · Mumbai</div>
+          </div>
+        </div>
+      </div>
+      <div class="rev reveal reveal-delay-3">
+        <span class="rev-quote">"</span>
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">Beautiful packaging, incredible quality. Velvet Paws feels like true luxury at a very honest and fair price point.</p>
+        <div class="rev-author">
+          <div class="rev-av">A</div>
+          <div>
+            <div class="rev-name">Anika Tiwari</div>
+            <div class="rev-dog">Mom of Max &amp; Bella · Bangalore</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INSTAGRAM ─────────────────────────────────────────────────── -->
+  <section class="sec" aria-labelledby="insta-title">
+    <div class="insta-head reveal">
+      <div>
+        <p class="sec-eyebrow" style="text-align:left;display:inline-flex">Follow along</p>
+        <h2 class="sec-title" id="insta-title">@velvetpaws.in</h2>
+      </div>
+      <a href="#" class="btn-ghost" style="font-size:11px;padding:10px 22px">Follow Us ↗</a>
+    </div>
+    <div class="insta-grid reveal">
+      <div class="insta-cell" style="background:#faecd8;border-radius:var(--radius-md)">🐕</div>
+      <div class="insta-cell" style="background:#f5eef8;border-radius:var(--radius-md)">🛁</div>
+      <div class="insta-cell" style="background:#eef3ec;border-radius:var(--radius-md)">🌿</div>
+      <div class="insta-cell" style="background:#fdf4e4;border-radius:var(--radius-md)">✨</div>
+      <div class="insta-cell" style="background:#faecd8;border-radius:var(--radius-md)">🐾</div>
+    </div>
+  </section>
+
+  <!-- ── NEWSLETTER ────────────────────────────────────────────────── -->
+  <div class="newsletter-wrap" id="newsletter" aria-label="Newsletter signup">
+    <div class="newsletter reveal">
+      <p class="sec-eyebrow" style="justify-content:center;display:inline-flex;margin-bottom:14px">Join the family</p>
+      <h2 class="newsletter-title">Get <em>10% off</em> your first order</h2>
+      <p class="newsletter-sub">Subscribe for grooming tips, exclusive offers, and early access to new launches.</p>
+      <form class="newsletter-form" onsubmit="handleNewsletter(event)" novalidate>
+        <input type="email" class="newsletter-input" placeholder="Your email address" aria-label="Email address" required />
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ────────────────────────────────────────────────────── -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Velvet <em>Paws</em> 🐾</div>
+        <p class="footer-tagline">Premium beauty and care for dogs who are purely loved. Crafted with intention, delivered with love.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" aria-label="Instagram">📷</a>
+          <a href="#" class="social-btn" aria-label="Facebook">📘</a>
+          <a href="#" class="social-btn" aria-label="Twitter">🐦</a>
+          <a href="#" class="social-btn" aria-label="YouTube">▶️</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-head">Shop</p>
+        <ul class="footer-links">
+          <li><a href="bath-grooming.html">Shampoos</a></li>
+          <li><a href="pawcare.html">Paw Care</a></li>
+          <li><a href="pawcare.html">Brushes</a></li>
+          <li><a href="natural-wellness.html">Wellness</a></li>
+          <li><a href="giftsets.html">Gift Kits</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-head">Company</p>
+        <ul class="footer-links">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="journal.html">Journal</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-head">Support</p>
+        <ul class="footer-links">
+          <li><a href="contact.html#faq">FAQ</a></li>
+          <li><a href="shipping.html">Shipping Info</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="tracking.html">Track Order</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Velvet Paws. All rights reserved. Crafted with love for good dogs everywhere.</p>
+      <div class="footer-badges">
+        <div class="footer-badge">🔒 Secure Checkout</div>
+        <div class="footer-badge">✦ Made in India</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── BACK TO TOP ────────────────────────────────────────────────── -->
+  <button class="btt" id="btt" aria-label="Back to top" title="Back to top">↑</button>
+
+  <!-- ── TOAST ─────────────────────────────────────────────────────── -->
+  <div class="toast" id="toast" role="alert" aria-live="polite">
+    <span class="toast-icon">🐾</span>
+    <span id="toastMsg">Added to cart!</span>
+  </div>
+
+  <!-- ── SCRIPTS ───────────────────────────────────────────────────── -->
+  <script>
+    // ── Cart ──────────────────────────────────────────────────────────
+    let cartItems = 0;
+
+    function addToCart(name, price) {
+      cartItems++;
+      document.getElementById('cartCount').textContent = cartItems;
+      showToast(name === 'Welcome Offer'
+        ? '🎉 Code VELVETNEW copied! Use at checkout.'
+        : `${name} added to cart!`
+      );
+      if (name === 'Welcome Offer') {
+        try { navigator.clipboard.writeText('VELVETNEW'); } catch(e) {}
+      }
+    }
+
+    function openCart() { showToast('🛍 Cart opens after Shopify integration!'); }
+
+    // ── Mobile Nav ────────────────────────────────────────────────────
+    function toggleMobileNav() {
+      document.getElementById('mobileNav').classList.toggle('open');
+      document.getElementById('hamburger').classList.toggle('open');
+      document.body.style.overflow = document.getElementById('mobileNav').classList.contains('open') ? 'hidden' : '';
+    }
+    function closeMobileNav() {
+      document.getElementById('mobileNav').classList.remove('open');
+      document.getElementById('hamburger').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // ── Toast ─────────────────────────────────────────────────────────
+    let toastTimer;
+    function showToast(msg) {
+      clearTimeout(toastTimer);
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.classList.add('show');
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    // ── Navbar scroll ─────────────────────────────────────────────────
+    const nav = document.getElementById('navbar');
+    const btt = document.getElementById('btt');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+      btt.classList.toggle('visible', window.scrollY > 400);
+    }, { passive: true });
+
+    // ── Back to top ───────────────────────────────────────────────────
+    btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // ── Scroll reveal ─────────────────────────────────────────────────
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+
+    // ── Wishlist toggle ───────────────────────────────────────────────
+    document.querySelectorAll('.prod-wish').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const active = btn.textContent.trim() === '♥';
+        btn.textContent = active ? '♡' : '♥';
+        btn.style.color = active ? '' : '#e05050';
+        showToast(active ? 'Removed from wishlist' : 'Added to wishlist! ♥');
+      });
+    });
+
+    // ── Newsletter ────────────────────────────────────────────────────
+    function handleNewsletter(e) {
+      e.preventDefault();
+      const input = e.target.querySelector('input');
+      if (input.value) {
+        showToast('🎉 Welcome! Check your inbox for 10% off.');
+        input.value = '';
+      }
+    }
+
+    // ── Category & Instagram hover ────────────────────────────────────
+    document.querySelectorAll('.cat').forEach(cat => {
+      cat.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') cat.click();
+      });
+    });
+  
+  // ── SEARCH MODAL ────────────────────────────────────────────────
+  const searchProducts = [
+    {name:'Silk Coat Shampoo',price:'₹799',emoji:'🧴',url:'product.html'},
+    {name:'Golden Paw Balm',price:'₹649',emoji:'🐾',url:'pawcare.html'},
+    {name:'Lavender Calm Mist',price:'₹649',emoji:'🌸',url:'natural-wellness.html'},
+    {name:'Deep Nourish Coat Oil',price:'₹799',emoji:'💆',url:'pawcare.html'},
+    {name:'Bamboo Detangle Brush',price:'₹549',emoji:'🪮',url:'pawcare.html'},
+    {name:'Paw Foam Cleanser',price:'₹399',emoji:'🫧',url:'pawcare.html'},
+    {name:'Silk Coat Serum',price:'₹899',emoji:'✨',url:'pawcare.html'},
+    {name:'Royal Pamper Kit',price:'₹2,999',emoji:'🎁',url:'giftsets.html'},
+    {name:'Natural Wellness Bundle',price:'₹2,399',emoji:'🌿',url:'giftsets.html'},
+    {name:'Probiotic Gut Drops',price:'₹849',emoji:'🔬',url:'natural-wellness.html'},
+    {name:'Calming Night Mist',price:'₹749',emoji:'🌙',url:'natural-wellness.html'},
+    {name:'Birthday Bark Box',price:'₹1,799',emoji:'🎂',url:'giftsets.html'},
+  ];
+  function openSearch() {
+    document.getElementById('searchModal').classList.add('open');
+    document.getElementById('searchOverlay').classList.add('open');
+    document.body.style.overflow='hidden';
+    setTimeout(()=>document.getElementById('searchInput').focus(),100);
+  }
+  function closeSearch() {
+    document.getElementById('searchModal').classList.remove('open');
+    document.getElementById('searchOverlay').classList.remove('open');
+    document.body.style.overflow='';
+    document.getElementById('searchInput').value='';
+    document.getElementById('searchResults').innerHTML='';
+    document.getElementById('searchTrending').style.display='';
+  }
+  function doSearch(q) {
+    document.getElementById('searchInput').value=q;
+    handleSearch(q);
+  }
+  function handleSearch(q) {
+    const res = document.getElementById('searchResults');
+    const trending = document.getElementById('searchTrending');
+    if (!q.trim()) { res.innerHTML=''; trending.style.display=''; return; }
+    trending.style.display='none';
+    const matches = searchProducts.filter(p=>p.name.toLowerCase().includes(q.toLowerCase()));
+    if (!matches.length) { res.innerHTML='<div class=\"search-empty\">No products found for &ldquo;'+q+'&rdquo;<br><small>Try: shampoo, balm, brush</small></div>'; return; }
+    res.innerHTML = matches.map(p=>`<div class="search-result-card" onclick="window.location.href='${p.url}'"><div class="search-result-img">${p.emoji}</div><div class="search-result-body"><div class="search-result-name">${p.name}</div><div class="search-result-price">${p.price}</div></div></div>`).join('');
+  }
+  document.addEventListener('keydown',e=>{ if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();openSearch();} if(e.key==='Escape'){closeSearch();} });
+
+  // ── COOKIE BANNER ───────────────────────────────────────────────
+  (function(){
+    if (!localStorage.getItem('vp_cookie_consent')) {
+      setTimeout(()=>document.getElementById('cookieBanner').classList.add('show'), 1800);
+    }
+  })();
+  function closeCookie(accept) {
+    localStorage.setItem('vp_cookie_consent', accept ? 'accepted' : 'declined');
+    const b = document.getElementById('cookieBanner');
+    b.style.transform='translateY(100%)';
+    setTimeout(()=>b.remove(), 500);
+  }
+
+  // ── PAGE LOADER ──────────────────────────────────────────────────
+  function hideLoader() {
+    const loader = document.getElementById('pageLoader');
+    if (loader && !loader.classList.contains('hidden')) loader.classList.add('hidden');
+  }
+  window.addEventListener('load', function(){ setTimeout(hideLoader, 900); });
+  setTimeout(hideLoader, 1500); // fallback: never stay stuck past 1.5s
+</script>
+
+
+<!-- SEARCH MODAL -->
+<div class="search-overlay" id="searchOverlay" onclick="closeSearch()"></div>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-modal-inner">
+    <div class="search-bar">
+      <span class="search-bar-icon">🔍</span>
+      <input class="search-input" id="searchInput" type="text" placeholder="Search products, ingredients…" oninput="handleSearch(this.value)" autocomplete="off" />
+      <button class="search-close" onclick="closeSearch()" aria-label="Close search">✕</button>
+    </div>
+    <div class="search-trending" id="searchTrending">
+      <div class="search-trending-label">Trending searches</div>
+      <div class="search-pills">
+        <span class="search-pill" onclick="doSearch('Silk Coat Shampoo')">Silk Coat Shampoo</span>
+        <span class="search-pill" onclick="doSearch('Paw Balm')">Paw Balm</span>
+        <span class="search-pill" onclick="doSearch('Calming Mist')">Calming Mist</span>
+        <span class="search-pill" onclick="doSearch('Gift Set')">Gift Set</span>
+        <span class="search-pill" onclick="doSearch('Puppy')">Puppy</span>
+        <span class="search-pill" onclick="doSearch('Coat Oil')">Coat Oil</span>
+      </div>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-float" id="waFloat">
+  <div class="wa-bubble" id="waBubble" style="position:relative">
+    <button class="wa-bubble-close" onclick="document.getElementById('waBubble').style.display='none'" aria-label="Close">✕</button>
+    <strong>Hi there! 🐾</strong>
+    Need help choosing the right product for your dog? Chat with us!
+  </div>
+  <button class="wa-btn" onclick="window.open('https://wa.me/918045678900?text=Hi%20Velvet%20Paws!%20I%20need%20help%20with%20my%20dog%20care%20products.','_blank')" aria-label="Chat on WhatsApp">💬</button>
+</div>
+
+<!-- COOKIE BANNER -->
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+  <div class="cookie-text">
+    🍪 We use cookies to improve your experience, personalise content and analyse our traffic. By clicking "Accept", you consent to our use of cookies. <a href="privacy.html">Privacy Policy</a>
+  </div>
+  <div class="cookie-actions">
+    <button class="cookie-btn cookie-decline" onclick="closeCookie(false)">Decline</button>
+    <button class="cookie-btn cookie-accept" onclick="closeCookie(true)">Accept All</button>
+  </div>
+</div>
+
+<!-- PAGE LOADER -->
+<div class="page-loader" id="pageLoader">
+  <div class="loader-logo">Velvet <em>Paws</em></div>
+  <div class="loader-paw">🐾</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true">
+  <div class="cart-head"><h2 class="cart-title">Your Cart 🐾</h2><button class="cart-close" onclick="closeCart()">✕</button></div>
+  <div class="cart-body" id="cartBody"><div class="cart-empty" id="cartEmpty"><span class="cart-empty-icon">🛒</span><p style="font-size:14px;line-height:1.7;color:var(--muted)">Your cart is empty.</p><button class="cart-empty-btn" onclick="closeCart()">Start Shopping</button></div></div>
+  <div class="cart-foot" id="cartFoot" style="display:none"><div class="cart-subtotal"><span class="cs-lbl">Subtotal</span><span class="cs-val" id="cartTotal">₹0</span></div><div class="cart-ship-msg" id="shipMsg">🚚 Add ₹999 more for free shipping!</div><div class="cart-ship-bar"><div class="cart-ship-fill" id="shipFill" style="width:0%"></div></div><button class="cart-cta">Proceed to Checkout →</button><button class="cart-cta2" onclick="closeCart()">Continue Shopping</button><p class="cart-note">🔒 Secure checkout · Free 30-day returns</p></div>
+</aside>
+<script src="api.js"></script>
+</body>
+</html>

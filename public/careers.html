@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Careers — Velvet Paws</title>
+  <meta name="description" content="Join the Velvet Paws team. We're building India's most loved dog care brand. See open roles and our culture."/>
+  <meta property="og:title" content="Careers — Velvet Paws"/><meta property="og:description" content="Join the team building India's most loved premium dog care brand."/>
+  <link rel="canonical" href="https://velvetpaws.in/careers.html"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="shared.css"/>
+  <style>
+    .careers-hero{background:var(--bark);padding:96px 48px 80px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;overflow:hidden;}
+    .careers-hero::before{content:'';position:absolute;right:-80px;top:-80px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(201,136,58,0.1) 0%,transparent 70%);pointer-events:none;}
+    .careers-hero-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+    .eyebrow-line{width:36px;height:1.5px;background:var(--gold);}
+    .eyebrow-text{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);font-weight:500;}
+    .careers-title{font-family:var(--serif);font-size:52px;line-height:1.07;color:var(--cream);font-weight:600;margin-bottom:18px;}
+    .careers-title em{font-style:italic;color:var(--gold-lt);}
+    .careers-sub{font-size:15px;color:rgba(253,248,242,0.6);line-height:1.85;font-weight:300;margin-bottom:28px;}
+    .careers-stats{display:flex;gap:28px;flex-wrap:wrap;}
+    .careers-stat{text-align:center;}
+    .careers-stat-num{font-family:var(--serif);font-size:32px;font-weight:600;color:var(--gold);}
+    .careers-stat-lbl{font-size:11px;color:rgba(253,248,242,0.5);text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
+    .careers-hero-right{display:flex;flex-direction:column;gap:16px;}
+    .perk-card{background:rgba(253,248,242,0.07);border:1px solid rgba(253,248,242,0.1);border-radius:var(--radius-md);padding:18px 20px;display:flex;gap:14px;align-items:flex-start;}
+    .perk-icon{font-size:24px;flex-shrink:0;}
+    .perk-title{font-size:14px;font-weight:600;color:var(--cream);margin-bottom:3px;}
+    .perk-body{font-size:12px;color:rgba(253,248,242,0.55);line-height:1.65;font-weight:300;}
+    /* VALUES */
+    .values-section{padding:80px 48px;background:var(--soft);}
+    .values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;}
+    .val-card{background:var(--card);border-radius:var(--radius-lg);padding:32px;border:1px solid var(--border);transition:all var(--trans);}
+    .val-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);}
+    .val-icon{font-size:36px;margin-bottom:16px;display:block;}
+    .val-title{font-family:var(--serif);font-size:20px;font-weight:600;margin-bottom:10px;}
+    .val-body{font-size:13px;color:var(--muted);line-height:1.75;font-weight:300;}
+    /* ROLES */
+    .roles-section{padding:80px 48px;}
+    .roles-dept{margin-bottom:40px;}
+    .roles-dept-title{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+    .role-card{background:var(--card);border-radius:var(--radius-md);border:1px solid var(--border);padding:22px 24px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:16px;transition:all var(--trans);cursor:pointer;flex-wrap:wrap;}
+    .role-card:hover{border-color:var(--gold);transform:translateX(4px);box-shadow:var(--shadow-sm);}
+    .role-left{}
+    .role-title{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--bark);margin-bottom:6px;}
+    .role-tags{display:flex;gap:8px;flex-wrap:wrap;}
+    .role-tag{font-size:11px;padding:3px 10px;border-radius:6px;font-weight:500;}
+    .tag-full{background:var(--sage-pale);color:var(--sage);}
+    .tag-remote{background:var(--gold-pale);color:var(--gold-deep);}
+    .tag-bang{background:var(--blush);color:var(--bark-mid);}
+    .role-apply{background:var(--bark);color:var(--cream);padding:10px 20px;border-radius:var(--radius-pill);font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border:none;transition:all var(--trans);white-space:nowrap;font-weight:500;}
+    .role-apply:hover{background:var(--gold);}
+    /* APPLY FORM */
+    .apply-section{background:var(--soft);padding:80px 48px;}
+    .apply-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+    .apply-form-wrap{background:var(--card);border-radius:var(--radius-lg);padding:36px;border:1px solid var(--border);}
+    .apply-form-title{font-family:var(--serif);font-size:26px;font-weight:600;margin-bottom:6px;}
+    .apply-form-title em{font-style:italic;color:var(--gold);}
+    .apply-form-sub{font-size:13px;color:var(--muted);margin-bottom:24px;}
+    .form-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--bark);font-weight:600;margin-bottom:8px;display:block;}
+    .form-input,.form-select,.form-textarea{width:100%;padding:13px 16px;border-radius:var(--radius-md);border:1.5px solid var(--border);background:var(--soft);font-family:var(--sans);font-size:14px;color:var(--bark);outline:none;transition:border-color var(--trans);margin-bottom:16px;}
+    .form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold);background:var(--card);}
+    .form-textarea{height:110px;resize:vertical;}
+    .form-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231e1207' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;}
+    .form-submit{width:100%;background:var(--bark);color:var(--cream);padding:15px;border-radius:var(--radius-pill);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;cursor:pointer;border:none;transition:all var(--trans);}
+    .form-submit:hover{background:var(--gold);}
+    @media(max-width:900px){.careers-hero{padding:56px 24px;grid-template-columns:1fr;}.careers-title{font-size:38px;}.values-section,.roles-section,.apply-section{padding:56px 24px;}.values-grid{grid-template-columns:1fr 1fr;}.apply-grid{grid-template-columns:1fr;}}
+    @media(max-width:600px){.careers-hero{padding:40px 16px;}.careers-title{font-size:30px;}.values-grid{grid-template-columns:1fr;}.roles-section{padding:40px 16px;}.apply-section{padding:40px 16px;}}
+  </style>
+</head>
+<body>
+<div class="announce" aria-hidden="true"><div class="announce-track"><div class="announce-item">🐾 Come build India's most loved dog brand<span class="announce-sep"></span></div><div class="announce-item">✦ Remote & Bangalore roles<span class="announce-sep"></span></div><div class="announce-item">🌿 Mission-driven team<span class="announce-sep"></span></div><div class="announce-item">💛 Dogs in the office<span class="announce-sep"></span></div><div class="announce-item">🐾 Come build India's most loved dog brand<span class="announce-sep"></span></div><div class="announce-item">✦ Remote & Bangalore roles<span class="announce-sep"></span></div><div class="announce-item">🌿 Mission-driven team<span class="announce-sep"></span></div><div class="announce-item">💛 Dogs in the office<span class="announce-sep"></span></div></div></div>
+<nav class="nav" id="navbar"><a href="index.html" class="nav-logo">Velvet <em>Paws</em> 🐾</a><ul class="nav-links"><li><a href="bath-grooming.html">Bath & Grooming</a></li><li><a href="natural-wellness.html">Wellness</a></li><li><a href="pawcare.html">Paw Care</a></li><li><a href="giftsets.html">Gift Sets</a></li><li><a href="about.html">About</a></li><li><a href="journal.html">Journal</a></li></ul><div class="nav-actions"><button class="nav-icon" onclick="showToast('Search coming!')" aria-label="Search">🔍</button><button class="nav-icon" onclick="window.location.href='wishlist.html'" aria-label="Wishlist">♡</button><button class="nav-cart" onclick="showToast('Cart after Shopify!')">🛍 Cart</button><button class="nav-hamburger" id="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button></div></nav>
+<nav class="mobile-nav" id="mobileNav"><a href="index.html" onclick="closeMobileNav()">Home</a><a href="about.html" onclick="closeMobileNav()">About</a><a href="contact.html" onclick="closeMobileNav()">Contact</a></nav>
+<nav class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">›</span><span class="breadcrumb-cur">Careers</span></nav>
+
+<section class="careers-hero">
+  <div style="position:relative;z-index:2;">
+    <div class="careers-hero-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">We're Hiring</span></div>
+    <h1 class="careers-title">Build the brand<br>good dogs <em>deserve</em></h1>
+    <p class="careers-sub">We're a small team doing big things — building India's most loved premium dog care brand from Bangalore. If you care about dogs, quality, and building something meaningful, we'd love to meet you.</p>
+    <div class="careers-stats"><div class="careers-stat"><div class="careers-stat-num">34</div><div class="careers-stat-lbl">Team members</div></div><div class="careers-stat"><div class="careers-stat-num">7</div><div class="careers-stat-lbl">Open roles</div></div><div class="careers-stat"><div class="careers-stat-num">4.9★</div><div class="careers-stat-lbl">Glassdoor rating</div></div></div>
+  </div>
+  <div class="careers-hero-right" style="position:relative;z-index:2;">
+    <div class="perk-card"><span class="perk-icon">🐕</span><div><div class="perk-title">Dogs in the office</div><div class="perk-body">Bring your dog to work every day. Our Bangalore office is fully dog-friendly — and better for it.</div></div></div>
+    <div class="perk-card"><span class="perk-icon">🌍</span><div><div class="perk-title">Remote-first culture</div><div class="perk-body">Most roles are remote or hybrid. We care about output, not location.</div></div></div>
+    <div class="perk-card"><span class="perk-icon">💛</span><div><div class="perk-title">Meaningful work</div><div class="perk-body">Every product we make improves the life of a dog. That's a rare kind of purpose.</div></div></div>
+    <div class="perk-card"><span class="perk-icon">📈</span><div><div class="perk-title">Equity & growth</div><div class="perk-body">ESOP pool for early employees. Fast career growth in a scaling startup.</div></div></div>
+  </div>
+</section>
+
+<section class="values-section">
+  <div class="sec-centered reveal"><p class="sec-eyebrow" style="justify-content:center">How we work</p><h2 class="sec-title" style="text-align:center">Our <em>culture</em></h2></div>
+  <div class="values-grid">
+    <div class="val-card reveal"><span class="val-icon">🐾</span><h3 class="val-title">Dog-first, always</h3><p class="val-body">Every decision — from formula to packaging to marketing — is filtered through one question: is this good for dogs?</p></div>
+    <div class="val-card reveal reveal-delay-1"><span class="val-icon">🌱</span><h3 class="val-title">Quality over volume</h3><p class="val-body">We make fewer things and make them exceptional. We'd rather launch one great product than ten mediocre ones.</p></div>
+    <div class="val-card reveal reveal-delay-2"><span class="val-icon">🤝</span><h3 class="val-title">Radical transparency</h3><p class="val-body">We share company numbers, strategy, and challenges openly. No black boxes — everyone knows what's happening and why.</p></div>
+    <div class="val-card reveal"><span class="val-icon">💪</span><h3 class="val-title">High ownership</h3><p class="val-body">We hire people who treat the company as their own. You'll have real ownership over your work and the freedom to make decisions.</p></div>
+    <div class="val-card reveal reveal-delay-1"><span class="val-icon">🚀</span><h3 class="val-title">Move with intention</h3><p class="val-body">We move fast, but thoughtfully. Speed matters, but not at the cost of quality or our team's wellbeing.</p></div>
+    <div class="val-card reveal reveal-delay-2"><span class="val-icon">🎯</span><h3 class="val-title">Impact over process</h3><p class="val-body">We care about outcomes. Meetings, processes, and bureaucracy are minimised — we focus on what actually moves the needle.</p></div>
+  </div>
+</section>
+
+<section class="roles-section">
+  <div class="reveal"><p class="sec-eyebrow">Open positions</p><h2 class="sec-title">7 roles available <em>now</em></h2></div>
+  <div style="margin-top:40px">
+    <div class="roles-dept">
+      <div class="roles-dept-title">Marketing & Growth</div>
+      <div class="role-card reveal" onclick="applyRole('Performance Marketing Manager')"><div class="role-left"><div class="role-title">Performance Marketing Manager</div><div class="role-tags"><span class="role-tag tag-full">Full-time</span><span class="role-tag tag-bang">Bangalore / Remote</span></div></div><button class="role-apply" onclick="event.stopPropagation();applyRole('Performance Marketing Manager')">Apply →</button></div>
+      <div class="role-card reveal" onclick="applyRole('Social Media & Content Lead')"><div class="role-left"><div class="role-title">Social Media & Content Lead</div><div class="role-tags"><span class="role-tag tag-full">Full-time</span><span class="role-tag tag-remote">Remote</span></div></div><button class="role-apply" onclick="event.stopPropagation();applyRole('Social Media & Content Lead')">Apply →</button></div>
+    </div>
+    <div class="roles-dept">
+      <div class="roles-dept-title">Product & Science</div>
+      <div class="role-card reveal" onclick="applyRole('Product Formulation Scientist')"><div class="role-left"><div class="role-title">Product Formulation Scientist</div><div class="role-tags"><span class="role-tag tag-full">Full-time</span><span class="role-tag tag-bang">Bangalore</span></div></div><button class="role-apply" onclick="event.stopPropagation();applyRole('Product Formulation Scientist')">Apply →</button></div>
+      <div class="role-card reveal" onclick="applyRole('Veterinary Advisor (Part-time)')"><div class="role-left"><div class="role-title">Veterinary Advisor <span style="font-size:12px;color:var(--muted)">(Part-time / Consulting)</span></div><div class="role-tags"><span class="role-tag tag-remote">Remote</span></div></div><button class="role-apply" onclick="event.stopPropagation();applyRole('Veterinary Advisor')">Apply →</button></div>
+    </div>
+    <div class="roles-dept">
+      <div class="roles-dept-title">Technology & Design</div>
+      <div class="role-card reveal" onclick="applyRole('Shopify Developer')"><div class="role-left"><div class="role-title">Shopify Developer</div><div class="role-tags"><span class="role-tag tag-full">Full-time</span><span class="role-tag tag-remote">Remote</span></div></div><button class="role-apply" onclick="event.stopPropagation();applyRole('Shopify Developer')">Apply →</button></div>
+      <div class="role-card reveal" onclick="applyRole('UI/UX Designer')"><div class="role-left"><div class="role-title">UI/UX Designer</div><div class="role-tags"><span class="role-tag tag-full">Full-time</span><span class="role-tag tag-remote">Remote</span></div></div><button class="role-apply" onclick="event.stopPropagation();applyRole('UI/UX Designer')">Apply →</button></div>
+    </div>
+    <div class="roles-dept">
+      <div class="roles-dept-title">Operations</div>
+      <div class="role-card reveal" onclick="applyRole('Supply Chain & Logistics Manager')"><div class="role-left"><div class="role-title">Supply Chain & Logistics Manager</div><div class="role-tags"><span class="role-tag tag-full">Full-time</span><span class="role-tag tag-bang">Bangalore</span></div></div><button class="role-apply" onclick="event.stopPropagation();applyRole('Supply Chain & Logistics Manager')">Apply →</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="apply-section" id="apply">
+  <div class="apply-grid">
+    <div class="reveal">
+      <p class="sec-eyebrow">Apply now</p>
+      <h2 class="sec-title">Don't see your <em>role?</em></h2>
+      <p style="font-size:14px;color:var(--muted);line-height:1.85;margin-bottom:20px;font-weight:300;">We're always looking for exceptional people. If you believe in what we're building, send us your details and tell us how you'd contribute.</p>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:24px">
+        <div style="display:flex;gap:12px"><span style="font-size:20px">📧</span><div><div style="font-weight:600;font-size:14px">Email</div><a href="mailto:careers@velvetpaws.in" style="font-size:13px;color:var(--gold)">careers@velvetpaws.in</a></div></div>
+        <div style="display:flex;gap:12px"><span style="font-size:20px">📍</span><div><div style="font-weight:600;font-size:14px">Office</div><div style="font-size:13px;color:var(--muted)">Koramangala, Bangalore 560034</div></div></div>
+        <div style="display:flex;gap:12px"><span style="font-size:20px">🐕</span><div><div style="font-weight:600;font-size:14px">Interview process</div><div style="font-size:13px;color:var(--muted)">Intro call → Task → Culture fit → Offer. Usually 2 weeks max.</div></div></div>
+      </div>
+    </div>
+    <div class="apply-form-wrap reveal">
+      <div class="apply-form-title">Apply <em>now</em></div>
+      <div class="apply-form-sub">Fill in your details and we'll be in touch within 5 business days.</div>
+      <label class="form-label" for="applyName">Your Name</label>
+      <input class="form-input" id="applyName" type="text" placeholder="Priya Sharma"/>
+      <label class="form-label" for="applyEmail">Email Address</label>
+      <input class="form-input" id="applyEmail" type="email" placeholder="priya@email.com"/>
+      <label class="form-label" for="applyRole">Role you're applying for</label>
+      <select class="form-select" id="applyRoleSel"><option value="">Select a role…</option><option>Performance Marketing Manager</option><option>Social Media & Content Lead</option><option>Product Formulation Scientist</option><option>Veterinary Advisor</option><option>Shopify Developer</option><option>UI/UX Designer</option><option>Supply Chain & Logistics Manager</option><option>Open application (no specific role)</option></select>
+      <label class="form-label" for="applyLinkedin">LinkedIn Profile URL</label>
+      <input class="form-input" id="applyLinkedin" type="url" placeholder="https://linkedin.com/in/yourname"/>
+      <label class="form-label" for="applyMsg">Why Velvet Paws? <span style="font-weight:300;color:var(--muted);font-size:10px">(2–3 sentences)</span></label>
+      <textarea class="form-textarea" id="applyMsg" placeholder="Tell us why you want to join us and what you'd bring…"></textarea>
+      <button class="form-submit" onclick="submitApplication()">Submit Application →</button>
+    </div>
+  </div>
+</section>
+
+<div class="benefits"><div class="benefit"><span class="benefit-icon">🐕</span><div class="benefit-title">Dog-Friendly Office</div><div class="benefit-sub">Bring your dog to work every day</div></div><div class="benefit"><span class="benefit-icon">🌍</span><div class="benefit-title">Remote-First</div><div class="benefit-sub">Work from anywhere in India</div></div><div class="benefit"><span class="benefit-icon">📈</span><div class="benefit-title">ESOP Available</div><div class="benefit-sub">Own a piece of what we build</div></div><div class="benefit"><span class="benefit-icon">💪</span><div class="benefit-title">Fast Growth</div><div class="benefit-sub">Real ownership, real impact</div></div></div>
+<footer class="footer"><div class="footer-grid"><div><div class="footer-logo">Velvet <em>Paws</em> 🐾</div><p class="footer-tagline">Premium beauty and care for dogs who are purely loved.</p></div><div><p class="footer-head">Shop</p><ul class="footer-links"><li><a href="bath-grooming.html">Bath & Grooming</a></li><li><a href="natural-wellness.html">Wellness</a></li><li><a href="giftsets.html">Gift Sets</a></li></ul></div><div><p class="footer-head">Company</p><ul class="footer-links"><li><a href="about.html">About Us</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><p class="footer-head">Legal</p><ul class="footer-links"><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul></div></div><div class="footer-bottom"><p class="footer-copy">© 2026 Velvet Paws. All rights reserved.</p><div class="footer-badges"><div class="footer-badge">🔒 Secure</div><div class="footer-badge">✦ Made in India</div></div></div></footer>
+<div class="toast" id="toast" role="alert"><span>🐾</span><span id="toastMsg">Done!</span></div>
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+  function applyRole(role){document.getElementById('applyRoleSel').value=role;document.getElementById('apply').scrollIntoView({behavior:'smooth'});showToast('Applying for: '+role);}
+  function submitApplication(){const n=document.getElementById('applyName').value,e=document.getElementById('applyEmail').value,r=document.getElementById('applyRoleSel').value;if(!n||!e||!r){showToast('Please fill in your name, email and role');return;}showToast('Application sent! We\'ll be in touch within 5 days 🐾');document.getElementById('applyName').value='';document.getElementById('applyEmail').value='';document.getElementById('applyLinkedin').value='';document.getElementById('applyMsg').value='';document.getElementById('applyRoleSel').value='';}
+  function toggleMobileNav(){document.getElementById('mobileNav').classList.toggle('open');document.getElementById('hamburger').classList.toggle('open');document.body.style.overflow=document.getElementById('mobileNav').classList.contains('open')?'hidden':'';}
+  function closeMobileNav(){document.getElementById('mobileNav').classList.remove('open');document.getElementById('hamburger').classList.remove('open');document.body.style.overflow='';}
+  let t;function showToast(m){clearTimeout(t);const el=document.getElementById('toast');document.getElementById('toastMsg').textContent=m;el.classList.add('show');t=setTimeout(()=>el.classList.remove('show'),3500);}
+  window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>40);document.getElementById('btt').classList.toggle('visible',window.scrollY>300);},{passive:true});
+  const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target);}});},{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+<script src="api.js"></script>
+</body>
+</html>
